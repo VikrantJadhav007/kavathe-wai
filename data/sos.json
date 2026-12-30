@@ -1,18 +1,16 @@
 {
- "id": "sos-myaasqgp",
- "active": false,
- "type": "flood",
+ "id": "sos-myaby9qa",
+ "active": true,
+ "type": "theft",
  "label": {
-  "icon": "🌊",
-  "mr": "पूर / अतिवृष्टी",
-  "en": "Flood / heavy rain"
+  "icon": "🚓",
+  "mr": "चोरी / संशयित व्यक्ती",
+  "en": "Theft / suspicious person"
  },
- "text": "test",
- "place": "test",
+ "text": "Test",
+ "place": "Tmpl",
  "phone": "919970541908",
- "ts": 1798645068104,
- "until": 1798666608121,
- "by": "VikrantJadhav007",
- "startTs": 1798645008121,
- "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
+ "ts": 1798646945986,
+ "until": 1798668545986,
+ "by": "VikrantJadhav007"
 }
