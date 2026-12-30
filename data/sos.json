@@ -1,6 +1,6 @@
 {
  "id": "sos-myaby9qa",
- "active": true,
+ "active": false,
  "type": "theft",
  "label": {
   "icon": "🚓",
@@ -10,7 +10,9 @@
  "text": "Test",
  "place": "Tmpl",
  "phone": "919970541908",
- "ts": 1798646945986,
+ "ts": 1798646980352,
  "until": 1798668545986,
- "by": "VikrantJadhav007"
+ "by": "VikrantJadhav007",
+ "startTs": 1798646945986,
+ "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
 }
