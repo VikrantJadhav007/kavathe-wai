@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "updated": "2026-12-30T07:39:44.451Z",
-  "by": "kavathe-setup"
+  "updated": "2026-12-30T14:40:50.191Z",
+  "by": "VikrantJadhav007"
  },
  "UPDATES": [
   {
@@ -6941,13 +6941,13 @@
   "phone": "",
   "hours": 6,
   "web": {
-   "apiKey": "",
-   "authDomain": "",
-   "projectId": "",
-   "messagingSenderId": "",
-   "appId": ""
+   "apiKey": "AIzaSyCp6faIPeQDX5tPA6WacJFsZBwzskWd99Y",
+   "authDomain": "kavathe-chat.firebaseapp.com",
+   "projectId": "kavathe-chat",
+   "messagingSenderId": "48224845377",
+   "appId": "1:48224845377:web:c4845413b30a8abc93d0c0"
   },
-  "vapidKey": ""
+  "vapidKey": "BBqtRyzt029jepgPWv1Pd4OvMfRm4pucAyPGcduwnALXDutWM4e-aosQgjvy2fxV5JszIY6zywHW3BocnmDB9yY"
  },
  "EPAPERS": [
   {
