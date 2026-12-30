@@ -2,7 +2,7 @@
    The page, code, styles and photos come from the saved copy, so BUMP CACHE ON EVERY DEPLOY that
    changes index.html, css/, js/ or images/ — otherwise phones keep the old files.
    (Admin edits to data/*.json need no bump: those are always fetched fresh.) */
-const CACHE = "village-v7";
+const CACHE = "village-v8";
 const ASSETS = [
   "./", "./css/style.css", "./css/kavathe.css", "./images/morcha.svg", "./images/morcha-sky.svg", "./images/icons.svg",  // not "./index.html": Cloudflare Pages redirects it to "/"
   "./js/boot.js", "./js/flags.js", "./js/config.js", "./js/data.js", "./js/app.js", 
@@ -71,8 +71,8 @@ self.addEventListener("notificationclick", e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || "./#sos", self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
-    const c = cs.find(x => x.url.startsWith(self.registration.scope));
-    if (c) { c.postMessage({ type: "sos-open", url }); return c.focus(); }
+    const c = cs.find(x => x.url.startsWith(self.registration.scope) && !/\/admin(\.html)?$/.test(new URL(x.url).pathname));   // the Admin page cannot show an alert
+    if (c) { c.postMessage({ type: "sos-open", kind: (e.notification.data || {}).kind || "", url }); return c.focus(); }
     return self.clients.openWindow(url);
   }));
 });

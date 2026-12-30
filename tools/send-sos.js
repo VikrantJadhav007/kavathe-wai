@@ -14,6 +14,9 @@ const FILE = { test: "data/sos-test.json", notify: "data/notify.json", sos: "dat
 const FRESH_MS = 30 * 60e3;          // never re-send alerts older than this (e.g. a manual re-run days later)
 
 const log = (...a) => console.log(...a);
+// Links in a notification are relative: the phone's service worker (sw.js) opens them on the site it came from,
+// so they stay right on any address. (This job does not even have js/config.js, where the address is kept.)
+const SITE = "./";
 const warn = (m) => console.log(`::warning::${m}`);
 
 async function main() {
@@ -25,9 +28,9 @@ async function main() {
   const content = JSON.parse(fs.readFileSync("data/content.json", "utf8"));
   const DB = String(content.CHAT?.databaseURL || "").trim().replace(/\/+$/, "");
   if (!DB) return warn("No Firebase Realtime Database URL in Admin → 💬 गप्पा — cannot find subscribed phones.");
-  if (MODE === "aarti") return sendAarti(cred, content, DB, siteUrl());
+  if (MODE === "aarti") return sendAarti(cred, content, DB, SITE);
   const s = JSON.parse(fs.readFileSync(FILE, "utf8"));
-  const site = siteUrl();
+  const site = SITE;
 
   const token = await accessToken(cred);
   const db = (path, opts = {}) => fetch(`${DB}/${path}.json?access_token=${token}`, {
@@ -41,7 +44,7 @@ async function main() {
     if (prev && prev.id === s.id && prev.sent) return log("Already sent — nothing to do.");
     await db("notify", { method: "PUT", body: JSON.stringify({ id: s.id, sent: false, at: Date.now() }) });
     const tokens = Object.entries(await db("newsTokens") || {}).filter(([, v]) => v && typeof v.t === "string");
-    const url = String(s.url || "").startsWith(site) ? String(s.url) : site;    // only ever open our own site
+    const url = site + (String(s.url || "").match(/#[\w-]+$/) || [""])[0];    // only the section: always our own site
     const data = { kind: "news", id: String(s.id), tag: "news-" + s.id, title: String(s.title || "📢").slice(0, 80), body: String(s.body).slice(0, 300), url };
     log(`News → ${tokens.length} phone(s)`);
     let ok = 0, gone = 0, failed = 0;
@@ -149,14 +152,6 @@ async function sendAarti(cred, content, DB, site) {
   }
   await db("aartiSent", { method: "PATCH", body: JSON.stringify({ n: ok }) });
   log(`Delivered to ${ok}, removed ${gone} old phone(s), ${failed} failed.`);
-}
-
-/* Site address for the "open" link: CONFIG.siteUrl in js/config.js, else a CNAME file, else the github.io address. */
-function siteUrl() {
-  try { const m = fs.readFileSync("js/config.js", "utf8").match(/siteUrl:\s*"(https:\/\/[^"]+)"/); if (m) return m[1].replace(/\/?$/, "/"); } catch {}
-  try { const host = fs.readFileSync("CNAME", "utf8").trim(); if (host) return `https://${host}/`; } catch {}
-  const [owner, repo] = String(process.env.GITHUB_REPOSITORY || "/").split("/");
-  return `https://${owner.toLowerCase()}.github.io/${repo}/`;
 }
 
 /* OAuth access token from the service account (signed JWT → Google token endpoint). */

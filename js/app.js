@@ -2842,6 +2842,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     /* conn = really connected to the server. When 100 phones are already connected, Firebase refuses the rest
        without an error, so if we stay unconnected for 15 s while online we say the chat is crowded. */
     conn: false, busy: false, busyTimer: 0,
+    got: false,   // the first answer has arrived, so "no messages yet" is really true
     armBusy() {
       clearTimeout(this.busyTimer);
       if (!this.online || this.conn || document.hidden) return;
@@ -2898,6 +2899,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
           const recent = ref.orderByChild("ts").startAt(cutoff).limitToLast(200);
           recent.on("child_added", s => { if (!this.msgs.some(m => m.id === s.key)) this.msgs.push({ ...s.val(), id: s.key }); this.render(); });
           recent.on("child_removed", s => { this.msgs = this.msgs.filter(m => m.id !== s.key); this.render(); });
+          recent.once("value", () => { this.got = true; this.status(); });
           // housekeeping: remove messages older than 24 hours
           ref.orderByChild("ts").endAt(cutoff).limitToFirst(100).once("value", s => s.forEach(c => { c.ref.remove().catch(() => {}); }));
           setInterval(() => this.render(), 5 * 60e3);
@@ -2913,7 +2915,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     ready(fn) { if (this.fb && !this.live) { this.connect().then(fn); return false; } return true; },
     status() {
       const el = $("#chatStatus"); el.classList.toggle("busy", this.busy); el.classList.toggle("live", this.live && this.conn && !this.busy);
-      const none = $("#chatMessages .chat-empty"); if (none) none.textContent = this.conn ? t("chat_empty") : "";
+      const none = $("#chatMessages .chat-empty"); if (none) none.textContent = this.got ? t("chat_empty") : "";
       if (this.busy) { el.innerHTML = `${esc(t("chat_busy"))} <button type="button" class="btn btn-outline btn-sm" id="chatRetry">🔄 ${esc(t("chat_retry"))}</button>`; $("#chatRetry").onclick = () => this.retry(); return; }
       el.textContent = this.live && this.conn ? t("chat_live") : this.fb ? t("chat_wait") : "ℹ️ " + t("chat_local");
     },
@@ -2943,7 +2945,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
         <div class="msg ${m.name === this.name ? "me" : ""}"${m.id ? ` data-mid="${esc(m.id)}"` : ""}>
           <b>${esc(m.name)}</b>${quote(m.re)}${esc(m.text)}
           <time>${m.id ? `<button type="button" class="msg-reply" data-reply="${i}" title="${t("chat_reply")}" aria-label="${t("chat_reply")}">↩️</button>` : ""}${m.name === this.name ? "" : `<button type="button" class="msg-flag" data-flag="${i}" title="${t("chat_report")}" aria-label="${t("chat_report")}">🚩</button>`}${when(m)}</time>
-        </div>`).join("") || `<p class="chat-empty">${this.conn ? t("chat_empty") : ""}</p>`;
+        </div>`).join("") || `<p class="chat-empty">${this.got ? t("chat_empty") : ""}</p>`;
       box.onclick = (e) => {
         const r = e.target.closest("[data-reply]");
         if (r) { const rm = this.shown[r.dataset.reply]; if (rm) this.setReply(rm); return; }
@@ -3716,28 +3718,37 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     if (old && old !== key) fetch(`${sosDb()}/sosTokens/${old}.json`, { method: "DELETE" }).catch(() => {});
     store.set(SOS_TOKEN, tok); store.set(SOS_KEY, key); store.set(SOS_REFRESH, Date.now()); store.set(SOS_LANG, lang);
   }
-  async function enableSos() {
-    const b = $("#sosEnable");
-    if (b) { b.disabled = true; b.textContent = t("sos_enabling"); }
+  /* A phone has one token, used for both kinds of alert: /sosTokens (SOS) and /newsTokens (important notices). */
+  async function enableAlerts(btn, sos, news) {
+    btn.disabled = true; btn.textContent = t("sos_enabling");
     try {
-      if (await Notification.requestPermission() !== "granted") { renderSosOptin(); return toast(t("sos_denied")); }
-      await saveSosToken(await sosToken());
-      toast(t("sos_enabled"));
-    } catch (e) { console.warn("SOS alerts:", e); toast(t("sos_fail")); }
+      if (await Notification.requestPermission() !== "granted") toast(t("sos_denied"));
+      else {
+        const tok = await sosToken();
+        if (sos) await saveSosToken(tok);
+        if (news) await saveNewsToken(tok);
+        toast(t(sos && news ? "al_enabled" : sos ? "sos_enabled" : "news_enabled"));
+      }
+    } catch (e) { console.warn("alerts:", e); toast(t("sos_fail")); }
     renderSosOptin();
   }
-  async function disableSos() {
-    const key = store.get(SOS_KEY, "");
-    if (key) await fetch(`${sosDb()}/sosTokens/${key}.json`, { method: "DELETE" }).catch(() => {});
-    try { await (await sosMessaging()).deleteToken(); } catch {}
-    [SOS_TOKEN, SOS_KEY, SOS_REFRESH].forEach(k => localStorage.removeItem(k));
-    toast(t("sos_turned_off"));
+  async function disableAlert(news) {
+    const key = store.get(news ? NEWS_KEY : SOS_KEY, "");
+    if (key) {
+      const r = await fetch(`${sosDb()}/${news ? "newsTokens" : "sosTokens"}/${key}.json`, { method: "DELETE" }).catch(() => null);
+      if (!r || !r.ok) return toast(t("al_off_fail"));
+    }
+    (news ? [NEWS_KEY, NEWS_REFRESH] : [SOS_TOKEN, SOS_KEY, SOS_REFRESH]).forEach(k => localStorage.removeItem(k));
+    // drop the token only when neither kind is wanted: dropping it also ends the other one
+    if (!store.get(SOS_TOKEN, "") && !store.get(NEWS_KEY, "")) try { await (await sosMessaging()).deleteToken(); } catch {}
+    toast(t(news ? "news_turned_off" : "sos_turned_off"));
     renderSosOptin();
   }
-  function refreshSosToken() {          // tokens can change: re-save weekly, or when the language changes
-    if (!sosPushReady() || !store.get(SOS_TOKEN, "") || !sosSupported() || Notification.permission !== "granted") return;
-    if (Date.now() - store.get(SOS_REFRESH, 0) < 7 * 86400e3 && store.get(SOS_LANG, lang) === lang) return;
-    setTimeout(async () => { try { await saveSosToken(await sosToken()); } catch {} }, 8000);
+  function refreshSosToken() {          // tokens can change: save again weekly, or when the language changes; always for both kinds
+    if (!sosPushReady() || !sosSupported() || Notification.permission !== "granted") return;
+    const old = (k) => Date.now() - store.get(k, 0) > 7 * 86400e3, sos = () => store.get(SOS_TOKEN, ""), news = () => store.get(NEWS_KEY, "");
+    if (!(sos() && (old(SOS_REFRESH) || store.get(SOS_LANG, lang) !== lang)) && !(news() && old(NEWS_REFRESH))) return;
+    setTimeout(async () => { try { const tok = await sosToken(); if (sos()) await saveSosToken(tok); if (news()) await saveNewsToken(tok); } catch {} }, 4000);
   }
   /* ---------------- 📈 Section views (anonymous): one count per browser, per section, per day ----------------
      Counted on the free abacus counter (same as the visitor counter): key s-YYYYMM-<section id>.
@@ -3763,75 +3774,48 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     $$("section.section[id]").forEach(s => { if (!seen.ids.includes(s.id)) obs.observe(s); });
   }
 
-  /* ---------------- 🔔 Village news notifications (opt-in, separate from SOS) ----------------
+  /* ---------------- 🔔 Important notices (opt-in, on the same card as SOS) ----------------
      Same Firebase Cloud Messaging set-up as SOS alerts; the phone's token is saved (write-only) under
      /newsTokens. Admin → 🔔 सूचना commits data/notify.json and tools/send-sos.js notify sends it.
-     Shown only once the Firebase rules allow it (the public /notify status can be read). */
-  const NEWS_KEY = "news-key", NEWS_REFRESH = "news-refresh";
-  let newsReady = null;
+     Left out only when the Firebase rules do not allow it yet (the public /notify status cannot be read). */
+  const NEWS_KEY = "news-key", NEWS_REFRESH = "news-saved";   // was "news-refresh": the new name makes every phone register once more, because turning SOS off used to end the notices too
+  let newsReady = null, newsAsking = false;
   async function newsCheck() {
-    if (!sosPushReady() || !sosSupported()) return false;
-    if (newsReady === null) { try { newsReady = (await fetch(`${sosDb()}/notify.json?t=${Date.now()}`, { cache: "no-store" })).ok; } catch { newsReady = false; } }
-    return newsReady;
+    if (newsReady !== null || newsAsking) return;
+    newsAsking = true;
+    try { newsReady = (await fetch(`${sosDb()}/notify.json?t=${Date.now()}`, { cache: "no-store" })).ok; } catch { /* offline: asked again next time */ }
+    newsAsking = false;
+    if (newsReady === false) renderSosOptin();
   }
-  async function saveNewsToken() {
-    const tok = await sosToken(), key = await sha32(tok), old = store.get(NEWS_KEY, "");
+  async function saveNewsToken(tok) {
+    if (!tok) throw new Error("no token");
+    const key = await sha32(tok), old = store.get(NEWS_KEY, "");
     const r = await fetch(`${sosDb()}/newsTokens/${key}.json`, { method: "PUT", body: JSON.stringify({ t: tok, ts: { ".sv": "timestamp" }, lang }) });
     if (!r.ok) throw new Error("database " + r.status);
     if (old && old !== key) fetch(`${sosDb()}/newsTokens/${old}.json`, { method: "DELETE" }).catch(() => {});
     store.set(NEWS_KEY, key); store.set(NEWS_REFRESH, Date.now());
   }
-  async function renderNewsOptin() {
-    const box = $("#newsOptin"); if (!box) return;
-    if (!(await newsCheck())) { box.hidden = true; return; }
-    const on = !!store.get(NEWS_KEY, "") && Notification.permission === "granted";
-    let action;
-    if (on) action = `<p class="sos-state">${t("news_on")} <button class="link-btn" id="newsOff" type="button">${t("sos_off_btn")}</button></p>`;
-    else if (isIOS && !isStandalone()) action = `<p class="sos-note">${t("sos_ios")}</p>`;
-    else if (Notification.permission === "denied") action = `<p class="sos-note">${t("sos_denied")}</p>`;
-    else action = `<button class="btn btn-primary btn-sm" id="newsEnable" type="button">🔔 ${t("news_enable")}</button>`;
-    box.className = "sos-card news-card" + (on ? " on" : "");
-    box.innerHTML = `<span class="sos-ic" aria-hidden="true">🔔</span><div class="sos-card-body"><b>${t("news_title")}</b>${on ? "" : `<small>${t("news_sub")}</small>`}${action}</div>`;
-    box.hidden = false;
-    if ($("#newsEnable")) $("#newsEnable").onclick = async () => {
-      const b = $("#newsEnable"); b.disabled = true; b.textContent = t("sos_enabling");
-      try {
-        if (await Notification.requestPermission() !== "granted") toast(t("sos_denied"));
-        else { await saveNewsToken(); toast(t("news_enabled")); }
-      } catch (e) { console.warn("news alerts:", e); toast(t("sos_fail")); }
-      renderNewsOptin();
-    };
-    if ($("#newsOff")) $("#newsOff").onclick = async () => {
-      const key = store.get(NEWS_KEY, "");
-      if (key) await fetch(`${sosDb()}/newsTokens/${key}.json`, { method: "DELETE" }).catch(() => {});
-      [NEWS_KEY, NEWS_REFRESH].forEach(k => localStorage.removeItem(k));
-      toast(t("news_turned_off")); renderNewsOptin();
-    };
-    // tokens can change: re-save weekly or when the language changes
-    if (on && (Date.now() - store.get(NEWS_REFRESH, 0) > 7 * 86400e3)) setTimeout(() => saveNewsToken().catch(() => {}), 9000);
-  }
 
+  /* One card for both kinds: the first tap turns on both, and each can be switched off on its own. */
   function renderSosOptin() {
-    const el = $("#sosOptin");
-    const push = sosPushReady();
-    const on = push && store.get(SOS_TOKEN, "") && sosSupported() && Notification.permission === "granted";
-    const join = `<a class="sos-join" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("sos_wa_join_msg"))}">${t("sos_wa_join")}</a>`;
-    let action = "";
-    if (!push) action = "";
-    else if (on) action = `<p class="sos-state">${t("sos_on")} <button class="link-btn" id="sosOff" type="button">${t("sos_off_btn")}</button></p>`;
-    else if (isIOS && !isStandalone()) action = `<p class="sos-note">${t("sos_ios")}</p><button class="btn btn-primary btn-sm" id="sosIosInstall" type="button">📲 ${t("install_btn")}</button>`;
-    else if (!sosSupported()) action = `<p class="sos-note">${t("sos_unsupported")}</p>`;
-    else if (Notification.permission === "denied") action = `<p class="sos-note">${t("sos_denied")}</p>`;
-    else action = `<button class="btn sos-enable" id="sosEnable" type="button">${t("sos_enable")}</button>`;
-    el.innerHTML = `<div class="sos-card${on ? " on" : ""}"><span class="sos-ic" aria-hidden="true">🚨</span><div class="sos-card-body">
-      <b>${t("sos_optin_title")}</b>${on ? "" : `<small>${t(push ? "sos_optin_sub" : "sos_optin_sub_wa")}</small>`}<div class="sos-acts">${action}${join}</div></div></div>
-      <div class="sos-card news-card" id="newsOptin" hidden></div>`;
+    const el = $("#sosOptin"), push = sosPushReady(), can = push && sosSupported(), news = push && newsReady !== false;
+    const ok = can && Notification.permission === "granted", sosIs = ok && !!store.get(SOS_TOKEN, ""), newsIs = ok && news && !!store.get(NEWS_KEY, "");
+    const note = !push ? "" : isIOS && !isStandalone() ? "sos_ios" : !can ? "sos_unsupported" : Notification.permission === "denied" ? "sos_denied" : "";
+    const ask = push && !note, first = ask && !sosIs && !newsIs;
+    const row = (id, icon, title, sub, on, onText) => `<div class="al-row"><span class="sos-ic" aria-hidden="true">${icon}</span><div class="sos-card-body"><b>${t(title)}</b>${on
+      ? `<p class="sos-state">${t(onText)} <button class="link-btn" id="${id}Off" type="button">${t("sos_off_btn")}</button></p>`
+      : `<small>${t(sub)}</small>${ask && !first ? `<button class="btn btn-primary btn-sm" id="${id}Enable" type="button">${t("sos_enable")}</button>` : ""}`}</div></div>`;
+    el.innerHTML = `<div class="sos-card al-card">
+      ${row("sos", "🚨", "sos_optin_title", push ? "sos_optin_sub" : "sos_optin_sub_wa", sosIs, "sos_on")}
+      ${news ? row("news", "📢", "news_title", "news_sub", newsIs, "news_on") : ""}
+      <div class="al-act">${first ? `<button class="btn btn-primary" id="allEnable" type="button">${t(news ? "al_both" : "sos_enable")}</button>` : ""}${note ? `<p class="sos-note">${t(note)}</p>` : ""}${note === "sos_ios" ? `<button class="btn btn-primary btn-sm" id="sosIosInstall" type="button">📲 ${t("install_btn")}</button>` : ""}
+        <a class="sos-join" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("sos_wa_join_msg"))}">${t("sos_wa_join")}</a></div></div>`;
     $("#repBox").innerHTML = `<div class="rep-card"><small>${t("rep_sub")}</small><button class="btn rep-btn" type="button" data-report>${t("rep_btn")}</button></div>`;
     el.hidden = false;
-    renderNewsOptin();
-    if ($("#sosEnable")) $("#sosEnable").onclick = enableSos;
-    if ($("#sosOff")) $("#sosOff").onclick = disableSos;
-    if ($("#sosIosInstall")) $("#sosIosInstall").onclick = installHelp;
+    const tap = (id, f) => { const b = $("#" + id); if (b) b.onclick = () => f(b); };
+    tap("allEnable", b => enableAlerts(b, true, news)); tap("sosEnable", b => enableAlerts(b, true, false)); tap("newsEnable", b => enableAlerts(b, false, true));
+    tap("sosOff", () => disableAlert(false)); tap("newsOff", () => disableAlert(true)); tap("sosIosInstall", () => installHelp());
+    if (can) newsCheck();
   }
   function initSos() {
     // a phone that already has both alerts on does not need the cards at the top of the page
@@ -3839,12 +3823,20 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     $("#sosBar").onclick = () => openSos();
     if (new URLSearchParams(location.search).has("sostest")) openSos(true);
     loadSos();
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - sosChecked > 60e3) loadSos(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && (sosOn(sosCur) || Date.now() - sosChecked > 60e3)) loadSos(); });
+    // while an alert is showing, ask every 10 s, so the red screen goes away soon after the admin ends it
+    setInterval(() => { if (!document.hidden && sosOn(sosCur)) loadSos(); }, 10e3);
     setInterval(() => { if (!document.hidden && !(chat.live && chat.online)) loadSos(); }, 3 * 60e3);
     setInterval(renderSosBar, 60e3);                     // hides the bar once the alert expires
     if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => {
       const m = e.data || {};
-      if (m.type === "sos-push") { if (m.kind === "test") openSos(true); else if (m.kind !== "news" && m.kind !== "aarti") loadSos(); }
+      if (m.type === "sos-push" && m.kind === "test") openSos(true);
+      else if (m.type === "sos-push" && m.kind !== "news" && m.kind !== "aarti") {
+        // "all clear": close the red screen at once, even when the network is too weak to ask again
+        if (m.kind === "clear" && sosCur && sosCur.active && sosCur.id === m.id) setSos({ ...sosCur, active: false, ts: (sosCur.ts || 0) + 1 });
+        loadSos();
+      }
+      if (m.type === "sos-open" && m.kind === "news") { const to = new URL(m.url || "./", location.href).hash; if (to) location.hash = to; return; }
       if (m.type === "sos-open" && /#aarti/.test(m.url || "")) return;
       if (m.type === "sos-open") { if (/sostest=1/.test(m.url || "")) openSos(true); else if (sosOn(sosCur)) openSos(); else loadSos(); }
     });

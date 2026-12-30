@@ -99,18 +99,15 @@ html[lang="en"] .village-title { margin: 0 0 -.08em; }
 .visit-chip { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; }
 .visit-chip b { color: var(--text); }
 
-/* ---- alerts on this phone: two small cards right under the date ---- */
-.sos-optin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: .9rem; }
-.sos-optin[hidden] { display: none; }
-.sos-optin .sos-card, [data-theme="dark"] .sos-optin .sos-card { margin: 0; padding: .85rem 1rem; background: var(--card); border: 1px solid var(--border); border-left: 4px solid #B3261E; }
-.sos-optin .news-card, [data-theme="dark"] .sos-optin .news-card { border-left-color: var(--saffron); }
-.sos-optin .sos-card:has(+ [hidden]) { grid-column: 1 / -1; }
-.sos-optin .sos-card-body { gap: .25rem; }
+/* ---- alerts on this phone: one card right under the date, two kinds side by side ---- */
+.sos-optin { margin-top: .9rem; }
+.sos-optin .al-card, [data-theme="dark"] .sos-optin .al-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.6rem; margin: 0; padding: 1rem 1.1rem; background: var(--card); border: 1px solid var(--border); border-left: 4px solid #B3261E; }
+.al-row { display: flex; gap: .8rem; align-items: flex-start; }
+.al-row:first-child:nth-last-child(2) { grid-column: 1 / -1; }   /* only one kind on offer */
+.al-act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.sos-optin .sos-card-body { gap: .2rem; }
 .sos-optin .sos-card-body > b { color: var(--text); font-size: 1.08rem; }
-.sos-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
-.sos-optin .btn { margin-top: .3rem; padding: .5rem 1rem; font-size: .98rem; }
-.sos-enable { background: #B3261E; }
-.sos-optin .sos-join { padding-top: .3rem; }
+.sos-optin .al-row .btn { margin-top: .35rem; }
 #repBox .rep-card { margin-top: 1rem; }
 
 /* ---- stamps: portraits and freedom fighters are framed like commemorative stamps ---- */
@@ -288,7 +285,7 @@ section.today { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0
   .quick { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-  .three-col, section.today, .sos-optin { grid-template-columns: minmax(0, 1fr); }
+  .three-col, section.today, .sos-optin .al-card, [data-theme="dark"] .sos-optin .al-card { grid-template-columns: minmax(0, 1fr); }
   .figures .stats { grid-template-columns: 1fr 1fr; }
   .figures .stat:nth-child(3) { border-left: 0; }
   .figures .stat:nth-child(n+3) { border-top: 1px solid var(--border); }

@@ -740,7 +740,7 @@
   const sosIsOn = (s) => !!(s && s.active && (!s.until || s.until > Date.now()));
   const sosPushSet = () => !!(state.SOS.web && state.SOS.web.apiKey && state.SOS.vapidKey);
   const fmtWhen = (ms) => new Date(ms).toLocaleString("mr-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-  const siteBase = () => location.origin + location.pathname.replace(/admin\.html$/, "");
+  const siteBase = () => location.origin + location.pathname.replace(/admin(\.html)?$/, "");   // Cloudflare serves admin.html as /admin
 
   async function readRepoJson(path) {
     if (DEMO) { const r = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" }); return r.ok ? r.json() : null; }
@@ -1680,7 +1680,7 @@
       send.disabled = true;
       try {
         await writeRepoJson(NOTIFY_FILE, n, `Admin: 🔔 notify — ${tt.slice(0, 50)}`);
-        sosWatch("notify", (r) => r.id === n.id && r.sent ? `✅ पाठवली — ${r.n || 0} फोनवर पोहोचली.` : null, res,
+        sosWatch("notify", (r) => r.id !== n.id || !r.sent ? null : r.n ? `✅ पाठवली — ${r.n} फोनवर पोहोचली.` : "⚠️ एकाही फोनवर पोहोचली नाही. ज्या फोनवर 'महत्त्वाच्या सूचना' चालू आहेत त्यांनाच ही जाते (SOS चालू असणे पुरेसे नाही). फोनवर वेबसाइट उघडून त्या चालू करा आणि पुन्हा पाठवा.", res,
           { wait: "⏳ पाठवत आहे… (साधारण १–२ मिनिटे)", noDb: "Firebase नाही.", timeout: "⚠️ उशीर होत आहे —" });
         body.value = "";
       } catch (e) { sosErr(e); }
