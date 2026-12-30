@@ -703,8 +703,8 @@
     const m = location.hash.match(/^#pustika=([\w.-]+)$/); if (!m) return;
     const p = (BHAKTI_PDF || []).find(x => x && x.file && pdfKey(x.file) === m[1] && /^(pdf\/[\w.-]+\.pdf|https:\/\/\S+\.pdf)$/i.test(x.file));
     history.replaceState(null, "", location.pathname + location.search + "#bhakti");
-    const box = $("#bhakti"); if (box) box.scrollIntoView({ block: "start" });
-    if (p) pdfOpen(p.file, L(p.title));
+    const box = $("#bhakti"), toList = () => { if (box) { box.scrollIntoView({ block: "start", behavior: "instant" }); settleOn(box); } };
+    if (p) { pdfOpen(p.file, L(p.title)); pdfv.then = toList; } else toList();   // go to the list only on closing: going there first slows the booklet down
   }
   if (document.readyState === "complete") setTimeout(pdfDeepLink, 1200); else window.addEventListener("load", () => setTimeout(pdfDeepLink, 1200), { once: true });
   window.addEventListener("hashchange", pdfDeepLink);
@@ -712,6 +712,7 @@
     if (!pdfv.el) return;
     if (pdfv.io) pdfv.io.disconnect(); pdfFree(pdfv.task);
     pdfv.el.remove(); pdfv.el = pdfv.doc = pdfv.io = pdfv.task = null; document.body.classList.remove("pdfv-open");
+    if (pdfv.then) { setTimeout(pdfv.then, 150); pdfv.then = null; }   // after the browser has put back its own scroll position
     if (pdfv.pushed && !silent) { pdfv.pushed = false; if (history.state && history.state.pdfv) history.back(); }
   }
   window.addEventListener("popstate", () => { if (pdfv.el) { pdfv.pushed = false; pdfClose(true); } });
@@ -3260,6 +3261,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       ...TALENT.map(x => ({ i: { title: x.title, desc: { mr: L(x.author) + " " + (x.text?.mr || ""), en: (x.author?.en || "") + " " + (x.text?.en || "") } }, sec: "talent", lbl: "nav_talent" })),
       { i: { title: { mr: "प्रश्नमंजुषा, कोडे, म्हण, विनोद", en: "Quiz, riddles, proverbs, jokes" }, desc: { mr: "मनोरंजन कलागुण कविता", en: "entertainment fun talent poem" } }, sec: "talent", lbl: "nav_talent" },
       ...BIRTHDAYS.map(b => ({ i: { title: { mr: "🎂 " + b.name.mr, en: "🎂 " + b.name.en }, desc: { mr: "वाढदिवस", en: "birthday" } }, sec: "birthdays", lbl: "bd_title" })),
+      ...(BHAKTI_PDF || []).filter(p => p && L(p.title) && /^[\w.-]+$/.test(pdfKey(p.file))).map(p => ({ i: p, sec: "pustika=" + pdfKey(p.file), lbl: "bh_title" })),   // opens the booklet itself
       ...BAZAR.map(x => ({ i: { title: x.title, desc: x.desc || { mr: "", en: "" } }, sec: "bazar", lbl: "bazar_title" })),
       { i: { title: { mr: "वेबसाइटविषयी — विक्रांत कल्याण जाधव", en: "About this website — Vikrant Kalyan Jadhav" }, desc: ABOUT.bio[0] }, sec: "about", lbl: "about_title" },
       ...Object.entries(SUB).map(([id, x]) => ({ i: { title: { mr: x.ic + " " + x.label.mr, en: x.ic + " " + x.label.en }, desc: { mr: x.kw, en: x.kw } }, sec: id, lbl: "nav_" + ({ services: "services", agri: "agri", edu: "edu", tech: "tech", contact: "contact" })[x.sec] }))

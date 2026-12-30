@@ -256,6 +256,7 @@ section.today { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0
 .section-head.light p { color: #C9D0F2; }
 .history-intro { margin-inline: 0; text-align: left; }
 .chat-box, .ads-warn { margin-inline: 0; }
+.bh-list, .bh-dl { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }   /* never wider than a small phone */
 .chat-messages, [data-theme="dark"] .chat-messages { background: var(--bg-alt); }
 .chat-status.live, [data-theme="dark"] .chat-status.live { background: #14783F; color: #fff; font-size: .95rem; font-weight: 700; }
 .chat-empty { margin: auto; font-size: 1.1rem; font-weight: 700; text-align: center; color: var(--muted); }
