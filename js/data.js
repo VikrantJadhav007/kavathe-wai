@@ -1,4 +1,4 @@
-/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.vikrant-jadhav20.workers.dev). All rights reserved / सर्व हक्क राखीव.
+/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.krantikarakanchegav.workers.dev). All rights reserved / सर्व हक्क राखीव.
     Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* =========================================================
    SITE CONTENT — add / edit news, jobs, etc. here.
@@ -132,9 +132,9 @@ const I18N = {
     install_help_title: "📲 ॲप फोनवर कसे घ्यावे?",
     install_help_intro: "कोणतेही Play Store डाउनलोड नाही, फक्त काही सेकंद लागतात. ॲप तुमच्या होम स्क्रीनवर इतर ॲप्सप्रमाणे दिसेल.",
     install_android: "Android फोन (Chrome)",
-    install_android_steps: ["Chrome मध्ये kavathe-wai.vikrant-jadhav20.workers.dev उघडा", "वर उजवीकडे ⋮ (तीन टिंब) दाबा", "\"ॲप इंस्टॉल करा\" किंवा \"होम स्क्रीनवर जोडा\" निवडा", "\"इंस्टॉल\" दाबा — झाले!"],
+    install_android_steps: ["Chrome मध्ये kavathe-wai.krantikarakanchegav.workers.dev उघडा", "वर उजवीकडे ⋮ (तीन टिंब) दाबा", "\"ॲप इंस्टॉल करा\" किंवा \"होम स्क्रीनवर जोडा\" निवडा", "\"इंस्टॉल\" दाबा — झाले!"],
     install_ios: "iPhone / iPad (Safari)",
-    install_ios_steps: ["Safari मध्ये kavathe-wai.vikrant-jadhav20.workers.dev उघडा", "खाली Share बटण ⬆️ (चौकोनातून बाण) दाबा", "खाली स्क्रोल करून \"Add to Home Screen\" निवडा", "वर उजवीकडे \"Add\" दाबा — झाले!"],
+    install_ios_steps: ["Safari मध्ये kavathe-wai.krantikarakanchegav.workers.dev उघडा", "खाली Share बटण ⬆️ (चौकोनातून बाण) दाबा", "खाली स्क्रोल करून \"Add to Home Screen\" निवडा", "वर उजवीकडे \"Add\" दाबा — झाले!"],
     install_inapp: "WhatsApp / Facebook मधून उघडले असेल तर",
     install_inapp_steps: ["वर उजवीकडे ⋮ किंवा ••• दाबा", "\"Open in Chrome\" / \"Open in browser\" (Safari) निवडा", "नंतर वरील पद्धत वापरा"],
     install_copy: "🔗 लिंक कॉपी करा",
@@ -326,9 +326,9 @@ const I18N = {
     install_help_title: "📲 How to get the app on your phone",
     install_help_intro: "No Play Store download, it takes just a few seconds. The app appears on your home screen like any other app.",
     install_android: "Android phone (Chrome)",
-    install_android_steps: ["Open kavathe-wai.vikrant-jadhav20.workers.dev in Chrome", "Tap ⋮ (three dots) at the top right", "Choose \"Install app\" or \"Add to Home screen\"", "Tap \"Install\" — done!"],
+    install_android_steps: ["Open kavathe-wai.krantikarakanchegav.workers.dev in Chrome", "Tap ⋮ (three dots) at the top right", "Choose \"Install app\" or \"Add to Home screen\"", "Tap \"Install\" — done!"],
     install_ios: "iPhone / iPad (Safari)",
-    install_ios_steps: ["Open kavathe-wai.vikrant-jadhav20.workers.dev in Safari", "Tap the Share button ⬆️ (square with arrow) at the bottom", "Scroll down and choose \"Add to Home Screen\"", "Tap \"Add\" at the top right — done!"],
+    install_ios_steps: ["Open kavathe-wai.krantikarakanchegav.workers.dev in Safari", "Tap the Share button ⬆️ (square with arrow) at the bottom", "Scroll down and choose \"Add to Home Screen\"", "Tap \"Add\" at the top right — done!"],
     install_inapp: "If opened from WhatsApp / Facebook",
     install_inapp_steps: ["Tap ⋮ or ••• at the top right", "Choose \"Open in Chrome\" / \"Open in browser\" (Safari)", "Then follow the steps above"],
     install_copy: "🔗 Copy link",
