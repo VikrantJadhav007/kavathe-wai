@@ -1,6 +1,6 @@
 {
  "id": "sos-myaasqgp",
- "active": true,
+ "active": false,
  "type": "flood",
  "label": {
   "icon": "🌊",
@@ -10,7 +10,9 @@
  "text": "test",
  "place": "test",
  "phone": "919970541908",
- "ts": 1798645008121,
+ "ts": 1798645068104,
  "until": 1798666608121,
- "by": "VikrantJadhav007"
+ "by": "VikrantJadhav007",
+ "startTs": 1798645008121,
+ "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
 }
