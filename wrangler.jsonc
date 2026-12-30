@@ -1,0 +1,11 @@
+// Cloudflare Worker "kavathe-wai": serves this repository's files as a static website (no server code).
+// Workers Builds runs "npx wrangler deploy" on every push to main. The name must stay the Worker's name.
+{
+  "name": "kavathe-wai",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    // a wrong address shows 404.html with a real "404 Not Found" status
+    "not_found_handling": "404-page"
+  }
+}

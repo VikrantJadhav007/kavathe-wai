@@ -1,4 +1,4 @@
-/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.pages.dev). All rights reserved / सर्व हक्क राखीव.
+/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.vikrant-jadhav20.workers.dev). All rights reserved / सर्व हक्क राखीव.
     Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* 📿 Detailed panchang for the village, calculated on the phone (no outside service).
    Positions of the Sun and Moon come from Astronomy Engine (js/vendor/astronomy.min.js, MIT, Don Cross).

@@ -1,4 +1,4 @@
-/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.pages.dev). All rights reserved / सर्व हक्क राखीव.
+/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.vikrant-jadhav20.workers.dev). All rights reserved / सर्व हक्क राखीव.
     Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* =========================================================
    SITE CONFIGURATION — edit these values for your village
@@ -30,14 +30,14 @@ const CONFIG = {
 
   // Visitor counter (free, no sign-up): abacus.jasoncameron.dev. Each browser is counted once.
   // Counts only on the live site; local previews use a separate test counter.
-  visitCounter: { namespace: "kavathe-wai", key: "visitors", liveHost: ["kavathe-wai.pages.dev"] },
+  visitCounter: { namespace: "kavathe-wai", key: "visitors", liveHost: ["kavathe-wai.pages.dev", "kavathe-wai.vikrant-jadhav20.workers.dev"] },
 
   // GitHub repository the Admin panel (admin.html) saves content and photos to.
   repo: { owner: "VikrantJadhav007", name: "kavathe-wai", branch: "main" },
 
   // Public address of the website (Cloudflare Pages). Used by the tools (sitemap, phone-notification links).
   // To move to your own domain later: node tools/set-domain.js apalekavathe.in
-  siteUrl: "https://kavathe-wai.pages.dev/",
+  siteUrl: "https://kavathe-wai.vikrant-jadhav20.workers.dev/",
 
   // Optional: Firebase Realtime Database config for LIVE shared chat.
   // Leave null to use the local (this-device-only) demo chat.

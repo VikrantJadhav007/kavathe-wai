@@ -1,4 +1,4 @@
-/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.pages.dev). All rights reserved / सर्व हक्क राखीव.
+/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.vikrant-jadhav20.workers.dev). All rights reserved / सर्व हक्क राखीव.
     Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* =========================================================
    Village website — app logic (no framework, no build step)
@@ -2454,7 +2454,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     c.textAlign = "center"; c.textBaseline = "alphabetic"; c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 6;
     if (SF.name) { c.fillStyle = "#FFFFFF"; c.font = `700 50px Mukta, sans-serif`; c.fillText(`${t("sf_me")} ${SF.name}`, W / 2, yName); }
     c.fillStyle = "#FDE68A"; c.font = `600 42px Mukta, sans-serif`; c.fillText(sub, W / 2, ySub);
-    c.fillStyle = "rgba(255,255,255,.8)"; c.font = `600 30px Mukta, sans-serif`; c.fillText("🌐 " + (/^(localhost|127\.)/.test(location.hostname) ? "kavathe-wai.pages.dev" : location.hostname.replace(/^www\./, "")), W / 2, yUrl);
+    c.fillStyle = "rgba(255,255,255,.8)"; c.font = `600 30px Mukta, sans-serif`; c.fillText("🌐 " + (/^(localhost|127\.)/.test(location.hostname) ? "kavathe-wai.vikrant-jadhav20.workers.dev" : location.hostname.replace(/^www\./, "")), W / 2, yUrl);
     c.shadowBlur = 0;
   }
   const sfYatraDate = () => {
@@ -2519,7 +2519,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 6;
     if (SF.name) { c.fillStyle = "#FFFFFF"; c.font = `700 50px Mukta, sans-serif`; c.fillText(`— ${SF.name}`, W / 2, yName); }
     c.fillStyle = "#FDE68A"; c.font = `700 42px Mukta, sans-serif`; c.fillText(`I ❤️ ${vill} • ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`, W / 2, ySub);
-    c.fillStyle = "rgba(255,255,255,.8)"; c.font = `600 30px Mukta, sans-serif`; c.fillText("🌐 " + (/^(localhost|127\.)/.test(location.hostname) ? "kavathe-wai.pages.dev" : location.hostname.replace(/^www\./, "")), W / 2, yUrl);
+    c.fillStyle = "rgba(255,255,255,.8)"; c.font = `600 30px Mukta, sans-serif`; c.fillText("🌐 " + (/^(localhost|127\.)/.test(location.hostname) ? "kavathe-wai.vikrant-jadhav20.workers.dev" : location.hostname.replace(/^www\./, "")), W / 2, yUrl);
     c.shadowBlur = 0;
     for (const x of [70, W - 70]) { flower(0, x, H - 70, 40, 0.3); flower(2, x + (x < W / 2 ? 40 : -40), H - 112, 16, 1); }
   }
@@ -3970,7 +3970,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     });
   }
   document.addEventListener("click", e => { if (e.target.closest("[data-report]")) { e.preventDefault(); openReport(); } });
-  function initReport() {          // kavathe-wai.pages.dev/#report opens the form (for posters / QR codes)
+  function initReport() {          // kavathe-wai.vikrant-jadhav20.workers.dev/#report opens the form (for posters / QR codes)
     if (location.hash === "#report") openReport();
     window.addEventListener("hashchange", () => { if (location.hash === "#report") openReport(); });
   }

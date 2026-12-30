@@ -8,7 +8,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
-const SITE = ((fs.readFileSync(path.join(ROOT, "js/config.js"), "utf8").match(/siteUrl:\s*"(https:\/\/[^"]+)"/) || [])[1] || "https://kavathe-wai.pages.dev/").replace(/\/?$/, "/");
+const SITE = ((fs.readFileSync(path.join(ROOT, "js/config.js"), "utf8").match(/siteUrl:\s*"(https:\/\/[^"]+)"/) || [])[1] || "https://kavathe-wai.vikrant-jadhav20.workers.dev/").replace(/\/?$/, "/");
 const todayIST = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
 
 function lastCommitDate(file) {

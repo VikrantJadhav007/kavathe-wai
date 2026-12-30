@@ -4,6 +4,7 @@
   install steps, notification links, licence/readme), and lets the visitor counter count on it.
     node tools/set-domain.js apalekavathe.in          (own domain, after adding it in Cloudflare Pages)
     node tools/set-domain.js kavathe-wai-abc.pages.dev (if Cloudflare gave the project another name)
+    node tools/set-domain.js kavathe-wai.NAME.workers.dev (a Cloudflare Worker address)
   It also bumps CACHE in sw.js so phones fetch the new files. Then: commit and push.
 */
 const fs = require("fs");
@@ -21,7 +22,7 @@ if (old === host) { console.log("Already " + host); process.exit(0); }
 // the visitor counter must count on both addresses while people still use the old one
 cfg = cfg.replace(/liveHost:\s*\[([^\]]*)\]/, (m, list) => {
   const hosts = list.split(",").map(s => s.trim().replace(/^"|"$/g, "")).filter(Boolean);
-  for (const h of [host, host.startsWith("www.") || host.endsWith(".pages.dev") ? "" : "www." + host]) if (h && !hosts.includes(h)) hosts.push(h);
+  for (const h of [host, host.startsWith("www.") || /\.(pages|workers)\.dev$/.test(host) ? "" : "www." + host]) if (h && !hosts.includes(h)) hosts.push(h);
   return "liveHost: [" + hosts.map(h => `"${h}"`).join(", ") + "]";
 });
 fs.writeFileSync(cfgFile, cfg);

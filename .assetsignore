@@ -1,0 +1,8 @@
+# Files of this repository that are not part of the website (Cloudflare static assets; same format as .gitignore)
+.git
+.github
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+node_modules

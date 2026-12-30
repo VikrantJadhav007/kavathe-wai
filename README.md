@@ -2,7 +2,7 @@
 
 A bilingual (Marathi / English), mobile-first village website for **Kavathe (Kawathe), Tal. Wai, Dist. Satara**, built from the same code as *आपले खानापूर* as a **separate copy** (the Khanapur site and its repository are not touched). Plain HTML/CSS/JS: no build step.
 
-- **Hosting:** Cloudflare Pages (free) → https://kavathe-wai.pages.dev/ (until an own domain is added)
+- **Hosting:** Cloudflare Workers, static assets only (free) → https://kavathe-wai.vikrant-jadhav20.workers.dev/ (until an own domain is added)
 - **Repository:** `VikrantJadhav007/kavathe-wai` (the Admin panel saves here; Cloudflare republishes every push)
 
 ## 🚀 Go live — step by step (one time)
@@ -11,16 +11,14 @@ A bilingual (Marathi / English), mobile-first village website for **Kavathe (Kaw
    git remote add origin https://github.com/VikrantJadhav007/kavathe-wai.git
    git push -u origin main
    ```
-2. **Cloudflare Pages:** dash.cloudflare.com → *Workers & Pages* → *Create* → *Pages* → *Connect to Git* → pick `kavathe-wai`.
-   - Project name: `kavathe-wai` · Production branch: `main`
-   - Framework preset: **None** · Build command: *(leave empty; if a value is required use `exit 0`)* · Build output directory: **`/`**
-   - *Save and Deploy* → the site opens at https://kavathe-wai.pages.dev/ in about a minute.
-   - If Cloudflare gives another name (e.g. `kavathe-wai-abc.pages.dev`): `node tools/set-domain.js kavathe-wai-abc.pages.dev`, then commit and push.
-3. **Admin login:** https://kavathe-wai.pages.dev/admin.html → ⭐ Super Admin login with a GitHub fine-grained token for **kavathe-wai only** (Contents: Read and write). Do not reuse the Khanapur token.
-4. **Own domain (optional, later):** buy it (e.g. `apalekavathe.in`) → Cloudflare Pages → *Custom domains* → *Set up a domain* → follow the DNS steps → then `node tools/set-domain.js apalekavathe.in` (it also bumps `CACHE` in `sw.js`), commit and push.
+2. **Cloudflare (done this way):** dash.cloudflare.com → *Workers & Pages* → *Create* → *Import a repository* → `kavathe-wai`. This makes a **Worker** named `kavathe-wai` that serves the files as static assets (settings in `wrangler.jsonc`; deploy command `npx wrangler deploy`). Every push to `main` publishes again (Workers Builds).
+   - Address: https://kavathe-wai.vikrant-jadhav20.workers.dev/ (Worker name + the account's workers.dev subdomain).
+   - Another address later (own domain, a Pages project, or a new workers.dev subdomain): `node tools/set-domain.js <new address>`, then commit and push.
+3. **Admin login:** https://kavathe-wai.vikrant-jadhav20.workers.dev/admin.html → ⭐ Super Admin login with a GitHub fine-grained token for **kavathe-wai only** (Contents: Read and write). Do not reuse the Khanapur token.
+4. **Own domain (optional, later):** buy it (e.g. `apalekavathe.in`) and add it to Cloudflare (*Add a domain*; the registrar then uses Cloudflare's nameservers) → Worker `kavathe-wai` → *Settings* → *Domains & Routes* → *Add* → *Custom domain* → then `node tools/set-domain.js apalekavathe.in` (it also bumps `CACHE` in `sw.js`), commit and push.
 5. **Chat, SOS phone alerts, 🔔 notifications (optional):** create a **new** free Firebase project (e.g. `kavathe-chat`; never reuse the Khanapur project) and follow Admin → 💬 गप्पा and Admin → 🚨 SOS → ⚙️ सेटअप. The service-account JSON goes into the **kavathe-wai** repository secret `FIREBASE_SERVICE_ACCOUNT`.
 
-**Cloudflare Pages notes:** `404.html` makes a wrong address show a real "page not found" (without it Cloudflare would answer every wrong address with the home page). Cloudflare opens `privacy.html` as `/privacy` and `admin.html` as `/admin`: both kinds of link work. `sw.js` never keeps such redirected answers, so the installed app keeps opening.
+**Cloudflare notes:** `wrangler.jsonc` makes a wrong address show `404.html` with a real 404 status, and `.assetsignore` keeps `.github`, the README and config files off the website. Cloudflare opens `x.html` as `/x` (307 redirect), e.g. `/privacy`, `/admin`: both kinds of link work. `sw.js` never keeps such redirected answers, so the installed app keeps opening. A Cloudflare **Pages** project would also serve these files as they are (Framework None, no build command, output directory `/`; address `kavathe-wai.pages.dev`).
 
 ## ✅ Before telling the village — fill in
 | What | Where |
@@ -47,14 +45,14 @@ A bilingual (Marathi / English), mobile-first village website for **Kavathe (Kaw
 | `sos.yml`, `sos-test.yml`, `notify.yml` | phone alerts / notifications | Firebase (step 5); without it they only log a warning |
 | `firebase-rules.yml` | updates the Firebase rules (run by hand) | Firebase |
 
-Every commit (Admin saves and the bots) makes Cloudflare publish again. The free plan allows **500 builds a month**; the bots make roughly 4–6 a day (about 150 a month), which leaves plenty for Admin saves.
+Every commit (Admin saves and the bots) makes Cloudflare publish again (Workers Builds, 1–2 minutes). The free plan has **3,000 build minutes a month**, one build at a time; the bots make roughly 4–6 commits a day, which leaves plenty for Admin saves. Visits to the website's files (static assets) are free and unlimited.
 
 ## Daily updates — Admin panel (`/admin.html`)
-Content is edited **without code** at **https://kavathe-wai.pages.dev/admin.html** (also linked as "🔐 Admin" in the footer). Works on mobile.
+Content is edited **without code** at **https://kavathe-wai.vikrant-jadhav20.workers.dev/admin.html** (also linked as "🔐 Admin" in the footer). Works on mobile.
 
 - Every tab of the website has an admin tab: news & tributes, power/water notices & water schedule, jobs, agriculture, education & library, history & village stats, Haripath / Bhajani Mandal / school / cricket / Sainik Sanghatna, birthdays, talent, thoughts/riddles/proverbs/jokes, quiz, events & poll, photo gallery, business ads & village market, emergency fund (with a one-click "record donation"), Panchayat / emergency numbers / links, and About.
 - Add, edit, delete and reorder entries; pick photos straight from the phone (resized automatically to max 1280 px and uploaded to `images/uploads/`). Filling Marathi only is fine — the English page falls back to Marathi.
-- **💾 Save** writes `data/content.json` (plus any new photos) to this repository as one commit; Cloudflare Pages republishes in about a minute. Expired notices, tributes, market ads and jobs are marked and can be cleared with one click.
+- **💾 Save** writes `data/content.json` (plus any new photos) to this repository as one commit; Cloudflare republishes in 1–2 minutes. Expired notices, tributes, market ads and jobs are marked and can be cleared with one click.
 
 **Login (one time per device):** each admin uses their own GitHub **fine-grained token**:
 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token →

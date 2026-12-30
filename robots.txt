@@ -1,7 +1,7 @@
-# kavathe-wai.pages.dev — the whole public site may be indexed; the admin panel and tools may not.
+# kavathe-wai.vikrant-jadhav20.workers.dev — the whole public site may be indexed; the admin panel and tools may not.
 User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /tools/
 
-Sitemap: https://kavathe-wai.pages.dev/sitemap.xml
+Sitemap: https://kavathe-wai.vikrant-jadhav20.workers.dev/sitemap.xml
