@@ -1,45 +1,36 @@
 <!doctype html>
-<!-- Share picture (WhatsApp / Facebook preview) for images/og-banner.jpg: open at 1200 x 630 and save a screenshot as JPG. When the Gram Daivat photo is in, point the middle frame to ../images/village-god-600.webp. -->
+<!-- Share picture (WhatsApp / Facebook preview) for images/og-banner.jpg: open at 1200 x 630 and save a screenshot as JPG.
+     Uses the site's own styles and drawing, so it always matches the home page. -->
 <html lang="mr"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;600;700;800&family=Eczar:wght@700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@700&family=Anek+Devanagari:wght@800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/kavathe.css">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body { position: relative; font-family: "Mukta", sans-serif; color: #fff;
-    background: radial-gradient(circle at 74% 40%, rgba(255,186,8,.35), transparent 55%), linear-gradient(135deg, #6A040F 0%, #9D0208 45%, #E85D04 100%); }
-  .rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 74% 42%, rgba(255,255,255,.07) 0 6deg, transparent 6deg 14deg); }
-  .hills { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: rgba(0,0,0,.22);
-    clip-path: polygon(0 60%, 13% 25%, 25% 50%, 38% 10%, 52% 45%, 65% 20%, 78% 50%, 92% 22%, 100% 40%, 100% 100%, 0 100%); }
-  .dots { position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
-    background: radial-gradient(circle at 13px 13px, #FFBA08 9px, transparent 10px) 0 0 / 26px 26px repeat-x; }
-  .txt { position: absolute; left: 64px; top: 52px; width: 560px; }
-  .jai { color: #FFBA08; font-weight: 700; font-size: 32px; letter-spacing: 0; }
-  .ap { font-size: 40px; font-weight: 600; margin-top: 14px; color: #FFE8B0; }
-  h1 { margin: -18px 0 0; font-family: "Eczar", serif; font-weight: 700; font-size: 168px; line-height: 1.15; color: #FFF3C4; text-shadow: 0 6px 24px rgba(0,0,0,.35); }
-  .place { font-size: 38px; font-weight: 700; margin-top: -6px; }
-  .tag { margin-top: 14px; font-size: 28px; font-weight: 600; color: #FFD166; }
-  .chips { margin-top: 24px; display: flex; gap: 10px; flex-wrap: nowrap; }
-  .chips span { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 3px 13px 5px; font-size: 21px; font-weight: 600; white-space: nowrap; }
-  .frames { position: absolute; right: 48px; top: 92px; display: flex; align-items: flex-end; gap: 18px; }
-  .f { width: 150px; height: 220px; border-radius: 75px 75px 18px 18px; overflow: hidden; border: 5px solid #FFBA08; box-shadow: 0 10px 30px rgba(0,0,0,.35); background: #FFF3C4; }
-  .f.big { width: 190px; height: 290px; border-radius: 95px 95px 20px 20px; }
-  .f img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
-  .cap { position: absolute; right: 48px; top: 400px; width: 544px; display: flex; justify-content: space-between; font-size: 19px; font-weight: 600; color: #FFE8B0; text-align: center; }
-  .cap span { width: 150px; } .cap span.mid { width: 190px; }
+  .hero { --hh: 630px; --sh: 630px; --ax: 862px; height: 630px; }
+  .sc-sun { animation: none; }
+  .hero-inner { width: auto; margin: 0 0 0 48px; padding-top: 34px; }
+  .hero-center { --n: 226px; }
+  .jai { font-size: 27px; }
+  .village-sub { font-size: 32px; }
 </style></head>
 <body>
-  <div class="rays"></div><div class="hills"></div><div class="dots"></div>
-  <div class="txt">
+<section class="hero">
+  <div class="scene">
+    <i class="sc-sky"></i><i class="sc-sun"></i><i class="sc-people"></i>
+    <svg class="jhenda" data-size="252 156" style="--x:1754;--y:27;--w:252;--h:156"></svg>
+    <svg class="jhenda" data-size="74 46" style="--x:1290;--y:424;--w:74;--h:46"></svg>
+    <svg class="jhenda" data-size="78 48" style="--x:2120;--y:412;--w:78;--h:48"></svg>
+    <svg class="jhenda" data-size="96 60" style="--x:980;--y:456;--w:96;--h:60"></svg>
+    <svg class="jhenda" data-size="100 62" style="--x:2290;--y:396;--w:100;--h:62"></svg>
+    <svg class="jhenda" data-size="96 60" style="--x:420;--y:504;--w:96;--h:60"></svg>
+    <b class="phalak" style="--x:1642;--y:526;--a:-4deg">चले जाव</b>
+    <b class="phalak" style="--x:1822;--y:534;--a:3deg">वंदे मातरम्</b>
+  </div>
+  <div class="hero-inner"><div class="hero-center">
     <div class="jai">॥ जय शिवराय • जय शंभुराजे ॥</div>
-    <div class="ap">आपले</div>
-    <h1>कवठे</h1>
-    <div class="place">ता. वाई • जि. सातारा • महाराष्ट्र</div>
-    <div class="tag">आपले गाव, आपली ओळख, आपला अभिमान</div>
-    <div class="chips"><span>📰 बातम्या</span><span>🎯 योजना</span><span>🌾 बाजारभाव</span><span>🌤️ हवामान</span></div>
-  </div>
-  <div class="frames">
-    <div class="f"><img src="../images/shivaji-maharaj-600.webp" alt=""></div>
-    <div class="f big"><img src="../images/placeholder-god.svg" alt=""></div>
-    <div class="f"><img src="../images/sambhaji-maharaj-600.webp" alt=""></div>
-  </div>
-  <div class="cap"><span>छत्रपती शिवाजी महाराज</span><span class="mid">ग्रामदैवत</span><span>छत्रपती संभाजी महाराज</span></div>
+    <h1><span class="kranti">क्रांतिकारकांचे गाव</span> <span class="village-title">कवठे</span></h1>
+    <p class="village-sub">ता. वाई • जि. सातारा • महाराष्ट्र</p>
+  </div></div>
+</section>
+<script src="../js/flags.js"></script>
 </body></html>

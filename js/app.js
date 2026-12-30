@@ -389,6 +389,7 @@
     shgp: { mr: "🛍️ *बचत गट — उत्पादन*\nउत्पादनाचे नाव: \nबचत गटाचे नाव: \nकिंमत व माप (उदा. ₹२००/किलो): \nऑर्डरसाठी फोन: \n(उत्पादनाचा फोटो सोबत पाठवा)", en: "🛍️ *Self-help group — product*\nProduct: \nGroup name: \nPrice & unit (e.g. ₹200/kg): \nPhone for orders: \n(Send a product photo)" },
     pride: { mr: "🎖️ *गावाचा अभिमान — नाव सुचवा*\nनाव: \nपद / यश (उदा. सरकारी नोकरी, डॉक्टर): \nवर्ष: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🎖️ *Village pride — suggest a name*\nName: \nPost / achievement: \nYear: \n(Send a photo; take the family's consent)" },
     farmer: { mr: "🌟 *यशस्वी शेतकरी — नाव सुचवा*\nशेतकऱ्याचे नाव: \nपीक / प्रयोग: \nकाय वेगळे केले व काय यश मिळाले: \nसंपर्क (त्यांच्या परवानगीने): \n(📷 फोटो सोबत पाठवा)", en: "🌟 *Successful farmer — suggest a name*\nFarmer's name: \nCrop / experiment: \nWhat they did differently and the result: \nContact (with their permission): \n(📷 send a photo too)" },
+    ff: { mr: "🇮🇳 *कवठ्याचे स्वातंत्र्यसैनिक — माहिती*\nनाव: \nजन्म व मृत्यू वर्ष: \nस्वातंत्र्यलढ्यातील कार्य: \nआठवण / पुरावा (सन्मानपत्र, पुस्तक, बातमी): \nपाठवणाऱ्याचे नाव व नाते: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🇮🇳 *Freedom fighter of Kavathe — info*\nName: \nBorn / died (years): \nPart in the freedom struggle: \nMemory / proof (certificate, book, news): \nYour name and relation: \n(Send a photo; take the family's consent)" },
     soldier: { mr: "🪖 *आमचे जवान — माहिती*\nनाव: \nसेवा (सैन्य / नौदल / वायुदल / निमलष्करी): \nसध्या सेवेत / माजी सैनिक / शहीद: \nवर्षे: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🪖 *Our soldiers — info*\nName: \nService (Army / Navy / Air Force / CAPF): \nServing / ex-serviceman / martyr: \nYears: \n(Send a photo; take the family's consent)" }
   };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-svc-send]"); if (b) waAdmin(L(SVC_TEMPLATES[b.dataset.svcSend] || SVC_TEMPLATES.svc)); });
@@ -1067,13 +1068,23 @@
         <div class="pride-txt"><b>${esc(L(p.name))}</b><small>${c[0]} ${esc(L(p.role) || lbl3(c))}${p.year ? " • " + esc(p.year) : ""}</small>${L(p.note) ? `<p>${esc(L(p.note))}</p>` : ""}</div></div>`; }).join("")
       : emptyNote("pride");
     const order = { martyr: 0, serving: 1, ex: 2 };
-    const so = SOLDIERS.slice().sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3));
+    const so = SOLDIERS.filter(s => s.status !== "ff").sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3));
     $("#soldierList").innerHTML = so.length ? so.map(s => { const st = SOLDIER_ST[s.status] || SOLDIER_ST.serving; return `<div class="pride-card soldier ${s.status === "martyr" ? "martyr" : ""}">
         <div class="pride-pic">${personPic(s, st[0])}</div>
         <div class="pride-txt"><b>${s.status === "martyr" ? t("martyr_prefix") + " " : ""}${esc(L(s.name))}</b><small><span class="st-chip st-${esc(s.status || "serving")}">${st[0]} ${esc(lbl3(st))}</span>${L(s.force) ? " " + esc(L(s.force)) : ""}${L(s.years) ? " • " + esc(L(s.years)) : ""}</small>
         ${L(s.note) ? `<p>${esc(L(s.note))}</p>` : ""}${s.status === "martyr" ? `<p class="martyr-line">🙏 ${t("martyr_line")}</p>` : ""}</div></div>`; }).join("")
       : emptyNote("soldier");
-    $("#prideMore").innerHTML = PRIDE.length || SOLDIERS.length ? `<button class="link-btn" type="button" data-svc-send="pride">➕ ${t("pride_suggest")}</button> • <button class="link-btn" type="button" data-svc-send="soldier">🪖 ${t("soldier_suggest")}</button>` : "";
+    $("#prideMore").innerHTML = PRIDE.length || so.length ? `<button class="link-btn" type="button" data-svc-send="pride">➕ ${t("pride_suggest")}</button> • <button class="link-btn" type="button" data-svc-send="soldier">🪖 ${t("soldier_suggest")}</button>` : "";
+  }
+
+  /* ---------------- 🇮🇳 Freedom fighters: soldiers list entries with status "ff"; until names arrive, three empty places of honour ---------------- */
+  function renderFighters() {
+    const ff = SOLDIERS.filter(s => s.status === "ff"), ask = (k, cls) => `<button class="${cls}" type="button" data-svc-send="ff">${t(k)}</button>`;
+    const bust = (id) => `<svg aria-hidden="true"><use href="images/icons.svg#${id}"/></svg>`;
+    $("#ffList").innerHTML = ff.length ? ff.map(s => `<figure class="stamp"><div class="ff-pic">${s.photo ? `<img ${imgSrc(s.photo, true)} alt="" loading="lazy">` : bust("v-topi")}</div>
+        <figcaption><b>${esc(L(s.name))}</b>${L(s.years) ? `<small>${esc(L(s.years))}</small>` : ""}${L(s.force) ? `<small>${esc(L(s.force))}</small>` : ""}${L(s.note) ? `<p>${esc(L(s.note))}</p>` : ""}</figcaption></figure>`).join("")
+      : ["v-topi", "v-padar", "v-pheta"].map(id => `<div class="stamp"><div class="ff-pic">${bust(id)}</div></div>`).join("");
+    $("#ffNote").innerHTML = ff.length ? ask("ff_more", "link-btn") : `${t("ff_empty")} ${ask("ff_send", "btn btn-primary")}`;
   }
 
   /* ---------------- 🗳️ Village survey (several questions) + idea box ---------------- */
@@ -2322,7 +2333,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
   }
 
   function flowerRain(opts = {}) {
-    const host = $(".hero"); if (!host || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const host = $(".inspire"); if (!host || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const hr = host.getBoundingClientRect(), W = hr.width, H = host.offsetHeight;
     const frames = opts.frames || $$(".hero-portraits .portrait-frame");
     const tg = frames.map(f => { const r = f.getBoundingClientRect(); return { x: r.left - hr.left + r.width / 2, w: r.width, y: r.top - hr.top, h: r.height }; }).filter(t => t.w);
@@ -2343,11 +2354,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     host.appendChild(layer);
     setTimeout(() => layer.remove(), (last + 0.6) * 1000);
   }
-  // On every visit, once the portraits are in place; tap a portrait to offer flowers again
-  Promise.race([Promise.all($$(".hero-portraits img").map(i => i.complete ? 0 : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 1800))])
-    // start only after the page has finished opening and the phone is free, so the opening stays quick
-    .then(() => new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r, { once: true })))
-    .then(() => setTimeout(() => (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(() => flowerRain(), { timeout: 1500 }), 600));
+  // Tap a portrait to offer flowers (this site does not start a shower by itself on opening)
   $$(".hero-portraits .portrait-frame").forEach(f => { f.style.cursor = "pointer"; f.addEventListener("click", () => flowerRain({ frames: [f], n: 24, spread: 1.2 })); });
 
   /* ---------------- I ❤️ the village: one heart per phone, counted on the free abacus counter ---------------- */
@@ -2400,20 +2407,21 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
   }
   function sfDraw(cv) {
     const [W, H] = SF_SIZES[SF.size], c = cv.getContext("2d"); cv.width = W; cv.height = H;
-    const vill = L(CONFIG.villageName), sub = `${t("taluka")} ${L(CONFIG.taluka)} • ${t("district")} ${L(CONFIG.district)}`;
+    const vill = L(CONFIG.villageName), sub = `${t("kranti")} • ${t("taluka")} ${L(CONFIG.taluka)} • ${t("district")} ${L(CONFIG.district)}`;
     // photo (cover + zoom + offset) or a placeholder
     if (SF.img) {
       const s = Math.max(W / SF.img.width, H / SF.img.height) * SF.zoom, w = SF.img.width * s, h = SF.img.height * s;
       SF.ox = Math.min(Math.max(SF.ox, W - w), 0); SF.oy = Math.min(Math.max(SF.oy, H - h), 0);   // keep the photo covering the frame
       c.drawImage(SF.img, SF.ox, SF.oy, w, h);
     } else {
-      const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#7C1D12"); g.addColorStop(1, "#EA580C"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#16215A"); g.addColorStop(1, "#3B50BC"); c.fillStyle = g; c.fillRect(0, 0, W, H);
       c.fillStyle = "rgba(255,255,255,.9)"; c.textAlign = "center"; c.font = `700 64px Mukta, sans-serif`; c.fillText("📸 " + t("sf_pick_hint"), W / 2, H * 0.42);
     }
     const fl = sfFlowers(), flower = (k, x, y, r, rot = 0) => { const im = fl[k]; if (!im.complete || !im.naturalWidth) return; c.save(); c.translate(x, y); c.rotate(rot); c.drawImage(im, -r, -r, r * 2, r * 2); c.restore(); };
     // bottom shade for the text
     const shadeTop = H * (SF.style === "simple" ? 0.7 : 0.62), g2 = c.createLinearGradient(0, shadeTop, 0, H);
-    g2.addColorStop(0, "rgba(60,8,4,0)"); g2.addColorStop(0.45, "rgba(60,8,4,.72)"); g2.addColorStop(1, "rgba(50,6,3,.95)");
+    const sh = SF_FEST[SF.style] ? "60,8,4" : "14,21,60";   // festival frames keep their warm shade
+    g2.addColorStop(0, `rgba(${sh},0)`); g2.addColorStop(0.45, `rgba(${sh},.72)`); g2.addColorStop(1, `rgba(${sh},.95)`);
     c.fillStyle = g2; c.fillRect(0, shadeTop, W, H - shadeTop);
     if (SF_FEST[SF.style]) return sfDrawFest(c, W, H, flower, SF.style);
     if (SF.style === "gold" || SF.style === "saffron") {
@@ -2433,14 +2441,14 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       // saffron band with "Jai Shivray" on top and bhagwa flags in the corners
       const g3 = c.createLinearGradient(0, 0, 0, 150); g3.addColorStop(0, "rgba(234,88,12,.95)"); g3.addColorStop(1, "rgba(234,88,12,0)");
       c.fillStyle = g3; c.fillRect(0, 0, W, 170);
-      c.fillStyle = "#FFF7D6"; c.textAlign = "center"; c.font = `700 50px Eczar, Mukta, serif`; c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 8;
+      c.fillStyle = "#FFF7D6"; c.textAlign = "center"; c.font = `800 50px "Anek Devanagari", Mukta, sans-serif`; c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 8;
       c.fillText(t("jai"), W / 2, 100); c.shadowBlur = 0;
       for (const sx of [1, -1]) { const x0 = sx > 0 ? 60 : W - 60; c.fillStyle = "#7C2D12"; c.fillRect(x0 - 4, 120, 8, 180);
         c.fillStyle = "#F97316"; c.beginPath(); c.moveTo(x0, 124); c.lineTo(x0 + sx * 110, 160); c.lineTo(x0 + sx * 40, 176); c.lineTo(x0 + sx * 110, 205); c.lineTo(x0, 215); c.closePath(); c.fill(); }
     }
     // "I ❤️ the village" pill
     const big = SF.size === "status" ? 96 : 84, yUrl = H - (SF.style === "simple" ? 40 : 58), ySub = yUrl - (SF.size === "status" ? 70 : 60), yName = ySub - 64;
-    c.font = `700 ${big}px Eczar, Mukta, serif`; const vw = c.measureText(vill).width;
+    c.font = `800 ${big}px "Anek Devanagari", Mukta, sans-serif`; const vw = c.measureText(vill).width;
     c.font = `700 ${big * 1.05}px Georgia, serif`; const iw = c.measureText("I").width;
     const hw = big * 0.95, gap = big * 0.28, pw = iw + hw + vw + gap * 2 + big * 1.1, ph = big * 1.45, px = (W - pw) / 2, py = (SF.name ? yName : ySub) - 62 - ph / 2;
     c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 24; c.fillStyle = "#FFFFFF";
@@ -2449,7 +2457,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     let x = px + big * 0.55; c.textBaseline = "middle"; c.textAlign = "left";
     c.fillStyle = "#111827"; c.font = `700 ${big * 1.05}px Georgia, serif`; c.fillText("I", x, py + big * 0.04); x += iw + gap;
     c.save(); c.translate(x, py - hw * 0.45); c.scale(hw / 32, hw / 32); c.fillStyle = "#E11D48"; c.fill(HEART); c.restore(); x += hw + gap;
-    c.fillStyle = "#9A3412"; c.font = `700 ${big}px Eczar, Mukta, serif`; c.fillText(vill, x, py + big * 0.08);
+    c.fillStyle = "#16215A"; c.font = `800 ${big}px "Anek Devanagari", Mukta, sans-serif`; c.fillText(vill, x, py + big * 0.08);
     // name, place, site
     c.textAlign = "center"; c.textBaseline = "alphabetic"; c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 6;
     if (SF.name) { c.fillStyle = "#FFFFFF"; c.font = `700 50px Mukta, sans-serif`; c.fillText(`${t("sf_me")} ${SF.name}`, W / 2, yName); }
@@ -2505,7 +2513,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     const tl = right ? fx + 186 : mx + mr + 28, trr = right ? mx - mr - 28 : fx - 186, tx = (tl + trr) / 2, fit = (txt, px, wt, fam, maxW) => { let f = px; c.font = `${wt} ${f}px ${fam}`; while (f > 20 && c.measureText(txt).width > maxW) { f -= 2; c.font = `${wt} ${f}px ${fam}`; } return f; };
     c.fillStyle = "#FFF7D6"; fit(K("jai"), 40, 700, "Mukta, sans-serif", trr - tl + 40); c.fillText(K("jai"), tx, my - 62);
     const tg = c.createLinearGradient(0, my - 40, 0, my + 70); tg.addColorStop(0, "#FFFBEB"); tg.addColorStop(1, "#FBBF24");
-    c.fillStyle = tg; fit(K("title"), 118, 700, "Eczar, Mukta, serif", trr - tl); c.fillText(K("title"), tx, my + 52);
+    c.fillStyle = tg; fit(K("title"), 118, 800, '"Anek Devanagari", Mukta, sans-serif', trr - tl); c.fillText(K("title"), tx, my + 52);
     c.fillStyle = "#FFE8A3"; c.font = `600 36px Mukta, sans-serif`; c.fillText(fk === "yatra" ? sfYatraDate() : K("date"), tx, my + 108);
     c.shadowBlur = 0;
     // greeting ribbon at the bottom
@@ -2541,7 +2549,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       </div>
       <p class="muted sf-note">🔒 ${t("sf_private")}</p>`);
     const cv = $("#sfCanvas"), redraw = () => sfDraw(cv);
-    try { await Promise.all([document.fonts.load("700 80px Eczar"), document.fonts.load("700 50px Mukta")]); } catch {}
+    try { await Promise.all([document.fonts.load('800 80px "Anek Devanagari"', "कवठे"), document.fonts.load("700 50px Mukta", "कवठे")]); } catch {}
     [...sfFlowers(), ...Object.keys(SF_FEST).map(sfFestImg)].forEach(i => i.complete || i.addEventListener("load", redraw, { once: true }));
     redraw();
     $("#sfFile").onchange = (e) => {
@@ -3224,7 +3232,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       { i: { title: { mr: "सण-उत्सव व पंचांग", en: "Festivals & panchang" }, desc: { mr: "एकादशी संकष्टी पौर्णिमा अमावास्या सण", en: "ekadashi sankashti purnima amavasya festival" } }, sec: "events", lbl: "nav_events" },
       { i: { title: { mr: "पशुवैद्यकीय मदत 1962", en: "Veterinary help 1962" }, desc: { mr: "जनावरे पशु डॉक्टर लसीकरण", en: "animal cattle vet vaccination" } }, sec: "pashuvaidya", lbl: "nav_agri" },
       ...PRIDE.map(p => ({ i: { title: p.name, desc: p.role }, sec: "pride", lbl: "nav_pride" })),
-      ...SOLDIERS.map(p => ({ i: { title: p.name, desc: p.force }, sec: "pride", lbl: "nav_pride" })),
+      ...SOLDIERS.map(p => ({ i: { title: p.name, desc: p.force }, sec: p.status === "ff" ? "gatha" : "pride", lbl: p.status === "ff" ? "nav_gatha" : "nav_pride" })),
       { i: { title: { mr: "महिला बचत गट", en: "Women's self-help groups" }, desc: { mr: "बचत गट महिला उत्पादने लोणचे पापड मसाले फराळ शिवणकाम", en: "SHG women products pickles papad spices snacks tailoring" } }, sec: "bachatgat", lbl: "nav_shg" },
       ...SHG_GROUPS.map(g => ({ i: { title: g.name, desc: g.about }, sec: "bachatgat", lbl: "nav_shg" })),
       { i: { title: { mr: "आरोग्य टिप्स", en: "Health tips" }, desc: { mr: "आरोग्य टीप आजची डॉक्टर ताप डेंग्यू उष्माघात थंडी ORS गर्भवती बाळ लसीकरण सर्पदंश फवारणी 108", en: "health tip today doctor fever dengue heatstroke ORS pregnancy baby vaccination snakebite spraying" } }, sec: "arogya", lbl: "nav_hl" },
@@ -3285,10 +3293,10 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     $("#searchInput").placeholder = t("search_ph");
     $("#chatName").placeholder = t("chat_name");
     $("#chatText").placeholder = t("chat_msg");
-    document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
+    document.title = `${lang === "mr" ? `${t("kranti")} ${L(CONFIG.villageName)}` : `${L(CONFIG.villageName)}, ${t("kranti")}`}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
-    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderShg(); renderFin(); renderYojana(); renderHealth(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderFighters(); renderShg(); renderFin(); renderYojana(); renderHealth(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); renderSubnav();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -3313,6 +3321,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
   /* ---------------- Nav / scroll ---------------- */
   $("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
   $$("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
+  document.addEventListener("click", (e) => { if (!e.target.closest("#header")) $("#nav").classList.remove("open"); });
   const toEnd = $("#toEnd");
   const onScrollBtns = () => {
     $("#toTop").classList.toggle("show", scrollY > 600);
@@ -3548,7 +3557,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       }
       if ("caches" in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
       // fetch the core files past every cache, so the reload shows today's version
-      await Promise.all(["./", "css/style.css", "js/config.js", "js/data.js", "js/app.js", "manifest.json"]
+      await Promise.all(["./", "css/style.css", "css/kavathe.css", "js/flags.js", "js/config.js", "js/data.js", "js/app.js", "manifest.json"]
         .map(u => fetch(u, { cache: "reload" }).catch(() => {})));
     } catch {}
     location.reload();

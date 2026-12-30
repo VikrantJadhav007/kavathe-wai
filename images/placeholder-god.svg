@@ -1,21 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
-  <defs>
-    <radialGradient id="bg" cx=".5" cy=".4" r=".8">
-      <stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#E85D04"/>
-    </radialGradient>
-  </defs>
-  <rect width="300" height="400" fill="url(#bg)"/>
-  <g transform="translate(0,36)">
-  <!-- Temple shikhara -->
-  <path d="M150 40 L150 60" stroke="#9D0208" stroke-width="4"/>
-  <path d="M150 52 L172 60 L150 66 Z" fill="#E85D04"/>
-  <path d="M150 66 C128 110 110 140 96 180 H204 C190 140 172 110 150 66 Z" fill="#9D0208"/>
-  <rect x="84" y="180" width="132" height="16" fill="#6A040F"/>
-  <rect x="96" y="196" width="108" height="110" fill="#9D0208"/>
-  <path d="M130 306 V250 a20 20 0 0 1 40 0 V306 Z" fill="#FFBA08"/>
-  <!-- diya -->
-  <ellipse cx="150" cy="290" rx="10" ry="4" fill="#6A040F"/>
-  <path d="M150 272 q6 8 0 16 q-6 -8 0 -16Z" fill="#FF7B00"/>
-  <rect x="70" y="306" width="160" height="14" fill="#6A040F"/>
+  <!-- Stands in until the Gram Daivat photo is added: a brass samai (oil lamp) -->
+  <rect width="300" height="400" fill="#16215A"/>
+  <circle cx="150" cy="118" r="78" fill="#23348F"/><circle cx="150" cy="118" r="48" fill="#3B50BC"/>
+  <path d="M150 70 q22 30 0 58 q-22 -28 0 -58Z" fill="#F9A72B"/><path d="M150 94 q9 16 0 32 q-9 -16 0 -32Z" fill="#FFF6D6"/>
+  <g fill="#E0A53A">
+    <path d="M92 132 H208 Q200 160 150 162 Q100 160 92 132Z"/>
+    <rect x="143" y="160" width="14" height="136"/>
+    <ellipse cx="150" cy="184" rx="20" ry="8"/><ellipse cx="150" cy="232" rx="25" ry="9"/><ellipse cx="150" cy="280" rx="20" ry="8"/>
+    <path d="M132 294 H168 Q176 322 218 332 V346 H82 V332 Q124 322 132 294Z"/>
   </g>
 </svg>

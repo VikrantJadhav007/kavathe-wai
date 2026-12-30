@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9D0208"/><stop offset="1" stop-color="#F48C06"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="28" fill="url(#g)"/>
-  <!-- Bhagwa flag -->
-  <line x1="40" y1="22" x2="40" y2="104" stroke="#FFE8A3" stroke-width="5" stroke-linecap="round"/>
-  <path d="M42 24 L98 40 L60 48 L94 62 L42 70 Z" fill="#FFBA08"/>
-  <!-- hills -->
-  <path d="M8 112 L38 84 L58 100 L80 76 L120 112 Z" fill="#6A040F" opacity=".75"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><clipPath id="c"><rect width="128" height="128" rx="26"/></clipPath></defs><g clip-path="url(#c)"><rect width="128" height="128" fill="#16215A"/><circle cx="64" cy="58" r="42" fill="#F9A72B"/><g transform="translate(64 66)scale(2.05)"><path d="M-28,130C-29,90 -28,60 -25,43C-24,31.5 -16,27 -10,23H10C16,27 24,31.5 25,43C28,60 29,90 28,130Z" fill="#3A50B5"/><path d="M-25,42C-24,31.5 -16,27 -11,23.6M25,42C24,31.5 16,27 11,23.6" fill="none" stroke="#AEB9EE" stroke-width="1.3" stroke-linecap="round"/><path d="M-1,34C-2.4,58 0,84 -1.4,128M-17,42C-13,58 -16,80 -18,104M17,42C13,58 16,80 18,104" fill="none" stroke="#24357F" stroke-width="1.7" stroke-linecap="round"/><path d="M-6,8H6C6,16 7,20.4 11.4,23.6C5,28 -5,28 -11.4,23.6C-7,20.4 -6,16 -6,8Z" fill="#8A4C2B"/><path d="M-11.4,23.8C-5,28.6 5,28.6 11.4,23.8" fill="none" stroke="#24357F" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="-10" cy="1.6" rx="2.3" ry="3.7" fill="#8A4C2B"/><ellipse cx="10" cy="1.6" rx="2.3" ry="3.7" fill="#8A4C2B"/><ellipse cx="0" cy="1.4" rx="9.9" ry="12.6" fill="#8A4C2B"/><path d="M-9.9,-5C-10.3,-1 -10,1.4 -9.2,3C-7,4.6 -5.5,8.6 0,8.6C5.5,8.6 7,4.6 9.2,3C10,1.4 10.3,-1 9.9,-5Z" fill="#1B1220"/><g transform="rotate(0)"><path d="M-10.9,-1C-12,-5 -11.8,-8 -11,-10.6C-9,-15 -4,-20 0,-22C4,-20 9,-15 11,-10.6C11.8,-8 12,-5 10.9,-1C5,1.6 -5,1.6 -10.9,-1Z" fill="#F8F3E6"/><path d="M-11.2,-7.6C-6,-8.6 -2,-11 0,-14.4C2,-11 6,-8.6 11.2,-7.6M0,-21V-14.6" fill="none" stroke="#7F8BC0" stroke-width="1.2" stroke-linecap="round"/></g></g></g></svg>

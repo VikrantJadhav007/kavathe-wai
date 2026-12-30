@@ -1558,7 +1558,7 @@
     const BG = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(g => [g, g]);
     const PAN_T = [["festival", "सण-उत्सव"], ["ekadashi", "एकादशी"], ["sankashti", "संकष्टी"], ["purnima", "पौर्णिमा"], ["amavasya", "अमावास्या"], ["village", "गावातील यात्रा"]];
     const PR_T = [["govt", "सरकारी सेवा"], ["army", "संरक्षण दल"], ["police", "पोलीस"], ["doctor", "डॉक्टर"], ["engineer", "इंजिनिअर"], ["teacher", "शिक्षण"], ["sports", "क्रीडा"], ["business", "उद्योग"], ["public", "सामाजिक / राजकीय कार्य"], ["other", "इतर"]];
-    const SO_T = [["serving", "सध्या सेवेत"], ["ex", "माजी सैनिक"], ["martyr", "शहीद"]];
+    const SO_T = [["serving", "सध्या सेवेत"], ["ex", "माजी सैनिक"], ["martyr", "शहीद"], ["ff", "स्वातंत्र्यसैनिक (मुख्यपृष्ठावर दिसतो)"]];
     const servicesTab = { id: "services", icon: "🧰", name: "सेवा", help: "एसटी बस वेळा, डॉक्टर / मेडिकल, गावातील कारागीर व सेवा आणि रक्तदाते. फोन नंबर फक्त संबंधित व्यक्तीच्या संमतीने जोडा.", sections: [
       { key: "BUSES", title: "🚌 एसटी बस वेळापत्रक", sum: (x) => `${x.time || ""} → ${txt(x.to)}`, add: () => ({ time: "", to: bi(), via: bi(), kind: bi(), days: bi() }),
         f: [F.time("time", "सुटण्याची वेळ", { req: true }), F.bi("to", "कुठे जाते (उदा. वाई)", { req: true }), F.bi("via", "मार्गे (ऐच्छिक)"), F.bi("kind", "प्रकार (उदा. साधी / शिवशाही)"), F.bi("days", "दिवस (उदा. रोज / रविवार सोडून)")] },
@@ -1570,10 +1570,10 @@
         sum: (x) => `${x.group || "?"} • ${txt(x.name)}${x.consent ? "" : " (संमती नाही — लपवलेले)"}`, add: () => ({ name: bi(), group: "O+", phone: "", last: "", consent: false }),
         f: [F.bi("name", "नाव", { req: true }), F.sel("group", "रक्तगट", BG), F.phone("phone", "फोन नंबर", { req: true }), F.date("last", "शेवटचे रक्तदान (ऐच्छिक)"), F.bool("consent", "✅ रक्तदात्याची संमती घेतली आहे")] }
     ] };
-    const prideTab = { id: "pride", icon: "🎖️", name: "अभिमान", help: "गावाचे नाव उज्ज्वल करणारे (सरकारी सेवा, डॉक्टर, इंजिनिअर, खेळाडू…) आणि आमचे जवान / माजी सैनिक / शहीद. कुटुंबाच्या संमतीने जोडा.", sections: [
+    const prideTab = { id: "pride", icon: "🎖️", name: "अभिमान", help: "गावाचे नाव उज्ज्वल करणारे (सरकारी सेवा, डॉक्टर, इंजिनिअर, खेळाडू…) आणि आमचे जवान / माजी सैनिक / शहीद / स्वातंत्र्यसैनिक. कुटुंबाच्या संमतीने जोडा. स्वातंत्र्यसैनिकासाठी 'स्थिती' मध्ये 'स्वातंत्र्यसैनिक' निवडा.", sections: [
       { key: "PRIDE", title: "🎖️ गावाचा अभिमान", sum: (x) => `${txt(x.name)} — ${txt(x.role)}`, add: () => ({ name: bi(), role: bi(), cat: "govt", year: "", note: bi() }),
         f: [F.bi("name", "नाव", { req: true }), F.bi("role", "पद / यश (उदा. तहसीलदार, MBBS डॉक्टर)", { req: true }), F.sel("cat", "प्रकार", PR_T), F.text("year", "वर्ष"), F.img("photo", "फोटो (ऐच्छिक)"), F.bi("note", "थोडक्यात (ऐच्छिक)")] },
-      { key: "SOLDIERS", title: "🪖 आमचे जवान", sum: (x) => `${(SO_T.find(s => s[0] === x.status) || SO_T[0])[1]} • ${txt(x.name)}`, add: () => ({ name: bi(), status: "serving", force: bi(), years: bi(), note: bi() }),
+      { key: "SOLDIERS", title: "🪖 आमचे जवान व स्वातंत्र्यसैनिक", sum: (x) => `${(SO_T.find(s => s[0] === x.status) || SO_T[0])[1]} • ${txt(x.name)}`, add: () => ({ name: bi(), status: "serving", force: bi(), years: bi(), note: bi() }),
         f: [F.bi("name", "नाव (पदासह, उदा. हवालदार …)", { req: true }), F.sel("status", "स्थिती", SO_T), F.bi("force", "सेवा / रेजिमेंट (उदा. भारतीय सैन्य — मराठा लाइट इन्फंट्री)"), F.bi("years", "सेवा काळ (उदा. २००५–२०२२)"), F.img("photo", "फोटो (ऐच्छिक)"), F.bi("note", "थोडक्यात (ऐच्छिक)")] }
     ] };
     TABS.splice(Math.max(1, TABS.findIndex(x => x.id === "career")), 0, servicesTab);

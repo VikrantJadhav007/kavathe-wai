@@ -71,7 +71,9 @@ The token stays only in that browser (untick "remember" on shared phones and log
 **For developers:** `js/data.js` holds the default content; `data/content.json` overrides the sections listed in `js/content-keys.js`. Because the Admin panel commits to `main`, always `git pull --rebase` before pushing code changes. `node tools/export-content.js --force` rebuilds content.json from data.js (this discards Admin edits). `admin.html?demo` opens the editor read-only with the local content for testing.
 
 ## Features
-- Hero banner: Chhatrapati Shivaji Maharaj on the left, the Gram Daivat on the right, village name in the centre
+- Own look, different from the Khanapur site (`css/kavathe.css`, loaded after `css/style.css`): Kavathe as a village of revolutionaries, like a wood-block poster of the 1942 march. Indigo night, rising sun, saffron news line, green footer, block-print icons (`images/icons.svg`), portraits as commemorative stamps
+- Hero banner: "क्रांतिकारकांचे गाव कवठे" over an original drawing (`images/morcha-sky.svg`, `images/morcha.svg`) with waving flags (`js/flags.js`). The flags carry the charkha, as in 1942; the Ashoka Chakra came on 22 July 1947
+- "स्वातंत्र्याची गाथा": names of freedom fighters from Admin → अभिमान → "आमचे जवान व स्वातंत्र्यसैनिक", status "स्वातंत्र्यसैनिक"; empty places of honour until names are added
 - One-tap Marathi ⇄ English switch (the choice is remembered)
 - Scrolling news ticker, daily updates with category filters
 - WhatsApp share, native share and 🔊 read-aloud on every news/job card

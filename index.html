@@ -8,12 +8,12 @@
        service (script, API, video, map) means adding its address here too. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://s3.tradingview.com https://www.gstatic.com https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://www.gstatic.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.youtube-nocookie.com https://www.youtube.com https://maps.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>कवठे, ता. वाई, जि. सातारा | Kavathe Village</title>
-  <meta name="description" content="Kavathe (Kawathe), Taluka Wai, District Satara — village news, notices, government schemes, market rates, health tips and panchang. कवठे गावाची वेबसाइट.">
-  <meta name="theme-color" content="#E85D04">
+  <title>क्रांतिकारकांचे गाव कवठे, ता. वाई, जि. सातारा | Kavathe Village</title>
+  <meta name="description" content="Kavathe (Kawathe), Taluka Wai, District Satara — village news, notices, government schemes, market rates, health tips and panchang. क्रांतिकारकांचे गाव कवठे: गावाची वेबसाइट.">
+  <meta name="theme-color" content="#16215A">
   <meta name="author" content="Vikrant Kalyan Jadhav">
   <!-- Social share preview (WhatsApp / Facebook) -->
-  <meta property="og:title" content="कवठे, ता. वाई, जि. सातारा">
+  <meta property="og:title" content="क्रांतिकारकांचे गाव कवठे, ता. वाई, जि. सातारा">
   <meta property="og:description" content="गाव बातम्या, नोकरी, शेती, शिक्षण — सर्व एका ठिकाणी">
   <meta property="og:image" content="https://kavathe-wai.krantikarakanchegav.workers.dev/images/og-banner.jpg">
   <meta property="og:image:width" content="1200">
@@ -50,32 +50,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Web fonts load without holding up the first paint (phone fonts show until they arrive) -->
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Eczar:wght@600;700&display=swap" rel="stylesheet" media="print" id="fontCss">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Anek+Devanagari:wght@800&display=swap" rel="stylesheet" media="print" id="fontCss">
   <!-- starts the content download now and switches the fonts on (js/boot.js) -->
   <script src="js/boot.js"></script>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Eczar:wght@600;700&display=swap" rel="stylesheet"></noscript>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Anek+Devanagari:wght@800&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="image" href="images/morcha.svg">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kavathe.css">
 </head>
 <body>
-
-<!-- ===== Top bar ===== -->
-<div class="topbar">
-  <div class="container topbar-inner">
-    <span id="liveDate" class="live-date"></span>
-    <span class="visit-chip" id="visitChip" hidden title="">👁️ <b class="visit-num">—</b> <span data-i18n="visitors"></span></span>
-    <div class="topbar-actions">
-      <button class="chip install-chip" id="installChip" hidden>📲 <span data-i18n="install_short"></span></button>
-      <button class="chip refresh-chip" id="refreshBtn" data-i18n-title="refresh_title" aria-label="Refresh"><span class="rf-i" aria-hidden="true">🔄</span></button>
-      <button class="chip" id="fontDown" title="A-">A-</button>
-      <button class="chip" id="fontUp" title="A+">A+</button>
-      <button class="chip" id="themeToggle" title="Dark / Light">🌙</button>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button data-lang="mr" class="active">मराठी</button>
-        <button data-lang="en">English</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- ===== Header / Nav ===== -->
 <div class="net-bar" id="netBar" role="status" aria-live="polite" hidden></div>
@@ -89,11 +72,10 @@
         <small><span data-i18n="taluka"></span> <span data-cfg="taluka"></span>, <span data-i18n="district"></span> <span data-cfg="district"></span></small>
       </span>
     </a>
-    <button class="search-btn" id="searchOpen" aria-label="Search">🔍</button>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav">
       <a href="#home" data-i18n="nav_home"></a>
       <a href="#updates" data-i18n="nav_updates"></a>
+      <a href="#gatha" data-i18n="nav_gatha"></a>
       <a href="#services" data-i18n="nav_services"></a>
       <a href="#yojana" data-i18n="nav_yj"></a>
       <a href="#arogya" data-i18n="nav_hl"></a>
@@ -114,33 +96,81 @@
       <a href="#fund" data-i18n="nav_fund"></a>
       <a href="#contact" data-i18n="nav_contact"></a>
     </nav>
+    <div class="topbar-actions">
+      <button class="chip install-chip" id="installChip" hidden>📲 <span data-i18n="install_short"></span></button>
+      <button class="chip refresh-chip" id="refreshBtn" data-i18n-title="refresh_title" aria-label="Refresh"><span class="rf-i" aria-hidden="true"><svg><use href="images/icons.svg#refresh"/></svg></span></button>
+      <button class="chip" id="fontDown" title="A-">A-</button>
+      <button class="chip" id="fontUp" title="A+">A+</button>
+      <button class="chip" id="themeToggle" title="Dark / Light">🌙</button>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="mr" class="active">मराठी</button>
+      <button data-lang="en">English</button>
+    </div>
+    <button class="search-btn" id="searchOpen" aria-label="Search"><svg aria-hidden="true"><use href="images/icons.svg#search"/></svg></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<!-- ===== Hero ===== -->
+<!-- ===== Hero: the march of 1942. Drawn for this site: images/morcha-sky.svg, images/morcha.svg; the flags wave in js/flags.js.
+     --x --y --w --h are places in the drawing (2400 x 700). ===== -->
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
+  <div class="scene" aria-hidden="true">
+    <i class="sc-sky"></i><i class="sc-sun"></i><i class="sc-people"></i>
+    <svg class="jhenda" data-size="252 156" style="--x:1754;--y:27;--w:252;--h:156"></svg>
+    <svg class="jhenda" data-size="74 46" style="--x:1290;--y:424;--w:74;--h:46"></svg>
+    <svg class="jhenda" data-size="78 48" style="--x:2120;--y:412;--w:78;--h:48"></svg>
+    <svg class="jhenda" data-size="96 60" style="--x:980;--y:456;--w:96;--h:60"></svg>
+    <svg class="jhenda" data-size="100 62" style="--x:2290;--y:396;--w:100;--h:62"></svg>
+    <svg class="jhenda" data-size="96 60" style="--x:420;--y:504;--w:96;--h:60"></svg>
+    <b class="phalak" style="--x:1642;--y:526;--a:-4deg" data-i18n="ph_quit"></b>
+    <b class="phalak" style="--x:1822;--y:534;--a:3deg" data-i18n="ph_vande"></b>
+  </div>
   <div class="container hero-inner">
     <div class="hero-center">
       <!-- गावाचा गजर (उदा. "🚩 … चांगभलं! 🚩"): ग्रामदैवत ठरल्यावर येथे <div class="gajar">…</div> जोडा -->
       <div class="jai" data-i18n="jai"></div>
-      <p class="welcome" data-i18n="welcome"></p>
-      <h1 class="village-title" data-cfg="villageName"></h1>
+      <h1><span class="kranti" data-i18n="kranti"></span> <span class="village-title" data-cfg="villageName"></span></h1>
       <p class="village-sub">
         <span data-i18n="taluka"></span> <span data-cfg="taluka"></span> &nbsp;•&nbsp;
         <span data-i18n="district"></span> <span data-cfg="district"></span> &nbsp;•&nbsp;
         <span data-cfg="state"></span>
       </p>
-      <p><a class="geo-chip" id="geoChip" target="_blank" rel="noopener"></a></p>
-      <p class="tagline" data-i18n="tagline"></p>
-      <div class="love-wrap"><button type="button" class="love-pill" id="lovePill"><span class="lp-i">I</span><svg class="lp-h" viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5 13.7 26.4C5.6 19 .3 14.2.3 8.3.3 3.5 4 0 8.7 0c2.7 0 5.3 1.2 7.3 3.2C18 1.2 20.6 0 23.3 0 28 0 31.7 3.5 31.7 8.3c0 5.9-5.3 10.7-13.4 18.1z"/></svg><span class="lp-v" data-cfg="villageName"></span></button><small class="love-count" id="loveCount"></small><button type="button" class="sf-btn" id="selfieBtn">📸 <span class="sf-long" data-i18n="sf_btn"></span><span class="sf-short" data-i18n="sf_btn_s"></span><span class="sf-shivl" data-i18n="sf_shiv_btn"></span><span class="sf-saml" data-i18n="sf_sam_btn"></span><span class="sf-yatral" data-i18n="sf_yatra_btn"></span></button></div>
       <div class="hero-cta">
-        <a href="#updates" class="btn btn-primary" data-i18n="nav_updates"></a>
+        <a href="#gatha" class="btn btn-primary" data-i18n="gatha_title"></a>
+        <a href="#updates" class="btn btn-line" data-i18n="nav_updates"></a>
         <a href="#fund" class="btn btn-fund">🆘 <span data-i18n="nav_fund"></span></a>
         <button class="btn btn-wa" id="shareSite">🟢 WhatsApp <span data-i18n="share"></span></button>
       </div>
     </div>
+  </div>
+</section>
 
+<!-- ===== Breaking ticker ===== -->
+<div class="ticker">
+  <span class="ticker-label" data-i18n="breaking"></span>
+  <div class="ticker-track"><div class="ticker-move" id="ticker"></div></div>
+</div>
+
+<!-- ===== Date, place, visitors ===== -->
+<div class="container day-strip">
+  <span id="liveDate" class="live-date"></span>
+  <a class="geo-chip" id="geoChip" target="_blank" rel="noopener"></a>
+  <span class="visit-chip" id="visitChip" hidden title="">👁️ <b class="visit-num">—</b> <span data-i18n="visitors"></span></span>
+</div>
+
+<!-- ===== Water / power notices (shown only when there is a notice) ===== -->
+<section class="container live-bar" id="liveBar" hidden></section>
+<section class="container notice-strip" id="noticeStrip" hidden></section>
+
+<!-- ===== Faith and inspiration: three portraits as commemorative stamps ===== -->
+<section class="inspire">
+  <div class="container inspire-in">
+    <div class="inspire-text">
+      <h2 data-i18n="insp_title"></h2>
+      <p class="tagline" data-i18n="tagline"></p>
+      <div class="love-wrap"><button type="button" class="love-pill" id="lovePill"><span class="lp-i">I</span><svg class="lp-h" viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28.5 13.7 26.4C5.6 19 .3 14.2.3 8.3.3 3.5 4 0 8.7 0c2.7 0 5.3 1.2 7.3 3.2C18 1.2 20.6 0 23.3 0 28 0 31.7 3.5 31.7 8.3c0 5.9-5.3 10.7-13.4 18.1z"/></svg><span class="lp-v" data-cfg="villageName"></span></button><small class="love-count" id="loveCount"></small><button type="button" class="sf-btn" id="selfieBtn">📸 <span class="sf-long" data-i18n="sf_btn"></span><span class="sf-short" data-i18n="sf_btn_s"></span><span class="sf-shivl" data-i18n="sf_shiv_btn"></span><span class="sf-saml" data-i18n="sf_sam_btn"></span><span class="sf-yatral" data-i18n="sf_yatra_btn"></span></button></div>
+    </div>
     <div class="hero-portraits">
       <figure class="portrait portrait-left">
         <div class="portrait-frame">
@@ -167,61 +197,79 @@
       </figure>
     </div>
   </div>
-  <div class="toran" aria-hidden="true"></div>
 </section>
-
-<!-- ===== Breaking ticker ===== -->
-<div class="ticker">
-  <span class="ticker-label" data-i18n="breaking"></span>
-  <div class="ticker-track"><div class="ticker-move" id="ticker"></div></div>
-</div>
-
-<!-- ===== Water / power notices (shown only when there is a notice) ===== -->
-<section class="container live-bar" id="liveBar" hidden></section>
-<section class="container notice-strip" id="noticeStrip" hidden></section>
-
-<!-- ===== SOS alerts: turn on for this phone (only admins can send an SOS) ===== -->
-<section class="container sos-optin" id="sosOptin" hidden></section>
-
-<!-- ===== Today's din vishesh (changes every day) ===== -->
-<!-- ===== Women's safety — big button above din vishesh ===== -->
-<section class="container ws-top"><button class="btn ws-emg ws-below" type="button" data-ws-open>🛡️ <span data-i18n="ws_btn"></span></button></section>
-
-<section class="container dv-wrap"><div class="card dv-card" id="dinVishesh"></div></section>
-<section class="container hl-wrap"><div class="card hl-today" id="healthToday"></div></section>
 
 <!-- ===== Quick tiles ===== -->
 <section class="container quick">
-  <a href="#updates" class="tile t1"><span>📰</span><b data-i18n="nav_updates"></b></a>
-  <a href="#career" class="tile t2"><span>💼</span><b data-i18n="nav_career"></b></a>
-  <a href="#agri" class="tile t3"><span>🌾</span><b data-i18n="nav_agri"></b></a>
-  <a href="#edu" class="tile t4"><span>🎓</span><b data-i18n="nav_edu"></b></a>
-  <a href="#events" class="tile t5"><span>📅</span><b data-i18n="nav_events"></b></a>
-  <a href="#chat" class="tile t6"><span>💬</span><b data-i18n="nav_chat"></b></a>
-  <a href="#services" class="tile t1"><span>🧰</span><b data-i18n="nav_services"></b></a>
-  <a href="#yojana" class="tile t3"><span>🎯</span><b data-i18n="nav_yj"></b></a>
-  <a href="#arogya" class="tile t2"><span>💚</span><b data-i18n="nav_hl"></b></a>
-  <a href="#panchang" class="tile t3"><span>🗓️</span><b data-i18n="pan_title"></b></a>
-  <a href="#donorBox" class="tile t2"><span>🩸</span><b data-i18n="donor_title"></b></a>
-  <a href="#bachatgat" class="tile t4"><span>👩‍🌾</span><b data-i18n="nav_shg"></b></a>
-  <a href="#arthik" class="tile t5"><span>💰</span><b data-i18n="nav_fin"></b></a>
+  <a href="#updates" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#news"/></svg><b data-i18n="nav_updates"></b></a>
+  <a href="#career" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#jobs"/></svg><b data-i18n="nav_career"></b></a>
+  <a href="#agri" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#farm"/></svg><b data-i18n="nav_agri"></b></a>
+  <a href="#edu" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#edu"/></svg><b data-i18n="nav_edu"></b></a>
+  <a href="#services" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#tool"/></svg><b data-i18n="nav_services"></b></a>
+  <a href="#yojana" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#aid"/></svg><b data-i18n="nav_yj"></b></a>
+  <a href="#arogya" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#heart"/></svg><b data-i18n="nav_hl"></b></a>
+  <a href="#donorBox" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#drop"/></svg><b data-i18n="donor_title"></b></a>
+  <a href="#events" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#cal"/></svg><b data-i18n="nav_events"></b></a>
+  <a href="#panchang" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#diya"/></svg><b data-i18n="pan_title"></b></a>
+  <a href="#bachatgat" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#women"/></svg><b data-i18n="nav_shg"></b></a>
+  <a href="#arthik" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#rupee"/></svg><b data-i18n="nav_fin"></b></a>
+  <a href="#chat" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#chat"/></svg><b data-i18n="nav_chat"></b></a>
+  <a href="#gatha" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#flag"/></svg><b data-i18n="nav_gatha"></b></a>
+  <a href="#tourism" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#fort"/></svg><b data-i18n="nav_tour"></b></a>
+  <a href="#contact" class="tile"><svg aria-hidden="true"><use href="images/icons.svg#phone"/></svg><b data-i18n="nav_contact"></b></a>
 </section>
 
-<!-- ===== Weather + stats + fact ===== -->
-<section class="container info-row">
+<!-- ===== The freedom struggle. Names come from Admin → अभिमान → आमचे जवान, status "स्वातंत्र्यसैनिक" ===== -->
+<section class="section gatha" id="gatha">
+  <div class="container gatha-in">
+    <div>
+      <div class="section-head light">
+        <h2 data-i18n="gatha_title"></h2>
+        <p data-i18n="gatha_sub"></p>
+      </div>
+      <ol class="gatha-dates">
+        <li><b data-i18n="g1_y"></b><span data-i18n="g1_t"></span></li>
+        <li><b data-i18n="g2_y"></b><span data-i18n="g2_t"></span></li>
+        <li><b data-i18n="g3_y"></b><span data-i18n="g3_t"></span></li>
+      </ol>
+    </div>
+    <div class="ff">
+      <h3 data-i18n="ff_title"></h3>
+      <div class="ff-list" id="ffList"></div>
+      <p class="ff-note" id="ffNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== The village in numbers ===== -->
+<section class="container figures">
+  <h3 data-i18n="at_glance"></h3>
+  <div class="stats" id="stats"></div>
+</section>
+
+<!-- ===== Today board: weather, din vishesh, health tip, fact ===== -->
+<section class="container today">
+  <div class="today-col">
   <div class="card weather-card" id="weather">
     <h3 data-i18n="weather"></h3>
     <div class="weather-body"><div class="loader"></div></div>
-  </div>
-  <div class="card stats-card">
-    <h3 data-i18n="at_glance"></h3>
-    <div class="stats" id="stats"></div>
   </div>
   <div class="card fact-card">
     <h3>💡 <span data-i18n="fact_title"></span></h3>
     <p id="fact"></p>
   </div>
+  </div>
+  <div class="today-col">
+  <div class="card dv-card" id="dinVishesh"></div>
+  <div class="card hl-today" id="healthToday"></div>
+  </div>
 </section>
+
+<!-- ===== SOS alerts: turn on for this phone (only admins can send an SOS) ===== -->
+<section class="container sos-optin" id="sosOptin" hidden></section>
+
+<!-- ===== Women's safety ===== -->
+<section class="container ws-top"><button class="btn ws-emg ws-below" type="button" data-ws-open>🛡️ <span data-i18n="ws_btn"></span></button></section>
 
 <!-- ===== Daily updates ===== -->
 <section class="section" id="updates">
@@ -678,7 +726,7 @@
 
 <footer class="footer">
   <div class="container">
-    <p class="footer-title"><span data-cfg="villageName"></span>, <span data-i18n="taluka"></span> <span data-cfg="taluka"></span>, <span data-i18n="district"></span> <span data-cfg="district"></span></p>
+    <p class="footer-title"><span data-i18n="kranti"></span> <span data-cfg="villageName"></span>, <span data-i18n="taluka"></span> <span data-cfg="taluka"></span>, <span data-i18n="district"></span> <span data-cfg="district"></span></p>
     <p data-i18n="footer_made"></p>
     <p class="muted"><span id="visitWrap" hidden>👁️ <span data-i18n="visitors"></span>: <b id="visitCount" class="visit-num">—</b> &nbsp;|&nbsp; </span>© <span id="year"></span> <b data-i18n="about_site"></b>. <span data-i18n="rights"></span></p>
     <p class="muted credit"><a href="privacy.html" class="admin-link">🔒 <span data-i18n="privacy_link"></span></a> &nbsp;·&nbsp; <a href="admin.html" class="admin-link" rel="nofollow">🔐 Admin</a></p>
@@ -690,11 +738,11 @@
 
 <!-- Mobile bottom nav -->
 <nav class="bottom-nav">
-  <a href="#home">🏠<span data-i18n="nav_home"></span></a>
-  <a href="#updates">📰<span data-i18n="nav_updates"></span></a>
-  <a href="#career">💼<span data-i18n="nav_career"></span></a>
-  <a href="#agri">🌾<span data-i18n="nav_agri"></span></a>
-  <a href="#chat">💬<span data-i18n="nav_chat"></span></a>
+  <a href="#home"><svg aria-hidden="true"><use href="images/icons.svg#home"/></svg><span data-i18n="nav_home"></span></a>
+  <a href="#updates"><svg aria-hidden="true"><use href="images/icons.svg#news"/></svg><span data-i18n="nav_updates"></span></a>
+  <a href="#career"><svg aria-hidden="true"><use href="images/icons.svg#jobs"/></svg><span data-i18n="nav_career"></span></a>
+  <a href="#agri"><svg aria-hidden="true"><use href="images/icons.svg#farm"/></svg><span data-i18n="nav_agri"></span></a>
+  <a href="#chat"><svg aria-hidden="true"><use href="images/icons.svg#chat"/></svg><span data-i18n="nav_chat"></span></a>
 </nav>
 
 <!-- Install-as-app banner (shown once a visitor can install; "Later" hides it for 7 days) -->
@@ -736,6 +784,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="js/flags.js"></script>
 <script src="js/config.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>

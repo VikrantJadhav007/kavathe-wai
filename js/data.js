@@ -20,6 +20,14 @@ const I18N = {
     jai: "॥ जय शिवराय • जय शंभुराजे ॥",
     welcome: "आपले हार्दिक स्वागत आहे",
     tagline: "आपले गाव, आपली ओळख, आपला अभिमान",
+    kranti: "क्रांतिकारकांचे गाव", nav_gatha: "स्वातंत्र्यगाथा", insp_title: "आमचे श्रद्धास्थान, आमची प्रेरणा",
+    ph_quit: "चले जाव", ph_vande: "वंदे मातरम्",
+    gatha_title: "स्वातंत्र्याची गाथा", gatha_sub: "देशाच्या स्वातंत्र्यासाठी लढलेल्या गावकऱ्यांची नावे आणि आठवणी येथे जपतो.",
+    g1_y: "१९४२", g1_t: "‘चले जाव’ आंदोलन सुरू झाले. स्वातंत्र्यासाठी देशभर लोक रस्त्यावर उतरले.",
+    g2_y: "१९४३", g2_t: "सातारा जिल्ह्यात ब्रिटिश सत्तेला आव्हान देणारे प्रतिसरकार उभे राहिले. ते १९४६ पर्यंत चालले.",
+    g3_y: "१९४७", g3_t: "१५ ऑगस्टला भारत स्वतंत्र झाला.",
+    ff_title: "कवठ्याचे स्वातंत्र्यसैनिक", ff_empty: "तुमच्या घरातील स्वातंत्र्यसैनिकाचे नाव, फोटो आणि आठवण पाठवा. कुटुंबाच्या संमतीने ती येथे कायम जपली जाईल.",
+    ff_send: "WhatsApp वर माहिती पाठवा", ff_more: "आणखी नाव कळवा",
     taluka: "ता.", district: "जि.",
     nav_home: "मुख्यपृष्ठ", nav_updates: "गाव बातम्या", nav_career: "नोकरी",
     nav_agri: "शेती", nav_edu: "शिक्षण", nav_tech: "तंत्रज्ञान",
@@ -214,6 +222,14 @@ const I18N = {
     jai: "॥ Jai Shivray • Jai Shambhuraje ॥",
     welcome: "A Warm Welcome To",
     tagline: "Our Village, Our Identity, Our Pride",
+    kranti: "Village of Revolutionaries", nav_gatha: "Freedom story", insp_title: "Our faith, our inspiration",
+    ph_quit: "QUIT INDIA", ph_vande: "VANDE MATARAM",
+    gatha_title: "Our freedom story", gatha_sub: "The names and memories of villagers who fought for the country's freedom are kept here.",
+    g1_y: "1942", g1_t: "The Quit India movement began, and people across the country took to the streets.",
+    g2_y: "1943", g2_t: "A parallel government, the Prati Sarkar, challenged British rule in Satara district. It ran until 1946.",
+    g3_y: "1947", g3_t: "India became independent on 15 August.",
+    ff_title: "Freedom fighters of Kavathe", ff_empty: "Send us the name, a photo and a memory of the freedom fighter in your family. With the family's consent it will be kept here for good.",
+    ff_send: "Send details on WhatsApp", ff_more: "Tell us another name",
     taluka: "Tal.", district: "Dist.",
     nav_home: "Home", nav_updates: "Village News", nav_career: "Jobs",
     nav_agri: "Agriculture", nav_edu: "Education", nav_tech: "Technology",
@@ -1610,7 +1626,8 @@ const VET = {
 };
 
 /* Village pride: { name, role, cat: govt|army|police|doctor|engineer|teacher|sports|business|other, year, photo, note }
-   Our soldiers: { name, status: serving|ex|martyr, force, years, photo, note } — with the family's consent */
+   Our soldiers: { name, status: serving|ex|martyr|ff, force, years, photo, note } — with the family's consent.
+   status "ff" = freedom fighter: shown in the "स्वातंत्र्याची गाथा" section instead of the soldiers list */
 const PRIDE = [];
 /* Women's self-help groups (बचत गट) and their products — free listing, with the group's consent.
    Group:   { name, leader, members, since, photo, about, phone }
