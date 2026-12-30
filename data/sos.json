@@ -1,18 +1,16 @@
 {
- "id": "",
- "active": false,
- "type": "",
+ "id": "sos-myaasqgp",
+ "active": true,
+ "type": "flood",
  "label": {
-  "icon": "",
-  "mr": "",
-  "en": ""
+  "icon": "🌊",
+  "mr": "पूर / अतिवृष्टी",
+  "en": "Flood / heavy rain"
  },
- "text": "",
- "place": "",
- "phone": "",
- "ts": 0,
- "until": 0,
- "by": "",
- "startTs": 0,
- "note": "No SOS yet. Admin → 🚨 SOS writes this file."
+ "text": "test",
+ "place": "test",
+ "phone": "919970541908",
+ "ts": 1798645008121,
+ "until": 1798666608121,
+ "by": "VikrantJadhav007"
 }
