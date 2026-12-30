@@ -2912,7 +2912,8 @@ Wishing you good health, happiness, prosperity and success. May God bless you! 
     // a vote / message tapped before the connection is ready waits for it, so it is shared, not kept only on this phone
     ready(fn) { if (this.fb && !this.live) { this.connect().then(fn); return false; } return true; },
     status() {
-      const el = $("#chatStatus"); el.classList.toggle("busy", this.busy);
+      const el = $("#chatStatus"); el.classList.toggle("busy", this.busy); el.classList.toggle("live", this.live && this.conn && !this.busy);
+      const none = $("#chatMessages .chat-empty"); if (none) none.textContent = this.conn ? t("chat_empty") : "";
       if (this.busy) { el.innerHTML = `${esc(t("chat_busy"))} <button type="button" class="btn btn-outline btn-sm" id="chatRetry">üîÑ ${esc(t("chat_retry"))}</button>`; $("#chatRetry").onclick = () => this.retry(); return; }
       el.textContent = this.live && this.conn ? t("chat_live") : this.fb ? t("chat_wait") : "‚ÑπÔ∏è " + t("chat_local");
     },
@@ -2942,7 +2943,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! 
         <div class="msg ${m.name === this.name ? "me" : ""}"${m.id ? ` data-mid="${esc(m.id)}"` : ""}>
           <b>${esc(m.name)}</b>${quote(m.re)}${esc(m.text)}
           <time>${m.id ? `<button type="button" class="msg-reply" data-reply="${i}" title="${t("chat_reply")}" aria-label="${t("chat_reply")}">‚Ü©Ô∏è</button>` : ""}${m.name === this.name ? "" : `<button type="button" class="msg-flag" data-flag="${i}" title="${t("chat_report")}" aria-label="${t("chat_report")}">üö©</button>`}${when(m)}</time>
-        </div>`).join("");
+        </div>`).join("") || `<p class="chat-empty">${this.conn ? t("chat_empty") : ""}</p>`;
       box.onclick = (e) => {
         const r = e.target.closest("[data-reply]");
         if (r) { const rm = this.shown[r.dataset.reply]; if (rm) this.setReply(rm); return; }
@@ -3823,9 +3824,9 @@ Wishing you good health, happiness, prosperity and success. May God bless you! 
     else if (Notification.permission === "denied") action = `<p class="sos-note">${t("sos_denied")}</p>`;
     else action = `<button class="btn sos-enable" id="sosEnable" type="button">${t("sos_enable")}</button>`;
     el.innerHTML = `<div class="sos-card${on ? " on" : ""}"><span class="sos-ic" aria-hidden="true">üö®</span><div class="sos-card-body">
-      <b>${t("sos_optin_title")}</b>${on ? "" : `<small>${t(push ? "sos_optin_sub" : "sos_optin_sub_wa")}</small>`}${action}${join}</div></div>
-      <div class="sos-card news-card" id="newsOptin" hidden></div>
-      <div class="rep-card"><small>${t("rep_sub")}</small><button class="btn rep-btn" type="button" data-report>${t("rep_btn")}</button></div>`;
+      <b>${t("sos_optin_title")}</b>${on ? "" : `<small>${t(push ? "sos_optin_sub" : "sos_optin_sub_wa")}</small>`}<div class="sos-acts">${action}${join}</div></div></div>
+      <div class="sos-card news-card" id="newsOptin" hidden></div>`;
+    $("#repBox").innerHTML = `<div class="rep-card"><small>${t("rep_sub")}</small><button class="btn rep-btn" type="button" data-report>${t("rep_btn")}</button></div>`;
     el.hidden = false;
     renderNewsOptin();
     if ($("#sosEnable")) $("#sosEnable").onclick = enableSos;
@@ -3833,6 +3834,8 @@ Wishing you good health, happiness, prosperity and success. May God bless you! 
     if ($("#sosIosInstall")) $("#sosIosInstall").onclick = installHelp;
   }
   function initSos() {
+    // a phone that already has both alerts on does not need the cards at the top of the page
+    if (store.get(SOS_TOKEN, "") && store.get(NEWS_KEY, "") && sosSupported() && Notification.permission === "granted") $("#repBox").before($("#sosOptin"));
     $("#sosBar").onclick = () => openSos();
     if (new URLSearchParams(location.search).has("sostest")) openSos(true);
     loadSos();
