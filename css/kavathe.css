@@ -146,9 +146,13 @@ html[lang="en"] .village-title { margin: 0 0 -.08em; }
 .ff-pic { aspect-ratio: 4 / 5; background: #F9A72B; overflow: hidden; }
 .ff-pic svg, .ff-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ff-list .stamp { padding-bottom: 13px; }
-.ff-list figcaption { padding-top: .45rem; line-height: 1.35; }
-.ff-list figcaption b, .ff-list figcaption small { display: block; }
-.ff-list figcaption p { margin: .3rem 0 0; font-size: .9rem; }
+/* named fighters: stamp on the left, words on the right; from four names on, the list takes the whole width */
+.ff-named { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.4rem 2rem; }
+.gatha-in:has(.ff-one:nth-child(4)) { grid-template-columns: minmax(0, 1fr); }
+.ff-one { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.2rem; align-items: center; margin: 0; }
+.ff-one b { display: block; font: 800 1.45rem/1.3 var(--head); color: var(--khadi); }
+.ff-one small { display: block; font-size: 1rem; font-weight: 700; color: var(--kesari); }
+.ff-one p { margin: .4rem 0 0; }
 .ff-note { margin: 1.1rem 0 0; }
 .ff-note .btn { display: block; width: fit-content; margin-top: .9rem; }
 .ff-note .link-btn { color: var(--kesari); }
@@ -298,7 +302,9 @@ section.today { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0
   .tile svg { width: 54px; height: 54px; padding: 9px; }
   .ff-list { gap: .6rem; }
   .ff-list .stamp { padding-bottom: 8px; }
-  .ff-list:has(figure) { grid-template-columns: 1fr 1fr; }
+  .ff-named { gap: 1.2rem; }
+  .ff-one { grid-template-columns: 6.6rem minmax(0, 1fr); gap: .9rem; }
+  .ff-one b { font-size: 1.25rem; }
   .gatha-dates li { grid-template-columns: 5.2rem minmax(0, 1fr); gap: .8rem; }
   .gatha-dates b { font-size: 2.2rem; }
 }

@@ -1081,10 +1081,11 @@
   function renderFighters() {
     const ff = SOLDIERS.filter(s => s.status === "ff"), ask = (k, cls) => `<button class="${cls}" type="button" data-svc-send="ff">${t(k)}</button>`;
     const bust = (id) => `<svg aria-hidden="true"><use href="images/icons.svg#${id}"/></svg>`;
-    $("#ffList").innerHTML = ff.length ? ff.map(s => `<figure class="stamp"><div class="ff-pic">${s.photo ? `<img ${imgSrc(s.photo, true)} alt="" loading="lazy">` : bust("v-topi")}</div>
-        <figcaption><b>${esc(L(s.name))}</b>${L(s.years) ? `<small>${esc(L(s.years))}</small>` : ""}${L(s.force) ? `<small>${esc(L(s.force))}</small>` : ""}${L(s.note) ? `<p>${esc(L(s.note))}</p>` : ""}</figcaption></figure>`).join("")
+    $("#ffList").classList.toggle("ff-named", !!ff.length);
+    $("#ffList").innerHTML = ff.length ? ff.map(s => `<figure class="ff-one"><div class="stamp"><div class="ff-pic">${s.photo ? `<img ${imgSrc(s.photo, true)} alt="" loading="lazy">` : bust("v-topi")}</div></div>
+        <figcaption><b>${esc(L(s.name))}</b>${L(s.force) ? `<small>${esc(L(s.force))}</small>` : ""}${L(s.years) ? `<small>${esc(L(s.years))}</small>` : ""}${L(s.note) ? `<p>${esc(L(s.note))}</p>` : ""}</figcaption></figure>`).join("")
       : ["v-topi", "v-padar", "v-pheta"].map(id => `<div class="stamp"><div class="ff-pic">${bust(id)}</div></div>`).join("");
-    $("#ffNote").innerHTML = ff.length ? ask("ff_more", "link-btn") : `${t("ff_empty")} ${ask("ff_send", "btn btn-primary")}`;
+    $("#ffNote").innerHTML = ff.length > 2 ? ask("ff_more", "link-btn") : `${t("ff_empty")} ${ask("ff_send", "btn btn-primary")}`;
   }
 
   /* ---------------- 🗳️ Village survey (several questions) + idea box ---------------- */
