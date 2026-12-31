@@ -1,4 +1,4 @@
-# आपले कवठे — Kavathe Village Website (कवठे, ता. वाई, जि. सातारा)
+# क्रांतिकारकांचे गाव कवठे — Kavathe Village Website (कवठे, ता. वाई, जि. सातारा)
 
 A bilingual (Marathi / English), mobile-first village website for **Kavathe (Kawathe), Tal. Wai, Dist. Satara**, built from the same code as *आपले खानापूर* as a **separate copy** (the Khanapur site and its repository are not touched). Plain HTML/CSS/JS: no build step.
 

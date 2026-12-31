@@ -1,4 +1,4 @@
-/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.krantikarakanchegav.workers.dev). All rights reserved / सर्व हक्क राखीव.
+/*! © 2026 Vikrant Kalyan Jadhav — क्रांतिकारकांचे गाव कवठे (kavathe-wai.krantikarakanchegav.workers.dev). All rights reserved / सर्व हक्क राखीव.
     Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* Names of the editable data sections in js/data.js that data/content.json can override.
    Used by the website (app.js), the Admin panel (admin.js) and tools/export-content.js. */

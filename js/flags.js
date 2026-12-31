@@ -1,4 +1,4 @@
-/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे. All rights reserved / सर्व हक्क राखीव. */
+/*! © 2026 Vikrant Kalyan Jadhav — क्रांतिकारकांचे गाव कवठे. All rights reserved / सर्व हक्क राखीव. */
 /* The flags in the home page picture wave in the wind. Each <svg class="jhenda" data-size="width height"> gets its cloth here.
    They carry the charkha: that was the flag of 1942 (the Ashoka Chakra replaced it on 22 July 1947).
    Only flags that are on the screen move; with "reduce motion" the cloth is drawn once and stays still. */

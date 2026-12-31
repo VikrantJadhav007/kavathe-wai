@@ -1,4 +1,4 @@
-/*! © 2026 Vikrant Kalyan Jadhav — आपले कवठे (kavathe-wai.krantikarakanchegav.workers.dev). All rights reserved / सर्व हक्क राखीव.
+/*! © 2026 Vikrant Kalyan Jadhav — क्रांतिकारकांचे गाव कवठे (kavathe-wai.krantikarakanchegav.workers.dev). All rights reserved / सर्व हक्क राखीव.
     Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* =========================================================
    Admin panel — edit the website content without code.
@@ -1915,7 +1915,7 @@
       return `${i + 1}. [${x.ref}] ${fbDate(x.ts)} • ${x.kind === "idea" ? "💡 सूचना" : "✉️ तक्रार"} • ${c[0]} ${c[1]} • ${stL(x)}\n   ${x.text.replace(/\s*\n\s*/g, " ")}`
         + (contact && (x.name || x.mob) ? `\n   ${x.name ? "👤 " + x.name : ""}${x.mob ? " 📞 " + x.mob : ""}` : "") + (it.n ? `\n   📝 ${it.n}` : ""); };
     const cats = Object.entries(FB_CATS).map(([k, c]) => [c, live.filter(x => x.cat === k).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
-    const L = [`🏛️ *ग्रामपंचायत ${vill} — मासिक अहवाल*`, `📅 महिना: *${ymLabel(ym)}*`, `(आपले ${vill} वेबसाइटवरून आलेल्या तक्रारी, सूचना व गावकऱ्यांचे मत)`, "",
+    const L = [`🏛️ *ग्रामपंचायत ${vill} — मासिक अहवाल*`, `📅 महिना: *${ymLabel(ym)}*`, `(क्रांतिकारकांचे गाव ${vill} वेबसाइटवरून आलेल्या तक्रारी, सूचना व गावकऱ्यांचे मत)`, "",
       "📊 *सारांश*", `• एकूण नोंदी: ${live.length} (तक्रारी ${live.filter(x => x.kind !== "idea").length}, सूचना ${live.filter(x => x.kind === "idea").length})`,
       `• 🆕 नवीन: ${live.filter(x => stOf(x) === "new").length} • 🔧 कार्यवाही सुरू: ${live.filter(x => stOf(x) === "work").length} • ✅ निकाली: ${live.filter(x => stOf(x) === "done").length}`];
     if (cats.length) L.push("", "📂 *विषयानुसार*", ...cats.map(([c, n]) => `• ${c[0]} ${c[1]}: ${n}`));
@@ -1923,7 +1923,7 @@
     if (pend.length) L.push("", "⏳ *मागील प्रलंबित (कार्यवाही बाकी)*", ...pend.map(item));
     const pq = repPolls(polls).filter(q => q.total);
     if (pq.length) L.push("", "🗳️ *गावकऱ्यांचे मत (आतापर्यंतची एकूण मते)*", ...pq.flatMap(q => [`❓ ${q.q} — ${q.total} मते`, ...q.opts.map(o => `   • ${o.l}: ${o.pct}% (${o.n})`)]));
-    L.push("", "🙏 कृपया वरील तक्रारी / सूचनांवर योग्य ती कार्यवाही करून स्थिती कळवावी.", `— Admin, आपले ${vill} (${siteBase()})`);
+    L.push("", "🙏 कृपया वरील तक्रारी / सूचनांवर योग्य ती कार्यवाही करून स्थिती कळवावी.", `— Admin, क्रांतिकारकांचे गाव ${vill} (${siteBase()})`);
     return L.join("\n");
   }
   /* ---------------- 🕘 Versions: every save is a commit of data/content.json, so any earlier
