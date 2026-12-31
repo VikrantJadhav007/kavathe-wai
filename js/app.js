@@ -375,7 +375,7 @@
   }
   /* ---------------- 🧰 Village services: bus timings, doctors & medical, local services, blood donors ---------------- */
   const telOf = (p) => { const d = String(p || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; };
-  const telShow = (p) => { const d = telOf(p); return d.length === 12 && d.startsWith("91") ? `${d.slice(2, 7)} ${d.slice(7)}` : d; };
+  const telShow = (p) => { const d = telOf(p); if (/^91[1-5]\d{9}$/.test(d)) return `0${d.slice(2, 6)} ${d.slice(6)}`;   /* landline: 02167 274227 */ return d.length === 12 && d.startsWith("91") ? `${d.slice(2, 7)} ${d.slice(7)}` : d; };
   const callBtns = (p, wa = true) => telOf(p) ? `<span class="svc-acts"><a class="svc-call" href="tel:+${telOf(p)}" title="Call">📞 ${esc(telShow(p))}</a>${wa ? `<a class="svc-wa" href="https://wa.me/${telOf(p)}" target="_blank" rel="noopener" title="WhatsApp">🟢</a>` : ""}</span>` : "";
   const emptyNote = (what) => `<div class="svc-empty">ℹ️ ${t("svc_soon")} <button class="link-btn" type="button" data-svc-send="${what}">🟢 ${t("svc_send")}</button></div>`;
   const SVC_TEMPLATES = {
@@ -1154,7 +1154,7 @@
     $$("#historyArticles [data-ha]").forEach(b => b.onclick = () => openArticle(HISTORY_ARTICLES[b.dataset.ha]));
     $("#timeline").innerHTML = HISTORY.map(h => `
       <div class="tl-item reveal"><div class="tl-card">
-        <div class="tl-year">${esc(h.year)}</div><h4>${esc(L(h.title))}</h4><p>${esc(L(h.desc))}</p>
+        <div class="tl-year">${esc(String(h.year || "").replace(/[0-9०-९]/g, c => { const n = "०१२३४५६७८९".indexOf(c), k = n < 0 ? +c : n; return lang === "mr" ? "०१२३४५६७८९"[k] : k; }))}</div><h4>${esc(L(h.title))}</h4><p>${esc(L(h.desc))}</p>
       </div></div>`).join("");
   }
 

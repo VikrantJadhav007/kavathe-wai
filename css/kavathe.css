@@ -331,3 +331,10 @@ section.today { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0
 [data-theme="dark"] .em b { color: #FF8A8A; }
 @media (max-width: 820px) { .about-card { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 360px) { .brand small { display: none; } }
+
+/* history timeline: the talent cards use the same class names, so set its own look here */
+#timeline .tl-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,186,8,.35); border-top: 4px solid var(--gold); box-shadow: none; }
+#timeline .tl-card :is(h4, p) { color: #fff; }
+@media (max-width: 720px) { #timeline .tl-item { text-align: left; } }
+#modalClose { color: var(--text); opacity: 1; }
+[data-theme="dark"] .svc-call { color: #0B1033; }

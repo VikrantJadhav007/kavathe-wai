@@ -4586,11 +4586,58 @@
   "phone": ""
  },
  "HISTORY_INTRO": {
-  "mr": "कवठे हे सातारा जिल्ह्यातील वाई तालुक्यातील गाव आहे (पिन कोड ४१५५१६). २०११ च्या जनगणनेनुसार गावाची लोकसंख्या ४,०५१ (पुरुष २,०१३, स्त्रिया २,०३८) असून ९१५ कुटुंबे आहेत आणि साक्षरता सुमारे ८८% आहे. गावाचे एकूण क्षेत्र सुमारे १,१६१ हेक्टर असून त्यापैकी सुमारे ७५९ हेक्टर क्षेत्रावर शेती होते. गावाचा इतिहास, परंपरा व ग्रामदैवताची माहिती लवकरच येथे जोडली जाईल.",
-  "en": "Kavathe is a village in Wai taluka of Satara district (PIN 415516). As per the 2011 Census it had a population of 4,051 (2,013 men and 2,038 women) in 915 households, with a literacy rate of about 88%. The village covers about 1,161 hectares, of which about 759 hectares are farmed. The village's history, traditions and Gram Daivat will be added here soon."
+  "mr": "कवठे हे ज्येष्ठ स्वातंत्र्यसेनानी किसन वीर (आबासाहेब) यांचे मूळ गाव. कवठे हे सातारा जिल्ह्यातील वाई तालुक्यातील गाव आहे (पिन कोड ४१५५१६). २०११ च्या जनगणनेनुसार गावाची लोकसंख्या ४,०५१ (पुरुष २,०१३, स्त्रिया २,०३८) असून ९१५ कुटुंबे आहेत आणि साक्षरता सुमारे ८८% आहे. गावाचे एकूण क्षेत्र सुमारे १,१६१ हेक्टर असून त्यापैकी सुमारे ७५९ हेक्टर क्षेत्रावर शेती होते. ग्रामदैवत व गावाच्या जुन्या इतिहासाची माहिती मिळेल तशी येथे जोडली जाईल.",
+  "en": "Kavathe is the native village of veteran freedom fighter Kisan Veer (Abasaheb). Kavathe is a village in Wai taluka of Satara district (PIN 415516). As per the 2011 Census it had a population of 4,051 (2,013 men and 2,038 women) in 915 households, with a literacy rate of about 88%. The village covers about 1,161 hectares, of which about 759 hectares are farmed. Details of the Gram Daivat and the older history of the village will be added as they are received."
  },
- "HISTORY": [],
- "HISTORY_ARTICLES": [],
+ "HISTORY": [
+  {
+   "year": "१९४२",
+   "title": {
+    "mr": "'चले जाव' आणि प्रतिसरकार",
+    "en": "Quit India and the Prati Sarkar"
+   },
+   "desc": {
+    "mr": "सातारा जिल्ह्यात प्रतिसरकारची चळवळ उभी राहिली. या लढ्यात कवठ्याचे किसन वीर यांनी सहकाऱ्यांसोबत येरवडा तुरुंगातून सुटका करून घेतली.",
+    "en": "The Prati Sarkar movement grew in Satara district. In this struggle Kisan Veer of Kavathe escaped from Yerawada jail with companions."
+   }
+  },
+  {
+   "year": "१९६२",
+   "title": {
+    "mr": "किसन वीर खासदार",
+    "en": "Kisan Veer elected MP"
+   },
+   "desc": {
+    "mr": "कवठ्याचे किसन वीर साताऱ्याचे खासदार म्हणून निवडून आले.",
+    "en": "Kisan Veer of Kavathe was elected Member of Parliament for Satara."
+   }
+  }
+ ],
+ "HISTORY_ARTICLES": [
+  {
+   "id": "ha-kavathe",
+   "title": {
+    "mr": "कवठे: क्रांतिकारकांचे गाव",
+    "en": "Kavathe: a village of revolutionaries"
+   },
+   "author": {
+    "mr": "",
+    "en": ""
+   },
+   "summary": {
+    "mr": "किसन वीर यांचे मूळ गाव, येरवडा तुरुंगातून सुटका आणि गावाने जपलेल्या आठवणी.",
+    "en": "The native village of Kisan Veer, the escape from Yerawada jail, and how the village keeps the memory alive."
+   },
+   "text": {
+    "mr": "*स्वातंत्र्यलढ्यातील कवठे*\nकवठे हे वाई तालुक्यातील गाव ज्येष्ठ स्वातंत्र्यसेनानी किसन महादेव वीर तथा आबासाहेब वीर यांचे मूळ गाव आहे. त्यांच्या कार्यामुळे कवठ्याचे नाव राज्याच्या राजकीय नकाशावर पोहोचले.\n\n*येरवडा तुरुंगातून सुटका*\n१९४२ च्या 'चले जाव' आंदोलनाच्या काळात सातारा जिल्ह्यात प्रतिसरकारची चळवळ उभी राहिली. त्या लढ्यात किसन वीर यांनी पांडू मास्तर (पांडुरंग पाटील) आणि इतर सहकाऱ्यांसोबत येरवडा तुरुंगातून सुटका करून घेतली. चळवळीच्या इतिहासात या घटनेची नोंद आहे.\n\n*स्वातंत्र्यानंतर*\nकिसन वीर १९६२ मध्ये साताऱ्याचे खासदार म्हणून निवडून आले. भुईंज येथील सहकारी साखर कारखान्याचे ते संस्थापक होते. हा कारखाना आज त्यांच्या नावाने ओळखला जातो.\n\n*गावाने जपलेल्या आठवणी*\nगावात किसन वीर यांचा पूर्णाकृती पुतळा आहे आणि तेथे त्यांची जयंती साजरी केली जाते. त्यांची आणि यशवंतराव चव्हाण यांची मैत्री सांगणारे भव्य प्रवेशद्वारही गावात उभारले आहे.",
+    "en": "*Kavathe in the freedom struggle*\nKavathe, in Wai taluka, is the native village of veteran freedom fighter Kisan Mahadev Veer, known as Abasaheb Veer. His work put Kavathe on the political map of the state.\n\n*Escape from Yerawada jail*\nDuring the Quit India movement of 1942, the Prati Sarkar (parallel government) movement grew in Satara district. In that struggle Kisan Veer escaped from Yerawada jail with Pandu Master (Pandurang Patil) and other companions. The escape is recorded in histories of the movement.\n\n*After independence*\nKisan Veer was elected Member of Parliament for Satara in 1962. He founded the cooperative sugar factory at Bhuinj, which carries his name today.\n\n*How the village remembers*\nThe village has a full-size statue of Kisan Veer, where his birth anniversary is observed. A grand gateway in the village marks his friendship with Yashwantrao Chavan."
+   },
+   "note": {
+    "mr": "संदर्भ: मराठी विकिपीडिया (कवठे, वाई); सकाळ, ८ ऑगस्ट २०२६; maha-agri.in, ११ ऑक्टोबर २०२६; डॉ. गेल ऑमवेट यांचा सातारा प्रतिसरकारवरील लेख; bccsolapur.org. चूक आढळल्यास किंवा अधिक माहिती असल्यास जरूर कळवा.",
+    "en": "Sources: Marathi Wikipedia (Kavathe, Wai); Sakal, 8 August 2026; maha-agri.in, 11 October 2026; Dr Gail Omvedt's article on the Satara Prati Sarkar; bccsolapur.org. Please tell us if you find a mistake or know more."
+   }
+  }
+ ],
  "FACTS": [
   {
    "mr": "छत्रपती शिवाजी महाराजांचा जन्म १९ फेब्रुवारी १६३० रोजी शिवनेरी किल्ल्यावर झाला.",
@@ -5604,6 +5651,82 @@
  ],
  "RIDES": [],
  "GUIDES": [
+  {
+   "id": "phc-kavathe",
+   "icon": "🏥",
+   "title": {
+    "mr": "प्राथमिक आरोग्य केंद्र, कवठे: माहिती व सेवा",
+    "en": "Primary Health Centre, Kavathe: information and services"
+   },
+   "intro": {
+    "mr": "कवठे येथे सरकारी प्राथमिक आरोग्य केंद्र आहे. वाई तालुक्यात अशी चार केंद्रे आहेत: कवठे, भुईंज, बावधन आणि मालतपूर.",
+    "en": "Kavathe has a government Primary Health Centre (PHC). Wai taluka has four: Kavathe, Bhuinj, Bavdhan and Malatpur."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "१. संपर्क",
+      "en": "1. Contact"
+     },
+     "steps": [
+      {
+       "mr": "📞 02167 274227 (जिल्हा प्रशासनाच्या यादीतील नंबर)",
+       "en": "📞 02167 274227 (as listed by the district administration)"
+      },
+      {
+       "mr": "तपासणीची वेळ आणि डॉक्टर उपलब्ध आहेत का, ते जाण्याआधी फोन करून विचारा.",
+       "en": "Call before you go to ask about OPD hours and whether the doctor is available."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "२. प्राथमिक आरोग्य केंद्रात अपेक्षित सेवा",
+      "en": "2. Services expected at a PHC"
+     },
+     "steps": [
+      {
+       "mr": "गरोदरपणातील तपासणी व प्रसूतीविषयक सेवा",
+       "en": "Care in pregnancy and childbirth"
+      },
+      {
+       "mr": "नवजात बालके, लहान मुले व किशोरवयीनांची आरोग्य सेवा, लसीकरण",
+       "en": "Health care for newborns, children and adolescents, and immunisation"
+      },
+      {
+       "mr": "कुटुंब नियोजन सेवा",
+       "en": "Family planning services"
+      },
+      {
+       "mr": "संसर्गजन्य आजार व साध्या आजारांवर तपासणी आणि उपचार",
+       "en": "Check-up and treatment for communicable and common illnesses"
+      },
+      {
+       "mr": "मधुमेह, रक्तदाब यांसारख्या असंसर्गजन्य आजारांची तपासणी",
+       "en": "Screening for non-communicable diseases such as diabetes and high blood pressure"
+      },
+      {
+       "mr": "ज्येष्ठांची काळजी, मानसिक आरोग्य, डोळे, कान-नाक-घसा व दातांची प्राथमिक सेवा",
+       "en": "Basic care for the elderly, mental health, eyes, ENT and teeth"
+      },
+      {
+       "mr": "प्रथमोपचार व गरज असल्यास मोठ्या रुग्णालयात पाठवणे",
+       "en": "First aid, and referral to a bigger hospital when needed"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "🚑 आपत्कालीन स्थितीत लगेच 108 वर फोन करा.",
+     "en": "🚑 In an emergency call 108 at once."
+    },
+    {
+     "mr": "ℹ️ वरील सेवा भारत सरकारच्या IPHS 2022 मानकांनुसार आहेत. कवठे केंद्रात सध्या कोणत्या सेवा सुरू आहेत, ते केंद्रात विचारून घ्या.",
+     "en": "ℹ️ These services follow the Government of India's IPHS 2022 standards. Please ask the centre which of them are available at Kavathe now."
+    }
+   ]
+  },
   {
    "id": "arogya-card",
    "icon": "🏥",
@@ -7678,7 +7801,24 @@
   }
  ],
  "BUSES": [],
- "MEDICAL": [],
+ "MEDICAL": [
+  {
+   "type": "phc",
+   "name": {
+    "mr": "प्राथमिक आरोग्य केंद्र, कवठे",
+    "en": "Primary Health Centre, Kavathe"
+   },
+   "place": {
+    "mr": "कवठे, ता. वाई",
+    "en": "Kavathe, Tal. Wai"
+   },
+   "hours": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": "2167274227"
+  }
+ ],
  "SERVICES": [],
  "DONORS": [],
  "PANCHANG": [
