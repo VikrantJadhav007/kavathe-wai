@@ -5323,10 +5323,10 @@
     "en": "Sarpanch"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "मंदाकिनी शंकर पोळ",
+    "en": "Mandakini Shankar Pol"
    },
-   "phone": ""
+   "phone": "917499668352"
   },
   {
    "group": "gp",
@@ -5335,10 +5335,130 @@
     "en": "Deputy Sarpanch"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "शिवाजी धोंडीबा डेरे",
+    "en": "Shivaji Dhondiba Dere"
    },
-   "phone": ""
+   "phone": "919923413772"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "ओंकार शिवाजी शिंदे",
+    "en": "Omkar Shivaji Shinde"
+   },
+   "phone": "919834928216"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "नम्रता संतोष डेरे",
+    "en": "Namrata Santosh Dere"
+   },
+   "phone": "917219880603"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "मुरलीधर गणपत पोळ",
+    "en": "Murlidhar Ganpat Pol"
+   },
+   "phone": "919325762716"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "सुनिता दिलीप पोळ",
+    "en": "Sunita Dilip Pol"
+   },
+   "phone": "918855932213"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "कल्पना दत्तात्रय करपे",
+    "en": "Kalpana Dattatray Karpe"
+   },
+   "phone": "919960660757"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "राजेंद्र कोंडीबा पोळ",
+    "en": "Rajendra Kondiba Pol"
+   },
+   "phone": "918857899933"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "लक्ष्मी मोहन टिके",
+    "en": "Lakshmi Mohan Tike"
+   },
+   "phone": "918855002894"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "सुषमा राजेंद्र डेरे",
+    "en": "Sushma Rajendra Dere"
+   },
+   "phone": "919156020260"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "गौरी प्रदिप डेरे",
+    "en": "Gauri Pradip Dere"
+   },
+   "phone": "919370079644"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "सदस्य",
+    "en": "Member"
+   },
+   "name": {
+    "mr": "लक्ष्मण शिवदास गायकवाड",
+    "en": "Lakshman Shivdas Gaikwad"
+   },
+   "phone": "919763389976"
   },
   {
    "group": "gp",
