@@ -4586,10 +4586,32 @@
   "phone": ""
  },
  "HISTORY_INTRO": {
-  "mr": "कवठे हे ज्येष्ठ स्वातंत्र्यसेनानी किसन वीर (आबासाहेब) यांचे मूळ गाव. कवठे हे सातारा जिल्ह्यातील वाई तालुक्यातील गाव आहे (पिन कोड ४१५५१६). २०११ च्या जनगणनेनुसार गावाची लोकसंख्या ४,०५१ (पुरुष २,०१३, स्त्रिया २,०३८) असून ९१५ कुटुंबे आहेत आणि साक्षरता सुमारे ८८% आहे. गावाचे एकूण क्षेत्र सुमारे १,१६१ हेक्टर असून त्यापैकी सुमारे ७५९ हेक्टर क्षेत्रावर शेती होते. ग्रामदैवत व गावाच्या जुन्या इतिहासाची माहिती मिळेल तशी येथे जोडली जाईल.",
-  "en": "Kavathe is the native village of veteran freedom fighter Kisan Veer (Abasaheb). Kavathe is a village in Wai taluka of Satara district (PIN 415516). As per the 2011 Census it had a population of 4,051 (2,013 men and 2,038 women) in 915 households, with a literacy rate of about 88%. The village covers about 1,161 hectares, of which about 759 hectares are farmed. Details of the Gram Daivat and the older history of the village will be added as they are received."
+  "mr": "कवठे हे ज्येष्ठ स्वातंत्र्यसेनानी किसन वीर (आबासाहेब) यांचे मूळ गाव. कवठे हे सातारा जिल्ह्यातील वाई तालुक्यातील गाव आहे (पिन कोड ४१५५१६). २०११ च्या जनगणनेनुसार गावाची लोकसंख्या ४,०५१ (पुरुष २,०१३, स्त्रिया २,०३८) असून ९१५ कुटुंबे आहेत आणि साक्षरता सुमारे ८८% आहे. गावाचे एकूण क्षेत्र सुमारे १,१६१ हेक्टर असून त्यापैकी सुमारे ७५९ हेक्टर क्षेत्रावर शेती होते. गावाचे ग्रामदैवत श्री काळभैरवनाथ व माता जोगेश्वरी आहे. थोरांच्या भेटींची वर्षे गावातील फलकावरून घेतली आहेत.",
+  "en": "Kavathe is the native village of veteran freedom fighter Kisan Veer (Abasaheb). Kavathe is a village in Wai taluka of Satara district (PIN 415516). As per the 2011 Census it had a population of 4,051 (2,013 men and 2,038 women) in 915 households, with a literacy rate of about 88%. The village covers about 1,161 hectares, of which about 759 hectares are farmed. The village deities are Shri Kalbhairavnath and Mata Jogeshwari. The years of the leaders' visits are taken from the board in the village."
  },
  "HISTORY": [
+  {
+   "year": "१९३४",
+   "title": {
+    "mr": "डॉ. राजेंद्र प्रसाद यांची कवठ्याला भेट",
+    "en": "Dr Rajendra Prasad visits Kavathe"
+   },
+   "desc": {
+    "mr": "पुढे ते भारताचे पहिले राष्ट्रपती झाले.",
+    "en": "He later became the first President of India."
+   }
+  },
+  {
+   "year": "१९३७",
+   "title": {
+    "mr": "सरदार पटेल आणि नेताजी सुभाषचंद्र बोस यांची भेट",
+    "en": "Sardar Patel and Netaji Subhas Chandra Bose visit"
+   },
+   "desc": {
+    "mr": "सरदार वल्लभभाई पटेल, नेताजी सुभाषचंद्र बोस आणि कु. मनिबेन पटेल यांच्या या वर्षातील भेटींची फलकावर नोंद आहे.",
+    "en": "The village board records visits this year by Sardar Vallabhbhai Patel, Netaji Subhas Chandra Bose and Maniben Patel."
+   }
+  },
   {
    "year": "१९४२",
    "title": {
@@ -4602,6 +4624,72 @@
    }
   },
   {
+   "year": "१९४४",
+   "title": {
+    "mr": "महात्मा गांधी यांची कवठ्याला भेट",
+    "en": "Mahatma Gandhi visits Kavathe"
+   },
+   "desc": {
+    "mr": "डॉ. बाळकृष्ण केसकर यांच्याही भेटीची याच वर्षी नोंद आहे.",
+    "en": "Dr Balkrishna Keskar's visit is recorded in the same year."
+   }
+  },
+  {
+   "year": "१९४५",
+   "title": {
+    "mr": "शंकरराव देव यांची भेट",
+    "en": "Shankarrao Deo visits"
+   },
+   "desc": {
+    "mr": "गावातील फलकावरील नोंद.",
+    "en": "As recorded on the village board."
+   }
+  },
+  {
+   "year": "१९४६",
+   "title": {
+    "mr": "जयप्रकाश नारायण आणि साने गुरुजी यांची भेट",
+    "en": "Jayaprakash Narayan and Sane Guruji visit"
+   },
+   "desc": {
+    "mr": "अमेरिकन पत्रकार लुई फिशर यांच्याही भेटीची याच वर्षी नोंद आहे.",
+    "en": "The visit of the American journalist Louis Fischer is recorded in the same year."
+   }
+  },
+  {
+   "year": "१९५९",
+   "title": {
+    "mr": "यशवंतराव चव्हाण यांची भेट",
+    "en": "Yashwantrao Chavan visits"
+   },
+   "desc": {
+    "mr": "पुढे १९६० मध्ये ते महाराष्ट्राचे पहिले मुख्यमंत्री झाले.",
+    "en": "In 1960 he became the first Chief Minister of Maharashtra."
+   }
+  },
+  {
+   "year": "१९६०",
+   "title": {
+    "mr": "पंडित जवाहरलाल नेहरू यांची भेट",
+    "en": "Pandit Jawaharlal Nehru visits"
+   },
+   "desc": {
+    "mr": "भारताचे पहिले पंतप्रधान.",
+    "en": "The first Prime Minister of India."
+   }
+  },
+  {
+   "year": "१९६१",
+   "title": {
+    "mr": "मोरारजी देसाई यांची भेट",
+    "en": "Morarji Desai visits"
+   },
+   "desc": {
+    "mr": "पुढे ते भारताचे पंतप्रधान झाले.",
+    "en": "He later became Prime Minister of India."
+   }
+  },
+  {
    "year": "१९६२",
    "title": {
     "mr": "किसन वीर खासदार",
@@ -4610,6 +4698,50 @@
    "desc": {
     "mr": "कवठ्याचे किसन वीर साताऱ्याचे खासदार म्हणून निवडून आले.",
     "en": "Kisan Veer of Kavathe was elected Member of Parliament for Satara."
+   }
+  },
+  {
+   "year": "१९६४",
+   "title": {
+    "mr": "वसंतराव नाईक, वसंतदादा पाटील व बाळासाहेब देसाई यांची भेट",
+    "en": "Vasantrao Naik, Vasantdada Patil and Balasaheb Desai visit"
+   },
+   "desc": {
+    "mr": "गावातील फलकावरील नोंद.",
+    "en": "As recorded on the village board."
+   }
+  },
+  {
+   "year": "१९७०",
+   "title": {
+    "mr": "श्रीमती इंदिरा गांधी यांची भेट",
+    "en": "Indira Gandhi visits"
+   },
+   "desc": {
+    "mr": "त्या वेळी त्या भारताच्या पंतप्रधान होत्या.",
+    "en": "She was the Prime Minister of India at the time."
+   }
+  },
+  {
+   "year": "१९७१",
+   "title": {
+    "mr": "अमेरिकेतील प्राध्यापक मंडळ व आण्णासाहेब शिंदे यांची भेट",
+    "en": "Professors from America and Annasaheb Shinde visit"
+   },
+   "desc": {
+    "mr": "फलकावर 'प्राध्यापक मंडळ, इंडियन युनिव्हर्सिटी, अमेरिका' अशी नोंद आहे.",
+    "en": "The board reads 'Group of professors, Indian University, America'."
+   }
+  },
+  {
+   "year": "१९७३",
+   "title": {
+    "mr": "शरदचंद्र पवार व मधुकरराव चौधरी यांची भेट",
+    "en": "Sharadchandra Pawar and Madhukarrao Chaudhari visit"
+   },
+   "desc": {
+    "mr": "गावातील फलकावरील नोंद.",
+    "en": "As recorded on the village board."
    }
   }
  ],
@@ -4635,6 +4767,52 @@
    "note": {
     "mr": "संदर्भ: मराठी विकिपीडिया (कवठे, वाई); सकाळ, ८ ऑगस्ट २०२६; maha-agri.in, ११ ऑक्टोबर २०२६; डॉ. गेल ऑमवेट यांचा सातारा प्रतिसरकारवरील लेख; bccsolapur.org. चूक आढळल्यास किंवा अधिक माहिती असल्यास जरूर कळवा.",
     "en": "Sources: Marathi Wikipedia (Kavathe, Wai); Sakal, 8 August 2026; maha-agri.in, 11 October 2026; Dr Gail Omvedt's article on the Satara Prati Sarkar; bccsolapur.org. Please tell us if you find a mistake or know more."
+   }
+  },
+  {
+   "id": "ha-bheti",
+   "title": {
+    "mr": "कवठे नगरीस थोरांच्या भेटी",
+    "en": "Great leaders who visited Kavathe"
+   },
+   "author": {
+    "mr": "",
+    "en": ""
+   },
+   "summary": {
+    "mr": "महात्मा गांधी, नेताजी सुभाषचंद्र बोस, सरदार पटेल, पंडित नेहरू, साने गुरुजी… गावातील फलकावर नोंदलेल्या २१ भेटी.",
+    "en": "Mahatma Gandhi, Netaji Bose, Sardar Patel, Pandit Nehru, Sane Guruji… the 21 visits recorded on the village board."
+   },
+   "text": {
+    "mr": "स्वातंत्र्यलढ्यापासून पुढे अनेक राष्ट्रीय नेते कवठ्यात आले. गावातील 'कवठे नगरीस थोरांच्या भेटी' या फलकावर त्यांची नावे आणि वर्षे लिहिली आहेत.\n\n*१९३४:* डॉ. राजेंद्र प्रसाद\n*१९३७:* सरदार वल्लभभाई पटेल; नेताजी सुभाषचंद्र बोस; कु. मनिबेन पटेल\n*१९४४:* राष्ट्रपिता महात्मा गांधी; डॉ. बाळकृष्ण केसकर\n*१९४५:* शंकरराव देव\n*१९४६:* जयप्रकाश नारायण; लुई फिशर (अमेरिकन पत्रकार); साने गुरुजी\n*१९५९:* यशवंतराव चव्हाण\n*१९६०:* पंडित जवाहरलाल नेहरू\n*१९६१:* मोरारजी देसाई\n*१९६४:* वसंतराव नाईक; वसंतदादा पाटील; बाळासाहेब देसाई\n*१९७०:* श्रीमती इंदिरा गांधी\n*१९७१:* प्राध्यापक मंडळ, इंडियन युनिव्हर्सिटी, अमेरिका; आण्णासाहेब शिंदे\n*१९७३:* मधुकरराव चौधरी; शरदचंद्र पवार",
+    "en": "From the freedom struggle onwards, many national leaders came to Kavathe. A board in the village lists their names and years.\n\n*1934:* Dr Rajendra Prasad\n*1937:* Sardar Vallabhbhai Patel; Netaji Subhas Chandra Bose; Maniben Patel\n*1944:* Mahatma Gandhi; Dr Balkrishna Keskar\n*1945:* Shankarrao Deo\n*1946:* Jayaprakash Narayan; Louis Fischer (American journalist); Sane Guruji\n*1959:* Yashwantrao Chavan\n*1960:* Pandit Jawaharlal Nehru\n*1961:* Morarji Desai\n*1964:* Vasantrao Naik; Vasantdada Patil; Balasaheb Desai\n*1970:* Indira Gandhi\n*1971:* Group of professors, Indian University, America; Annasaheb Shinde\n*1973:* Madhukarrao Chaudhari; Sharadchandra Pawar"
+   },
+   "note": {
+    "mr": "संदर्भ: गावातील फलक (फोटो 'फोटो गॅलरी' मध्ये). या भेटींचे फोटो, पत्रे किंवा आठवणी असल्यास जरूर पाठवा.",
+    "en": "Source: the board in the village (see the photo gallery). If you have photos, letters or memories of these visits, please send them."
+   }
+  },
+  {
+   "id": "ha-mazegav",
+   "title": {
+    "mr": "माझं गाव: फलकावरील शब्दांत",
+    "en": "My village, in the words of its wall"
+   },
+   "author": {
+    "mr": "",
+    "en": ""
+   },
+   "summary": {
+    "mr": "'स्वातंत्र्याच्या धगधगत्या होमकुंडात निधड्या छातीने आत्मसमर्पण करणारे ५० शूर याच मातीतले.'",
+    "en": "'The fifty brave ones who gave themselves to the fire of freedom came from this very soil.'"
+   },
+   "text": {
+    "mr": "देशभक्त किसन वीर यांचे जन्मस्थान, क्रांतीवीर स्वातंत्र्यसैनिकांचे गाव.\n\nब्रिटिशांना आव्हान देणाऱ्या पत्रीसरकारामध्ये सिंहाचा वाटा. स्वातंत्र्याच्या धगधगत्या होमकुंडात निधड्या छातीने आत्मसमर्पण करणारे ५० शूर याच मातीतले.\n\nस्वातंत्र्य चळवळीत ब्रिटिश फौजदारास सळो की पळो करणाऱ्या शूर महिला त्या इथल्याच.\n\nस्वातंत्र्यसैनिक, थोर सामाजिक, राजकीय व सांस्कृतिक वारसा, थोरामोठ्यांच्या पदस्पर्शाने पावन झालेली नगरी.\n\nमहाराष्ट्रात सर्वाधिक स्वातंत्र्यसैनिक असलेले क्रांतिकारी स्वातंत्र्यसैनिकांचे गाव: *कवठे*.",
+    "en": "The birthplace of the patriot Kisan Veer; the village of revolutionary freedom fighters.\n\nIt had the lion's share in the Patri Sarkar that challenged the British. The fifty brave ones who gave themselves, fearless, to the blazing fire of freedom came from this very soil.\n\nThe brave women who gave the British police officer no peace during the freedom movement were from here too.\n\nA town with a great social, political and cultural heritage, blessed by the footsteps of great people.\n\nThe village of revolutionary freedom fighters, with the most freedom fighters in Maharashtra: *Kavathe*."
+   },
+   "note": {
+    "mr": "हा मजकूर गावातील 'माझं गाव' या फलकावरील आहे.",
+    "en": "This is the text of the 'My Village' board painted on a wall in the village (translated)."
    }
   }
  ],
@@ -5288,6 +5466,42 @@
     "en": "Village deities Shri Kalbhairavnath and Mata Jogeshwari"
    },
    "emoji": "🛕",
+   "credit": ""
+  },
+  {
+   "src": "images/falak-swatantrya-sainik.jpg",
+   "caption": {
+    "mr": "फलक: भारतीय स्वातंत्र्य संग्राम सैनिक, कवठे",
+    "en": "Board: freedom fighters of Kavathe"
+   },
+   "emoji": "🇮🇳",
+   "credit": ""
+  },
+  {
+   "src": "images/falak-shahid-jawan.jpg",
+   "caption": {
+    "mr": "फलक: शहीद जवान",
+    "en": "Board: martyrs of the village"
+   },
+   "emoji": "🌹",
+   "credit": ""
+  },
+  {
+   "src": "images/falak-thoranchya-bheti.jpg",
+   "caption": {
+    "mr": "फलक: कवठे नगरीस थोरांच्या भेटी",
+    "en": "Board: great leaders who visited Kavathe"
+   },
+   "emoji": "📜",
+   "credit": ""
+  },
+  {
+   "src": "images/falak-maze-gav.jpg",
+   "caption": {
+    "mr": "फलक: माझं गाव",
+    "en": "Board: My Village"
+   },
+   "emoji": "🏡",
    "credit": ""
   }
  ],
@@ -8992,12 +9206,1038 @@
     "en": "Veteran freedom fighter"
    },
    "years": {
-    "mr": "",
-    "en": ""
+    "mr": "१९३०, १९४२",
+    "en": "1930, 1942"
    },
    "note": {
     "mr": "१९६२ मध्ये साताऱ्याचे खासदार म्हणून निवड. भुईंजच्या किसन वीर सातारा सहकारी साखर कारखान्याचे संस्थापक.",
     "en": "Elected Member of Parliament for Satara in 1962. Founder of the Kisan Veer Satara cooperative sugar factory at Bhuinj."
+   }
+  },
+  {
+   "name": {
+    "mr": "बाबुराव मारुती सातपुते",
+    "en": "Baburao Maruti Satpute"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९३०",
+    "en": "1930"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "नारायण मुरा राऊत",
+    "en": "Narayan Mura Raut"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९३०",
+    "en": "1930"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "गणू मुकिंदा दाहोत्रे",
+    "en": "Ganu Mukinda Dahotre"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९३०",
+    "en": "1930"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "संभाजी बापुजी करपे",
+    "en": "Sambhaji Bapuji Karpe"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९३०",
+    "en": "1930"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "गुलाब विष्णू डेरे",
+    "en": "Gulab Vishnu Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९३०",
+    "en": "1930"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "यदू सावळा जगताप",
+    "en": "Yadu Savala Jagtap"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९३०",
+    "en": "1930"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "श्रीधर वामन कुलकर्णी",
+    "en": "Shridhar Vaman Kulkarni"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "बाबुराव शंकर दळवी",
+    "en": "Baburao Shankar Dalvi"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "बाबासाहेब अमीन मुल्ला",
+    "en": "Babasaheb Amin Mulla"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "वामन बाळा डेरे",
+    "en": "Vaman Bala Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "आण्णा मारुती डेरे",
+    "en": "Anna Maruti Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "गणपती भाऊ घाडगे",
+    "en": "Ganpati Bhau Ghadge"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "कृष्णा धोंडी कांबळे",
+    "en": "Krishna Dhondi Kamble"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "गणपती बाळा डेरे",
+    "en": "Ganpati Bala Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "आण्णा बाळा डेरे",
+    "en": "Anna Bala Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "रामा बाळा डेरे",
+    "en": "Rama Bala Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "मारुती बाळा मोहिते",
+    "en": "Maruti Bala Mohite"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "नारायण शिवराम पोळ",
+    "en": "Narayan Shivram Pol"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "शंकर तात्याबा ओझर्डेकर",
+    "en": "Shankar Tatyaba Ozardekar"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "लक्ष्मण धोंडी पोळ",
+    "en": "Lakshman Dhondi Pol"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "रामू मारुती पोळ",
+    "en": "Ramu Maruti Pol"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "रघुनाथ लक्ष्मण पोळ",
+    "en": "Raghunath Lakshman Pol"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "विष्णू सावळाराम हावरे",
+    "en": "Vishnu Savalaram Havare"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "रामचंद्र यादवराव पोळ",
+    "en": "Ramchandra Yadavrao Pol"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "खंडेराव कृष्णा डेरे",
+    "en": "Khanderao Krishna Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "जगदेव कोंडिबा पोळ",
+    "en": "Jagdev Kondiba Pol"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "लक्ष्मण राजाराम भागवत",
+    "en": "Lakshman Rajaram Bhagwat"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "नारायण राजाराम भागवत",
+    "en": "Narayan Rajaram Bhagwat"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "सदाशिव पांडुरंग भागवत",
+    "en": "Sadashiv Pandurang Bhagwat"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "विष्णू बा…",
+    "en": "Vishnu Ba…"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "ग्यानु …",
+    "en": "Gyanu …"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "शंकर … …वरे",
+    "en": "Shankar … …vare"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "गीताबाई कृष्णा बाबर",
+    "en": "Gitabai Krishna Babar"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "खाशीबाई वामन डेरे",
+    "en": "Khashibai Vaman Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "माधवराव वामन डेरे",
+    "en": "Madhavrao Vaman Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "गोवा मुक्ती सैनिक",
+    "en": "Goa liberation fighter"
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "आबासो महादेव जगताप",
+    "en": "Abaso Mahadev Jagtap"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "राधाबाई किसन वीर",
+    "en": "Radhabai Kisan Veer"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "कृष्णाबाई मारुती कदम",
+    "en": "Krishnabai Maruti Kadam"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "राधाबाई रघुनाथ पोळ",
+    "en": "Radhabai Raghunath Pol"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "श्रीरंग मारुती जगताप",
+    "en": "Shrirang Maruti Jagtap"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "पार्वती एकनाथ धोकटे",
+    "en": "Parvati Eknath Dhokate"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "राम मारुती डेरे",
+    "en": "Ram Maruti Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "एकनाथ तुकाराम धोकटे",
+    "en": "Eknath Tukaram Dhokate"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "सुभेदार पर्वती डेरे",
+    "en": "Subhedar Parvati Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "रघुनाथ आनंद डेरे",
+    "en": "Raghunath Anand Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "गोवा मुक्ती सैनिक",
+    "en": "Goa liberation fighter"
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "पुरुषोत्तम किसन वीर",
+    "en": "Purushottam Kisan Veer"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "सुभद्रा किसन वीर",
+    "en": "Subhadra Kisan Veer"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "शांताबाई वामन डेरे",
+    "en": "Shantabai Vaman Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "विश्वास वामन डेरे",
+    "en": "Vishwas Vaman Dere"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "गोवा मुक्ती सैनिक",
+    "en": "Goa liberation fighter"
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "तात्यासाहेब उर्फ लालासाहेब सावळा खुडे",
+    "en": "Tatyasaheb alias Lalasaheb Savala Khude"
+   },
+   "status": "ff",
+   "force": {
+    "mr": "",
+    "en": ""
+   },
+   "years": {
+    "mr": "१९४२",
+    "en": "1942"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "हिंदुराव शंकरराव डेरे",
+    "en": "Hindurao Shankarrao Dere"
+   },
+   "status": "martyr",
+   "force": {
+    "mr": "पॅराशूट रेजिमेंट",
+    "en": "Parachute Regiment"
+   },
+   "years": {
+    "mr": "१७ सप्टेंबर १९६५",
+    "en": "17 September 1965"
+   },
+   "note": {
+    "mr": "१९६५ चे भारत-पाक युद्ध.",
+    "en": "India–Pakistan war of 1965."
+   }
+  },
+  {
+   "name": {
+    "mr": "प्रविण शामराव डेरे",
+    "en": "Pravin Shamrao Dere"
+   },
+   "status": "martyr",
+   "force": {
+    "mr": "भारतीय सैन्य (आसाम)",
+    "en": "Indian Army (Assam)"
+   },
+   "years": {
+    "mr": "२३ ऑगस्ट २००६",
+    "en": "23 August 2006"
+   },
+   "note": {
+    "mr": "",
+    "en": ""
+   }
+  },
+  {
+   "name": {
+    "mr": "अंबादास रामचंद्र पवार",
+    "en": "Ambadas Ramchandra Pawar"
+   },
+   "status": "martyr",
+   "force": {
+    "mr": "मुंबई पोलीस",
+    "en": "Mumbai Police"
+   },
+   "years": {
+    "mr": "२६ नोव्हेंबर २००८",
+    "en": "26 November 2008"
+   },
+   "note": {
+    "mr": "२६/११ चा मुंबईवरील हल्ला.",
+    "en": "The 26/11 attack on Mumbai."
+   }
+  },
+  {
+   "name": {
+    "mr": "प्रविण प्रताप डेरे",
+    "en": "Pravin Pratap Dere"
+   },
+   "status": "martyr",
+   "force": {
+    "mr": "सीमा सुरक्षा दल (BSF)",
+    "en": "Border Security Force (BSF)"
+   },
+   "years": {
+    "mr": "१४ फेब्रुवारी २०११",
+    "en": "14 February 2011"
+   },
+   "note": {
+    "mr": "आसाम सीमा.",
+    "en": "Assam border."
    }
   }
  ],

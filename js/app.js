@@ -1082,11 +1082,15 @@
   function renderFighters() {
     const ff = SOLDIERS.filter(s => s.status === "ff"), ask = (k, cls) => `<button class="${cls}" type="button" data-svc-send="ff">${t(k)}</button>`;
     const bust = (id) => `<svg aria-hidden="true"><use href="images/icons.svg#${id}"/></svg>`;
-    $("#ffList").classList.toggle("ff-named", !!ff.length);
-    $("#ffList").innerHTML = ff.length ? ff.map(s => `<figure class="ff-one"><div class="stamp"><div class="ff-pic">${s.photo ? `<img ${imgSrc(s.photo, true)} alt="" loading="lazy">` : bust("v-topi")}</div></div>
+    // with a photo or a few words: a stamp; a name alone: the roll of honour, by year
+    const big = ff.filter(s => s.photo || L(s.note)), roll = ff.filter(s => !big.includes(s)), yrs = [...new Set(roll.map(s => L(s.years)))].sort();
+    $("#ffRoll").hidden = !roll.length;
+    $("#ffRoll").innerHTML = !roll.length ? "" : `<h3>${t("ff_roll")}</h3>${yrs.map(y => `<section>${y ? `<b class="ff-y">${esc(y)}</b>` : ""}<ul>${roll.filter(s => L(s.years) === y).map(s => `<li>${esc(L(s.name))}${L(s.force) ? `<small>${esc(L(s.force))}</small>` : ""}</li>`).join("")}</ul></section>`).join("")}<p>${t("ff_src")} ${ask("ff_more", "link-btn")}</p>`;
+    $("#ffList").classList.toggle("ff-named", !!big.length);
+    $("#ffList").innerHTML = big.length ? big.map(s => `<figure class="ff-one"><div class="stamp"><div class="ff-pic">${s.photo ? `<img ${imgSrc(s.photo, true)} alt="" loading="lazy">` : bust("v-topi")}</div></div>
         <figcaption><b>${esc(L(s.name))}</b>${L(s.force) ? `<small>${esc(L(s.force))}</small>` : ""}${L(s.years) ? `<small>${esc(L(s.years))}</small>` : ""}${L(s.note) ? `<p>${esc(L(s.note))}</p>` : ""}</figcaption></figure>`).join("")
       : ["v-topi", "v-padar", "v-pheta"].map(id => `<div class="stamp"><div class="ff-pic">${bust(id)}</div></div>`).join("");
-    $("#ffNote").innerHTML = ff.length > 2 ? ask("ff_more", "link-btn") : `${t("ff_empty")} ${ask("ff_send", "btn btn-primary")}`;
+    $("#ffNote").innerHTML = ff.length > 2 && !roll.length ? ask("ff_more", "link-btn") : `${t("ff_empty")} ${ask("ff_send", "btn btn-primary")}`;
   }
 
   /* ---------------- 🗳️ Village survey (several questions) + idea box ---------------- */
