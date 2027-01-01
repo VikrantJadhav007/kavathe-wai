@@ -337,4 +337,9 @@ section.today { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0
 #timeline .tl-card :is(h4, p) { color: #fff; }
 @media (max-width: 720px) { #timeline .tl-item { text-align: left; } }
 #modalClose { color: var(--text); opacity: 1; }
-[data-theme="dark"] .svc-call { color: #0B1033; }
+/* call: a round green phone button, big enough for a thumb */
+.svc-acts { align-items: center; }
+.svc-call { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: #157A3C; color: #fff; }
+.svc-call svg { width: 24px; height: 24px; }
+.svc-call:hover, .svc-call:focus-visible { background: #0F5F2E; }
+.people li:has(> .svc-acts) > div:first-child { flex: 1 1 calc(100% - 56px); }
