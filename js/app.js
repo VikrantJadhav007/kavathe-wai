@@ -375,8 +375,8 @@
   }
   /* ---------------- 🧰 Village services: bus timings, doctors & medical, local services, blood donors ---------------- */
   const telOf = (p) => { const d = String(p || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; };
-  const telShow = (p) => { const d = telOf(p); if (/^91[1-5]\d{9}$/.test(d)) return `0${d.slice(2, 6)} ${d.slice(6)}`;   /* landline: 02167 274227 */ return d.length === 12 && d.startsWith("91") ? `${d.slice(2, 7)} ${d.slice(7)}` : d; };
-  const callBtns = (p, wa = true) => telOf(p) ? `<span class="svc-acts"><a class="svc-call" href="tel:+${telOf(p)}" title="Call">📞 ${esc(telShow(p))}</a>${wa ? `<a class="svc-wa" href="https://wa.me/${telOf(p)}" target="_blank" rel="noopener" title="WhatsApp">🟢</a>` : ""}</span>` : "";
+  // the number itself is not printed on the page: a button dials it
+  const callBtns = (p, wa = true, who = "") => telOf(p) ? `<span class="svc-acts"><a class="svc-call" href="tel:+${telOf(p)}"${who ? ` aria-label="${esc(who)}: ${mrEn("कॉल करा", "Call")}"` : ""}>📞 ${mrEn("कॉल करा", "Call")}</a>${wa ? `<a class="svc-wa" href="https://wa.me/${telOf(p)}" target="_blank" rel="noopener" title="WhatsApp">🟢</a>` : ""}</span>` : "";
   const emptyNote = (what) => `<div class="svc-empty">ℹ️ ${t("svc_soon")} <button class="link-btn" type="button" data-svc-send="${what}">🟢 ${t("svc_send")}</button></div>`;
   const SVC_TEMPLATES = {
     bus: { mr: "🚌 *बस वेळ — माहिती*\nकुठे जाते: \nसुटण्याची वेळ: \nमार्गे: \nरोज / ठराविक दिवस: ", en: "🚌 *Bus timing — info*\nTo: \nDeparts at: \nVia: \nDaily / which days: " },
@@ -1482,7 +1482,7 @@ ${lang === "mr" ? "आपली जाहिरात कवठे गावा�
           ${(g.parts || []).map(p => `<h4>${esc(L(p.title))}</h4><ol>${(p.steps || []).map(s => `<li>${esc(L(s))}</li>`).join("")}</ol>`).join("")}
           ${(g.tips || []).length ? `<h4>${t("guide_tips")}</h4><ul class="guide-tips">${g.tips.map(s => `<li>${esc(L(s))}</li>`).join("")}</ul>` : ""}
           <div class="guide-act">
-            ${(g.phones || []).filter(p => /^\d{3,12}$/.test(p.num || "")).map(p => `<a class="btn btn-sm btn-primary" href="tel:${p.num}">📞 ${esc(L(p.label))}: ${esc(p.num)}</a>`).join("")}
+            ${(g.phones || []).filter(p => /^\d{3,12}$/.test(p.num || "")).map(p => `<a class="btn btn-sm btn-primary" href="tel:${p.num}">📞 ${esc(L(p.label))}${p.num.length < 6 ? ": " + esc(p.num) : ""}</a>`).join("")}
             ${(g.links || []).filter(x => /^https:\/\//.test(x.link || "")).map(x => `<a class="btn btn-sm btn-outline" href="${esc(x.link)}" target="_blank" rel="noopener">🔗 ${esc(L(x.name))}</a>`).join("")}
             <button class="btn btn-sm btn-wa" type="button" data-guide-share="${esc(g.id || "")}">🟢 ${t("guide_share")}</button>
           </div>
@@ -1536,7 +1536,7 @@ ${lang === "mr" ? "आपली जाहिरात कवठे गावा�
   function renderOfficials() {
     const named = PANCHAYAT.filter(p => p && L(p.name) && !/^(श्री\.?|Shri)?\s*_+$/.test(L(p.name).trim()));
     const mail = (e) => /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(e || "") ? e.trim() : "";
-    const li = (p) => `<li><div><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></div>${telOf(p.phone) ? callBtns(p.phone, false) : ""}${L(p.addr) || mail(p.email) ? `<div class="off-more-info">${L(p.addr) ? `<small>📍 ${esc(L(p.addr))}</small>` : ""}<span class="off-acts">${L(p.addr) ? `<a href="${esc(httpsUrl(p.map) || mapUrl((p.addr && p.addr.en) || L(p.addr)))}" target="_blank" rel="noopener">🗺️ ${t("off_map")}</a>` : ""}${mail(p.email) ? `<a href="mailto:${esc(mail(p.email))}">✉️ ${esc(mail(p.email))}</a>` : ""}</span></div>` : ""}</li>`;
+    const li = (p) => `<li><div><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></div>${callBtns(p.phone, false, L(p.name))}${L(p.addr) || mail(p.email) ? `<div class="off-more-info">${L(p.addr) ? `<small>📍 ${esc(L(p.addr))}</small>` : ""}<span class="off-acts">${L(p.addr) ? `<a href="${esc(httpsUrl(p.map) || mapUrl((p.addr && p.addr.en) || L(p.addr)))}" target="_blank" rel="noopener">🗺️ ${t("off_map")}</a>` : ""}${mail(p.email) ? `<a href="mailto:${esc(mail(p.email))}">✉️ ${esc(mail(p.email))}</a>` : ""}</span></div>` : ""}</li>`;
     $("#panchayat").innerHTML = named.filter(p => !p.group || p.group === "gp").map(li).join("") || `<li><span>${t("off_soon")}</span></li>`;
     const box = $("#officials"); if (!box) return;
     box.innerHTML = OFF_GROUPS.map(([g, ic]) => {
@@ -3229,6 +3229,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       ...GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " आरोग्य योजना कार्ड आयुष्मान रुग्णालय उपचार", en: (g.intro?.en || "") + " health scheme card ayushman hospital treatment" } }, sec: "arogya", lbl: "nav_contact" })),
       ...EVENTS.map(i => ({ i: { title: i.title, desc: i.place }, sec: "events", lbl: "nav_events" })),
       ...MEDICAL.map(m => ({ i: { title: m.name, desc: { mr: "डॉक्टर दवाखाना मेडिकल " + (m.place?.mr || ""), en: "doctor clinic medical " + (m.place?.en || "") } }, sec: "doctor", lbl: "nav_services" })),
+      ...PANCHAYAT.filter(p => p && L(p.name)).map(p => ({ i: { title: { mr: `${p.name.mr} (${p.role.mr})`, en: `${p.name.en || p.name.mr} (${p.role.en || p.role.mr})` }, desc: { mr: (t("off_" + p.group) || "") + " संपर्क कॉल", en: "contact call official staff" } }, sec: "padadhikari", lbl: "nav_contact" })),
       ...SERVICES.map(m => ({ i: { title: m.name, desc: { mr: (SVC_CATS[m.cat] || SVC_CATS.other)[1] + " सेवा", en: (SVC_CATS[m.cat] || SVC_CATS.other)[2] + " service" } }, sec: "seva", lbl: "nav_services" })),
       { i: { title: { mr: "एसटी बस वेळापत्रक", en: "ST bus timings" }, desc: { mr: "बस वेळ वाई सातारा पुणे", en: "bus time Wai Satara Pune" } }, sec: "bus", lbl: "nav_services" },
       { i: { title: { mr: "📿 सविस्तर पंचांग — तिथी, नक्षत्र, राहू काळ", en: "📿 Detailed panchang — tithi, nakshatra, Rahu kaal" }, desc: { mr: "तिथी पंचांग नक्षत्र राहू राहु काळ मुहूर्त सूर्योदय सूर्यास्त शुभ अशुभ", en: "tithi panchang nakshatra rahu kaal muhurat sunrise sunset" } }, sec: "panDetail", lbl: "nav_events" },
@@ -3403,7 +3404,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     contact: [["aapatkalin", "emergency", "🚨", "आपत्कालीन क्रमांक", "Emergency numbers", "पोलीस रुग्णवाहिका अग्निशमन 112 108 police ambulance fire"],
       ["vahan", "ridesBox", "🚗", "वाहन मदत", "Emergency rides", "वाहन गाडी दवाखाना रुग्ण ride vehicle"],
       ["vijpani", "utilityBox", "💧", "पाणी व वीज", "Water & power", "पाणी वीज लाईट पाणीपुरवठा water electricity"],
-      ["padadhikari", "officialsWrap", "🏛️", "पदाधिकारी", "Officials", "सरपंच ग्रामसेवक तलाठी पोलीस पाटील आरोग्य केंद्र मुख्याध्यापक ग्रामपंचायत sarpanch officials PHC"],
+      ["padadhikari", "officialsWrap", "🏛️", "पदाधिकारी", "Officials", "सरपंच ग्रामसेवक तलाठी पोलीस पाटील आरोग्य केंद्र मुख्याध्यापक ग्रामपंचायत अंगणवाडी पोस्ट महावितरण वायरमन कृषी अधिकारी sarpanch officials PHC anganwadi post wireman"],
       ["margdarshan", "guides", "📋", "मार्गदर्शन", "Guides", "आरोग्य आयुष्मान कार्ड health card"],
       ["whatsapp", "waChannelsBox", "📢", "WhatsApp चॅनेल", "WhatsApp channels", "व्हॉट्सॲप चॅनेल whatsapp channel"],
       ["vadhuvar", "vvBox", "💍", "वधू-वर सूचक", "Matrimony", "वधू वर विवाह लग्न matrimony marriage"],

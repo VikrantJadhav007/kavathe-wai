@@ -5280,7 +5280,17 @@
    }
   ]
  },
- "GALLERY": [],
+ "GALLERY": [
+  {
+   "src": "images/gramdaivat-mandir.jpg",
+   "caption": {
+    "mr": "ग्रामदैवत श्री काळभैरवनाथ व माता जोगेश्वरी",
+    "en": "Village deities Shri Kalbhairavnath and Mata Jogeshwari"
+   },
+   "emoji": "🛕",
+   "credit": ""
+  }
+ ],
  "ADS": [],
  "BAZAR": [],
  "FUND": {
@@ -5337,10 +5347,10 @@
     "en": "Gram Sevak"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "बाळासाहेब दत्तात्रय कोचळे",
+    "en": "Balasaheb Dattatray Kochale"
    },
-   "phone": ""
+   "phone": "917775972927"
   },
   {
    "group": "gp",
@@ -5349,34 +5359,58 @@
     "en": "Clerk"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "भगवान भिकू डेरे",
+    "en": "Bhagwan Bhiku Dere"
    },
-   "phone": ""
+   "phone": "917385833719"
   },
   {
    "group": "gp",
    "role": {
-    "mr": "संगणक परिचालक",
+    "mr": "शिपाई",
+    "en": "Peon"
+   },
+   "name": {
+    "mr": "जनार्दन राजाराम पोळ",
+    "en": "Janardan Rajaram Pol"
+   },
+   "phone": "919325075625"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "पाणीपुरवठा कर्मचारी",
+    "en": "Water Supply Staff"
+   },
+   "name": {
+    "mr": "अविनाश बाजीराव कदम",
+    "en": "Avinash Bajirao Kadam"
+   },
+   "phone": "919923131912"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "पाणीपुरवठा कर्मचारी",
+    "en": "Water Supply Staff"
+   },
+   "name": {
+    "mr": "अतुल अंकुश डेरे",
+    "en": "Atul Ankush Dere"
+   },
+   "phone": "917972878371"
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "संगणक ऑपरेटर",
     "en": "Computer Operator"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "ऋतुजा ज्ञानेश्वर जगताप",
+    "en": "Rutuja Dnyaneshwar Jagtap"
    },
-   "phone": ""
-  },
-  {
-   "group": "gp",
-   "role": {
-    "mr": "पाणीपुरवठा",
-    "en": "Water Supply"
-   },
-   "name": {
-    "mr": "",
-    "en": ""
-   },
-   "phone": ""
+   "phone": "919028723595"
   },
   {
    "group": "society",
@@ -5445,46 +5479,118 @@
     "en": "Talathi"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "गणेश शेषणराव गायकवाड",
+    "en": "Ganesh Sheshanrao Gaikwad"
    },
-   "phone": ""
+   "phone": "919373496136"
   },
   {
    "group": "mahsul",
    "role": {
-    "mr": "कोतवाल",
-    "en": "Kotwal"
+    "mr": "महसूल सेवक",
+    "en": "Revenue Assistant (Mahsul Sevak)"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "भरत महादेव मोरे",
+    "en": "Bharat Mahadev More"
    },
-   "phone": ""
+   "phone": "918421578676"
   },
   {
    "group": "mahavitaran",
    "role": {
-    "mr": "वायरमन",
-    "en": "Wireman"
+    "mr": "ज्युनिअर इंजिनिअर",
+    "en": "Junior Engineer"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "पवन राठोड",
+    "en": "Pawan Rathod"
    },
-   "phone": ""
+   "phone": "919029168696"
+  },
+  {
+   "group": "mahavitaran",
+   "role": {
+    "mr": "लाइनमन",
+    "en": "Lineman"
+   },
+   "name": {
+    "mr": "अमृत पोरे",
+    "en": "Amrut Pore"
+   },
+   "phone": "919029149770"
+  },
+  {
+   "group": "mahavitaran",
+   "role": {
+    "mr": "सिनियर टेक्निशियन (वायरमन)",
+    "en": "Senior Technician (Wireman)"
+   },
+   "name": {
+    "mr": "दिपक खंडगळे",
+    "en": "Dipak Khandagale"
+   },
+   "phone": "919029171033"
+  },
+  {
+   "group": "mahavitaran",
+   "role": {
+    "mr": "विद्युत सहायक",
+    "en": "Electrical Assistant"
+   },
+   "name": {
+    "mr": "किर्ती कोरे",
+    "en": "Kirti Kore"
+   },
+   "phone": "919029171036"
+  },
+  {
+   "group": "mahavitaran",
+   "role": {
+    "mr": "टेक्निशियन (वायरमन)",
+    "en": "Technician (Wireman)"
+   },
+   "name": {
+    "mr": "संतोष जयसिंह दळवी",
+    "en": "Santosh Jaysinh Dalvi"
+   },
+   "phone": "918485808834"
   },
   {
    "group": "post",
    "role": {
-    "mr": "पोस्टमन",
-    "en": "Postman"
+    "mr": "पोस्ट मास्टर",
+    "en": "Postmaster"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "बालाजी दत्ताराव माहोरे",
+    "en": "Balaji Dattarao Mahore"
    },
-   "phone": ""
+   "phone": "919871204032"
+  },
+  {
+   "group": "post",
+   "role": {
+    "mr": "डाक सेवक",
+    "en": "Dak Sevak"
+   },
+   "name": {
+    "mr": "धनंजय प्रदीप ओझर्डे",
+    "en": "Dhananjay Pradip Ozarde"
+   },
+   "phone": "919890017105"
+  },
+  {
+   "group": "post",
+   "role": {
+    "mr": "डाक वितरक",
+    "en": "Mail Deliverer"
+   },
+   "name": {
+    "mr": "निकीता रोहीत जाधव",
+    "en": "Nikita Rohit Jadhav"
+   },
+   "phone": "919172762974"
   },
   {
    "group": "gruh",
@@ -5525,14 +5631,146 @@
   {
    "group": "mbvikas",
    "role": {
-    "mr": "अंगणवाडी सेविका",
-    "en": "Anganwadi Worker"
+    "mr": "अंगणवाडी कवठे २२: सेविका",
+    "en": "Anganwadi Kavathe 22: Worker"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "कल्याणी संजय डेरे",
+    "en": "Kalyani Sanjay Dere"
    },
-   "phone": ""
+   "phone": "919373257394"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी कवठे २२: मदतनीस",
+    "en": "Anganwadi Kavathe 22: Helper"
+   },
+   "name": {
+    "mr": "रुक्मिणी सुभाष लुंगे",
+    "en": "Rukmini Subhash Lunge"
+   },
+   "phone": "919665580339"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी कवठे २३: सेविका",
+    "en": "Anganwadi Kavathe 23: Worker"
+   },
+   "name": {
+    "mr": "जयश्री सोपान डेरे",
+    "en": "Jayashri Sopan Dere"
+   },
+   "phone": "919309743381"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी कवठे २३: मदतनीस",
+    "en": "Anganwadi Kavathe 23: Helper"
+   },
+   "name": {
+    "mr": "उषा संजय डेरे",
+    "en": "Usha Sanjay Dere"
+   },
+   "phone": "919975919695"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी वाघजाईवाडी १२०: सेविका",
+    "en": "Anganwadi Waghjaiwadi 120: Worker"
+   },
+   "name": {
+    "mr": "वनिता अरुण सावंत",
+    "en": "Vanita Arun Sawant"
+   },
+   "phone": "917620589011"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी वाघजाईवाडी १२०: मदतनीस",
+    "en": "Anganwadi Waghjaiwadi 120: Helper"
+   },
+   "name": {
+    "mr": "विजया भानुदास डेरे",
+    "en": "Vijaya Bhanudas Dere"
+   },
+   "phone": "917499617912"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी विठ्ठलवाडी १६३: सेविका",
+    "en": "Anganwadi Vitthalwadi 163: Worker"
+   },
+   "name": {
+    "mr": "मंगल बंडू चव्हाण",
+    "en": "Mangal Bandu Chavan"
+   },
+   "phone": "919359979811"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी विठ्ठलवाडी १६३: मदतनीस",
+    "en": "Anganwadi Vitthalwadi 163: Helper"
+   },
+   "name": {
+    "mr": "भारती राजेंद्र मांढरे",
+    "en": "Bharati Rajendra Mandhare"
+   },
+   "phone": "919823581756"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी कवठे २६१: सेविका",
+    "en": "Anganwadi Kavathe 261: Worker"
+   },
+   "name": {
+    "mr": "राजश्री सुर्यकांत गार्डी",
+    "en": "Rajashri Suryakant Gardi"
+   },
+   "phone": "919665594091"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी कवठे २६१: मदतनीस",
+    "en": "Anganwadi Kavathe 261: Helper"
+   },
+   "name": {
+    "mr": "हेमलता राजेंद्र मोरे",
+    "en": "Hemlata Rajendra More"
+   },
+   "phone": "918975487540"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी कवठे २६२: सेविका",
+    "en": "Anganwadi Kavathe 262: Worker"
+   },
+   "name": {
+    "mr": "रूपाली किशोर डेरे",
+    "en": "Rupali Kishor Dere"
+   },
+   "phone": "919370713847"
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी कवठे २६२: मदतनीस",
+    "en": "Anganwadi Kavathe 262: Helper"
+   },
+   "name": {
+    "mr": "धनश्री कालिदास शिर्के",
+    "en": "Dhanashri Kalidas Shirke"
+   },
+   "phone": "917499911560"
   },
   {
    "group": "shikshan",
@@ -5581,6 +5819,30 @@
     "en": ""
    },
    "phone": ""
+  },
+  {
+   "group": "sarkari",
+   "role": {
+    "mr": "सहायक कृषी अधिकारी",
+    "en": "Assistant Agriculture Officer"
+   },
+   "name": {
+    "mr": "सुनील फरांदे",
+    "en": "Sunil Pharande"
+   },
+   "phone": "919657818143"
+  },
+  {
+   "group": "sarkari",
+   "role": {
+    "mr": "पशुवैद्यकीय अधिकारी",
+    "en": "Veterinary Officer"
+   },
+   "name": {
+    "mr": "डॉ. राजेंद्र पार्टे",
+    "en": "Dr. Rajendra Parte"
+   },
+   "phone": "919890628613"
   }
  ],
  "EMERGENCY": [
@@ -5670,10 +5932,6 @@
      },
      "steps": [
       {
-       "mr": "📞 02167 274227 (जिल्हा प्रशासनाच्या यादीतील नंबर)",
-       "en": "📞 02167 274227 (as listed by the district administration)"
-      },
-      {
        "mr": "तपासणीची वेळ आणि डॉक्टर उपलब्ध आहेत का, ते जाण्याआधी फोन करून विचारा.",
        "en": "Call before you go to ask about OPD hours and whether the doctor is available."
       }
@@ -5724,6 +5982,15 @@
     {
      "mr": "ℹ️ वरील सेवा भारत सरकारच्या IPHS 2022 मानकांनुसार आहेत. कवठे केंद्रात सध्या कोणत्या सेवा सुरू आहेत, ते केंद्रात विचारून घ्या.",
      "en": "ℹ️ These services follow the Government of India's IPHS 2022 standards. Please ask the centre which of them are available at Kavathe now."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "आरोग्य केंद्राला कॉल करा",
+      "en": "Call the health centre"
+     },
+     "num": "02167274227"
     }
    ]
   },
@@ -8569,11 +8836,27 @@
     "num": "1962"
    }
   ],
-  "places": [],
+  "places": [
+   {
+    "name": {
+     "mr": "डॉ. राजेंद्र पार्टे",
+     "en": "Dr. Rajendra Parte"
+    },
+    "place": {
+     "mr": "पशुवैद्यकीय अधिकारी",
+     "en": "Veterinary Officer"
+    },
+    "hours": {
+     "mr": "",
+     "en": ""
+    },
+    "phone": "919890628613"
+   }
+  ],
   "camps": [],
   "note": {
-   "mr": "आजारी / जखमी जनावरासाठी १९६२ वर फोन करा. जवळचा पशुवैद्यकीय दवाखाना व लसीकरण शिबिरांची माहिती येथे जोडली जाईल.",
-   "en": "For a sick or injured animal, call 1962. The nearest veterinary clinic and vaccination camps will be listed here."
+   "mr": "आजारी / जखमी जनावरासाठी १९६२ वर किंवा पशुवैद्यकीय अधिकाऱ्यांना फोन करा. लसीकरण शिबिरांची माहिती येथे जोडली जाईल.",
+   "en": "For a sick or injured animal, call 1962 or the Veterinary Officer. Vaccination camps will be listed here."
   }
  },
  "PRIDE": [],

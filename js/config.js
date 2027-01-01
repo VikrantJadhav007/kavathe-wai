@@ -14,8 +14,8 @@ const CONFIG = {
   owner:         { mr: "विक्रांत कल्याण जाधव", en: "Vikrant Kalyan Jadhav" },
   copyrightSince: 2026,
 
-  // Name of the village deity (ग्रामदैवत) — TODO: Kavathe's Gram Daivat (name + photo images/village-god.jpg)
-  villageGod:    { mr: "ग्रामदैवत", en: "Gram Daivat" },
+  // Name of the village deity (ग्रामदैवत); its photo is images/village-god.jpg
+  villageGod:    { mr: "श्री काळभैरवनाथ व माता जोगेश्वरी", en: "Shri Kalbhairavnath and Mata Jogeshwari" },
 
   // Admin WhatsApp number (with country code, no + or spaces). Used for
   // "Post an Ad", "Send News" and "Complaint" forms.
