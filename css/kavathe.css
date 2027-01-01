@@ -363,3 +363,7 @@ section.today { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0
 [data-theme="dark"] .soldier.martyr { background: var(--card); }
 [data-theme="dark"] .soldier.martyr .martyr-line { color: var(--kesari); }
 .g-item figcaption { padding: 2.2rem .7rem .6rem; background: linear-gradient(transparent, rgba(5, 8, 30, .88) 55%); }
+/* posters are tall: the card shows their top, a tap opens the whole poster */
+.news-img img { object-position: 50% 0; }
+/* lists in a news item keep their lines */
+.news > p { white-space: pre-line; }

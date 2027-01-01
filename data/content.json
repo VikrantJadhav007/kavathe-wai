@@ -5,6 +5,32 @@
  },
  "UPDATES": [
   {
+   "date": "2027-01-01",
+   "tag": "panchayat",
+   "title": {
+    "mr": "कवठे गावाच्या विकास निधी संदर्भात चर्चा",
+    "en": "Discussion on development funds for Kavathe"
+   },
+   "desc": {
+    "mr": "१) कवठे स्मशानभूमी ते पिंपरजाई रस्ता: रु. ३७ लाख\n२) कवठे ते वाघजाई नगर ज्योतिबा मंदिर रस्ता: रु. २५ लाख\n३) पारा खालचा वाडा (करपे मळा), ग्रामपंचायत विहीर, पिंपरजाई मंदिर शेजारी: १०० KVA ट्रान्सफॉर्मर मंजूर\n४) कवठे येथे तलाठी कार्यालय: रु. २५ लाख\n\nया विकासकामांचे मा. ना. मकरंद आबा पाटील यांच्या हस्ते जानेवारी २०२७ मध्ये भूमिपूजन होणार आहे. नियोजनाची मीटिंग: ६ जानेवारी २०२७, रात्री ७:३० वाजता, भैरवनाथ मंदिर. संबंधित शेतकऱ्यांनी बहुसंख्येने उपस्थित राहावे.",
+    "en": "1) Road from Kavathe cremation ground to Pimparjai: Rs 37 lakh\n2) Road from Kavathe to Jyotiba temple, Waghjai Nagar: Rs 25 lakh\n3) Near Para Khalcha Wada (Karpe Mala), the Gram Panchayat well and Pimparjai temple: 100 KVA transformer approved\n4) Talathi office at Kavathe: Rs 25 lakh\n\nThe ground-breaking ceremony for these works will be held in January 2027 at the hands of Hon. Minister Makarand Aba Patil. Planning meeting: 6 January 2027, 7:30 pm, Bhairavnath temple. The farmers concerned are requested to attend in large numbers."
+   },
+   "image": "images/vikas-nidhi-charcha.jpg"
+  },
+  {
+   "date": "2027-01-01",
+   "tag": "utility",
+   "title": {
+    "mr": "गावाच्या वेबसाइटसाठी ग्रामस्थ व तरुणांची मीटिंग",
+    "en": "Meeting of villagers and youth about the village website"
+   },
+   "desc": {
+    "mr": "'क्रांतिकारकांचे गाव कवठे' या वेबसाइटच्या निर्मितीसंदर्भात ग्रामस्थ व तरुणांची एकत्रित मीटिंग आहे.\n\nदिनांक: ६ जानेवारी २०२७\nवेळ: रात्री ७:३० वाजता\nठिकाण: भैरवनाथ मंदिर, कवठे\n\nसर्व तरुणांनी उपस्थित राहावे. आपले गाव, आपली वेबसाइट!",
+    "en": "A joint meeting of villagers and young people about building the website 'Kavathe, Village of Revolutionaries'.\n\nDate: 6 January 2027\nTime: 7:30 pm\nPlace: Bhairavnath temple, Kavathe\n\nAll young people are requested to attend. Our village, our website!"
+   },
+   "image": "images/website-meeting.jpg"
+  },
+  {
    "date": "2026-12-30",
    "tag": "utility",
    "title": {
@@ -5432,7 +5458,32 @@
    "ans": 3
   }
  ],
- "EVENTS": [],
+ "EVENTS": [
+  {
+   "date": "2027-01-06",
+   "title": {
+    "mr": "विकासकामांच्या भूमिपूजनाची नियोजन मीटिंग",
+    "en": "Planning meeting for the development works"
+   },
+   "place": {
+    "mr": "भैरवनाथ मंदिर, कवठे",
+    "en": "Bhairavnath temple, Kavathe"
+   },
+   "time": "19:30"
+  },
+  {
+   "date": "2027-01-06",
+   "title": {
+    "mr": "वेबसाइट निर्मिती: ग्रामस्थ व तरुणांची मीटिंग",
+    "en": "Village website: meeting of villagers and youth"
+   },
+   "place": {
+    "mr": "भैरवनाथ मंदिर, कवठे",
+    "en": "Bhairavnath temple, Kavathe"
+   },
+   "time": "19:30"
+  }
+ ],
  "POLL": {
   "id": "poll-kavathe-2027-01",
   "q": {

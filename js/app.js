@@ -1385,7 +1385,7 @@
         : st === "rec" ? `<button class="btn btn-sm btn-outline" type="button" data-live="${i}">▶️ ${t("live_rec")}</button>` : "";
       return `<div class="event reveal${st === "now" ? " is-live" : ""}">
         <div class="event-date"><b>${d.toLocaleDateString(locale(), { day: "numeric" })}</b><small>${d.toLocaleDateString(locale(), { month: "short" })}</small></div>
-        <div><h4>${st === "now" ? '<span class="yt-live">LIVE</span> ' : ""}${esc(L(ev.title))}</h4><p>📍 ${esc(L(ev.place))}${ev.time ? ` • 🕒 ${esc(ev.time)}` : ""}</p>${live}</div>
+        <div><h4>${st === "now" ? '<span class="yt-live">LIVE</span> ' : ""}${esc(L(ev.title))}</h4><p>📍 ${esc(L(ev.place))}${ev.time ? ` • 🕒 ${busTime(ev.time)}` : ""}</p>${live}</div>
         ${daysUntil(ev.date) >= 0 ? `<button class="act" data-ics="${i}" title="Add to calendar">📆 +</button>` : ""}
       </div>`;
     }).join("") || `<div class="event ev-empty reveal"><div><p>📅 ${mrEn("सध्या कोणताही आगामी कार्यक्रम नाही. यात्रा, सप्ताह, शिबिर, स्पर्धा किंवा ग्रामसभा — गावातील कार्यक्रमाची माहिती पाठवा, ती येथे दिसेल.", "No upcoming events right now. Yatra, saptah, camp, competition or gram sabha: send the details of a village event and it will appear here.")}</p>
