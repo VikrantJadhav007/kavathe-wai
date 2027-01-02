@@ -85,3 +85,32 @@ html[lang="en"] .kv h1 { font-size: min(16vw, 8.4rem); }
   .kv-mem { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
 }
 .kv :is(a, button):focus-visible { outline: 3px solid #F28A1E; outline-offset: 3px; }
+
+/* the biography: cover with three buttons, and the reader that opens over the page */
+.kv-book { width: min(1080px, 90%); margin: 1.8rem auto 1rem; display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 2rem; align-items: center; scroll-margin-top: 1rem; }
+.kv-cover { display: block; width: 100%; padding: 0; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+.kv-cover img { display: block; width: 100%; height: auto; }
+.kv-book h2 { margin-bottom: .5rem; }
+.kv-book .kv-act { margin-top: 1.1rem; }
+.kv-book .btn-2 { border: 2px solid var(--saffron); background: none; color: var(--saffron); }
+@media (max-width: 560px) { .kv-book { grid-template-columns: 6.2rem minmax(0, 1fr); gap: .4rem 1.1rem; } .kv-book .kv-act { grid-column: 1 / -1; margin-top: .6rem; } .kv-bt { display: contents; } .kv-bt > div:first-child { align-self: center; } }
+
+body.kvb-open { overflow: hidden; }
+.kvb { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: #0B1136; color: #fff; font-size: 1rem; }
+.kvb-bar, .kvb-foot { flex: none; display: flex; align-items: center; gap: .5rem; padding: .5rem .7rem; background: var(--night); }
+.kvb-bar { padding-top: calc(.5rem + env(safe-area-inset-top)); }
+.kvb-bar span { flex: 1; }
+.kvb-foot { padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); gap: .8rem; }
+.kvb-foot[hidden] { display: none; }
+.kvb-x, .kvb-b { min-height: 44px; display: inline-flex; align-items: center; padding: 0 .8rem; border: 1px solid #6878D0; border-radius: 3px; background: none; color: #fff; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.kvb-x { border-color: #F28A1E; background: #F28A1E; color: #0B1136; }
+.kvb-z[aria-pressed="true"] { background: #fff; color: #0B1136; }
+.kvb :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.kvb-body:focus-visible { outline: none; }
+.kvb-body { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 8px; }
+.kvb-p { width: min(100%, 760px); margin: 0 auto 10px; background: #fff; }
+.kvb-body.big .kvb-p { width: min(170%, 1150px); margin-inline: auto; }
+.kvb-p canvas { display: block; width: 100%; height: auto; }
+.kvb-foot output { min-width: 5.6rem; font-weight: 700; white-space: nowrap; }
+.kvb-foot input { flex: 1; min-width: 0; height: 44px; accent-color: #F28A1E; }
+.kv .kvb-msg { margin: 30vh auto 0; max-width: 26rem; padding: 0 1rem; text-align: center; font-size: 1.15rem; }
