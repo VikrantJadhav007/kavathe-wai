@@ -4972,7 +4972,42 @@
   }
  },
  "BIRTHDAYS": [],
- "TALENT": [],
+ "TALENT": [
+  {
+   "id": "kavathe-poem-1",
+   "type": "poem",
+   "date": "2027-01-02",
+   "title": {
+    "mr": "माझं गाव कवठे",
+    "en": "Kavathe, My Village"
+   },
+   "author": {
+    "mr": "क्रांतिकारकांचे गाव कवठे",
+    "en": "Krantikarakanche Gav Kavathe"
+   },
+   "text": {
+    "mr": "सह्याद्रीच्या कुशीतलं\nमाझं कवठे हे गाव,\nक्रांतिकारकांच्या त्यागे\nउजळले त्याचे नाव.\n\n'चले जाव'ची ती हाक\nघुमली या शिवारात,\nस्वातंत्र्याची ज्योत तेव्हा\nपेटली घराघरात.\n\nकिसन वीरांचे धैर्य\nआजही देते प्रेरणा,\nएकावन्न वीरांपुढे\nझुकती आमच्या माना.\n\nदेशासाठी प्राण दिले\nचार शूर जवानांनी,\nआठवण त्यांची राहो\nसदा आमुच्या या मनी.\n\nकाळभैरवनाथांची,\nजोगेश्वरी माउलीची\nकृपा राहो गावावर,\nसाथ लाभो सावलीची.\n\nकाळ्या मातीत राबतो\nमाझा शेतकरी राजा,\nत्याच्या घामाच्या थेंबांनी\nयेई बहर हा ताजा.\n\nलेक शिको, गाव वाढो,\nएकीचा हा हात हाती,\nउद्याचे स्वप्न फुलवू\nसाक्षी ठेवून ही माती.\n\nकुठेही गेलो तरीही\nओढ लागे या मातीची,\n'कवठेकर' म्हणता\nमान उंचावे आमची!",
+    "en": "In the lap of the Sahyadris\nlies Kavathe, village of mine;\nthe sacrifice of its rebels\nhas made its name shine.\n\nThe call of \"Quit India\"\nrang out across this land,\nand the flame of freedom\npassed from hand to hand.\n\nThe courage of Kisan Veer\nstill shows us the way;\nbefore our fifty-one fighters\nwe bow our heads today.\n\nFour brave soldiers gave\ntheir lives for the nation;\nmay they live in our hearts\nthrough every generation.\n\nMay Kalbhairavnath bless us,\nand Mother Jogeshwari too;\nmay their shade stay over the village\nin everything we do.\n\nIn the dark soil toils\nthe farmer, our king;\nfrom the drops of his sweat\nthe green fields spring.\n\nMay our daughters learn, our village grow,\nhand in hand we stand;\nwe will raise tomorrow's dream\nwith our witness, this land.\n\nHowever far we travel,\nthis soil calls us home;\nwe are proud to say \"Kavathekar\"\nwherever we may roam."
+   }
+  },
+  {
+   "id": "kavathe-blog-1",
+   "type": "blog",
+   "date": "2027-01-02",
+   "title": {
+    "mr": "भिंतींवर इतिहास जपणारे गाव",
+    "en": "The village that keeps its history on its walls"
+   },
+   "author": {
+    "mr": "क्रांतिकारकांचे गाव कवठे",
+    "en": "Krantikarakanche Gav Kavathe"
+   },
+   "text": {
+    "mr": "एखाद्या गावाची ओळख त्याच्या रस्त्यांवरून किंवा इमारतींवरून होते. कवठ्याची ओळख मात्र त्याच्या माणसांवरून होते.\n\nगावात फिरताना इतिहास पुस्तकात शोधावा लागत नाही, तो भिंतींवरच भेटतो. फलकांवर ५१ स्वातंत्र्यसैनिकांची नावे आहेत. ही नावे कुणा दूरच्या वीरांची नाहीत. ती इथल्याच घरांतली, इथल्याच शिवारात राबलेल्या माणसांची आहेत.\n\nपुढे किसन वीर यांचा पूर्णाकृती पुतळा दिसतो. 'चले जाव'च्या काळात येरवडा तुरुंगातून निसटलेला हा माणूस पुढे साताऱ्याचा खासदार झाला. त्यांची आणि यशवंतराव चव्हाण यांची मैत्री सांगणारे प्रवेशद्वारही गावात उभे आहे.\n\nगावातील फलक सांगतो की महात्मा गांधी, सरदार पटेल, नेताजी सुभाषचंद्र बोस आणि पंडित नेहरू यांचे पाय या मातीला लागले. देशासाठी प्राण देणाऱ्या चार जवानांची आठवणही गावाने जपली आहे.\n\nश्री काळभैरवनाथ आणि माता जोगेश्वरीसमोर हात जोडले की मनात एकच विचार येतो: एवढा मोठा वारसा आपल्याला मिळाला, आता आपण काय करायचे?\n\nउत्तर सोपे आहे. घरातल्या आजी-आजोबांजवळ बसा, त्यांच्या आठवणी ऐका आणि लिहून ठेवा. एखादा जुना फोटो जपून ठेवा. मुलांना त्या फलकासमोर उभे करा आणि एक तरी नाव वाचून दाखवायला सांगा.\n\nनावे वाचली जातात तोपर्यंत माणसे विसरली जात नाहीत. तुमच्या घरातही अशी एखादी आठवण असेल, तर ती आम्हाला नक्की पाठवा.",
+    "en": "Most villages are known by their roads or buildings. Kavathe is known by its people.\n\nWalk through the village and you need no book to find its history, because it is there on the walls. The boards carry the names of 51 freedom fighters. They are not distant heroes. They came from these homes and worked these fields.\n\nFurther on stands a full-size statue of Kisan Veer, who escaped from Yerawada jail in the Quit India years and later became Member of Parliament for Satara. A gateway in the village marks his friendship with Yashwantrao Chavan.\n\nA village board records that Mahatma Gandhi, Sardar Patel, Netaji Subhash Chandra Bose and Pandit Nehru all came here. The village also keeps alive the memory of four soldiers who gave their lives for the country.\n\nStand with folded hands before Shri Kalbhairavnath and Mata Jogeshwari and one thought comes to mind: we have been given so much, so what should we do with it?\n\nThe answer is simple. Sit with your grandparents, listen to their memories and write them down. Keep that old photograph safe. Take the children to the board and ask them to read out at least one name.\n\nPeople are not forgotten as long as their names are read. If your family has a memory like this, please send it to us."
+   }
+  }
+ ],
  "FUN": {
   "thoughts": [
    {
