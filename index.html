@@ -94,6 +94,7 @@
       <a href="#ads" data-i18n="nav_ads"></a>
       <a href="#chat" data-i18n="nav_chat"></a>
       <a href="#fund" data-i18n="nav_fund"></a>
+      <a href="#police" data-i18n="nav_police"></a>
       <a href="#contact" data-i18n="nav_contact"></a>
     </nav>
     <div class="topbar-actions">
@@ -179,6 +180,7 @@
         <div class="portrait-frame">
           <img src="images/shivaji-maharaj-600.webp" data-orig="images/shivaji-maharaj.jpg" alt="Chhatrapati Shivaji Maharaj"
                data-fallback="images/placeholder-shivaji.svg">
+          <button type="button" class="aarti-btn" id="shivBtn"><span class="aa-i" aria-hidden="true">🔔</span><span class="aa-t" data-i18n="shiv_play"></span><i class="aa-bar" aria-hidden="true"></i></button>
         </div>
         <figcaption data-i18n="shivaji"></figcaption>
       </figure>
@@ -195,6 +197,7 @@
           <!-- public domain: late-17th-century painting, British Library (Wikimedia Commons) -->
           <img src="images/sambhaji-maharaj-600.webp" data-orig="images/sambhaji-maharaj.jpg" alt="Chhatrapati Sambhaji Maharaj"
                data-fallback="images/placeholder-shivaji.svg">
+          <button type="button" class="aarti-btn" id="shambhuBtn"><span class="aa-i" aria-hidden="true">🔔</span><span class="aa-t" data-i18n="shambhu_play"></span><i class="aa-bar" aria-hidden="true"></i></button>
         </div>
         <figcaption data-i18n="sambhaji"></figcaption>
       </figure>
@@ -662,6 +665,17 @@
       </form>
       <small class="muted" data-i18n="chat_rules"></small>
     </div>
+  </div>
+</section>
+
+<!-- ===== Police help: POLICE_INFO in js/data.js ===== -->
+<section class="section police" id="police">
+  <div class="container">
+    <div class="section-head">
+      <h2>👮 <span data-i18n="pol_title"></span></h2>
+      <p data-i18n="pol_sub"></p>
+    </div>
+    <div class="pol-grid" id="policeBox"></div>
   </div>
 </section>
 

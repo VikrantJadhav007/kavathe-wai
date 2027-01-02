@@ -631,7 +631,7 @@
     const b = BHAKTI[i]; if (!b || !b.src) return;
     if (bh.i === i && bh.el && !bh.el.paused) { bh.el.pause(); return; }
     if (typeof aartiOn === "function" && aartiOn()) aartiStop();
-    bhYtClose();
+    shivStop(); bhYtClose();
     if (bh.i !== i || !bh.el || bh.el.dataset.src !== b.src) {
       if (bh.el) bh.el.pause();
       const a = new Audio(b.src); a.dataset.src = b.src; a.preload = "auto";
@@ -741,7 +741,7 @@
     $$("#bhakti [data-bp]").forEach(btn => btn.onclick = () => bhToggle(+btn.dataset.bp));
     $$("#bhakti [data-by]").forEach(btn => btn.onclick = () => {
       const d = btn.closest("li").querySelector(".bh-yt"), open = !d.hidden;
-      bhStop(); if (typeof aartiOn === "function" && aartiOn()) aartiStop(); bhYtClose();
+      bhStop(); if (typeof aartiOn === "function" && aartiOn()) aartiStop(); shivStop(); bhYtClose();
       if (open) return;
       const id = liveId(BHAKTI[+btn.dataset.by].yt);
       d.innerHTML = `<div class="live-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
@@ -1549,7 +1549,23 @@ ${lang === "mr" ? "आपली जाहिरात कवठे गावा�
     }).join("");
   }
 
+  /* 👮 Police help: POLICE_INFO cards (js/data.js). Short helpline numbers are shown; the others sit behind the call button. */
+  function renderPolice() {
+    const box = $("#policeBox"); if (!box) return;
+    const row = (it) => {
+      const n = String(it.num || "").replace(/\D/g, ""), who = esc(L(it.label));
+      return `<li class="pol-row"><div class="pol-l">${it.big ? `<b class="pol-num">${esc(it.num)}</b>` : ""}<span>${who}${it.sub ? `<small>${esc(L(it.sub))}</small>` : ""}${it.link && /^(https:\/\/|mailto:)/.test(it.link) ? `<a class="pol-link" href="${esc(it.link)}"${it.link.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(it.linkText || it.link)}</a>` : ""}</span></div>
+        <span class="svc-acts">${n ? `<a class="svc-call" href="tel:${n}" title="${mrEn("कॉल करा", "Call")}" aria-label="${who}: ${mrEn("कॉल करा", "Call")}"><svg aria-hidden="true"><use href="images/icons.svg#phone"/></svg></a>` : ""}${it.wa ? `<a class="svc-wa" href="https://wa.me/91${esc(it.wa)}" target="_blank" rel="noopener" aria-label="${who}: WhatsApp">${t("pol_wa")}</a>` : ""}</span></li>`;
+    };
+    box.innerHTML = POLICE_INFO.map(c => `<div class="card pol-card">
+        <h3>${c.icon} ${esc(L(c.title))}</h3>
+        <ul class="pol-list">${c.items.map(row).join("")}</ul>
+        ${c.note ? `<p class="pol-note">${esc(L(c.note))}</p>` : ""}
+        ${c.ws ? `<button class="btn ws-emg" type="button" data-ws-open>🛡️ ${t("ws_btn")}</button>` : ""}
+      </div>`).join("") + `<p class="pol-src">${t("pol_src")}</p>`;
+  }
   function renderContact() {
+    renderPolice();
     renderRides();
     $("#emergency").innerHTML = EMERGENCY.map(e =>
       `<a class="em" href="tel:${e.num}"><span>${e.icon}</span><div><b>${e.num}</b><small>${esc(L(e.label))}</small></div></a>`).join("");
@@ -2023,6 +2039,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     aartiLabel();
   }
   async function aartiPlay() {
+    shivStop();
     const src = AARTI.src;
     if (!aarti.el || aarti.el.dataset.src !== src) {
       if (aarti.el) aarti.el.pause();
@@ -2047,6 +2064,54 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     const f = $(".portrait-center .portrait-frame"); if (f) flowerRain({ frames: [f], n: 30, spread: 1.4 });
   }
   $("#aartiBtn")?.addEventListener("click", (e) => { e.stopPropagation(); aartiOn() ? aartiStop() : aartiPlay(); });
+
+  /* 🔔 Garjana on the Shivaji Maharaj photo (Shiv Garjana, "प्रौढप्रताप पुरंदर…") and the Sambhaji Maharaj photo
+     (Shambhu Garjana): plays the audio once, with a countdown on the button. Only one of the aarti / garjana /
+     bhakti players plays at a time. */
+  const GARJANA = [
+    { btn: "#shivBtn", src: "audio/shivgarjana.mp3", k: "shiv", who: "shivaji", frame: ".portrait-left .portrait-frame", art: "images/shivaji-maharaj-600.webp" },
+    { btn: "#shambhuBtn", src: "audio/shambhugarjana.mp3", k: "shambhu", who: "sambhaji", frame: ".portrait-right .portrait-frame", art: "images/sambhaji-maharaj-600.webp" }
+  ].map(g => ({ ...g, el: null, timer: 0 }));
+  const gOn = (g) => !!(g.el && !g.el.paused);
+  function shivOn() { return GARJANA.some(gOn); }
+  function gLabel(g) {
+    const b = $(g.btn); if (!b) return;
+    const a = g.el, on = gOn(g), dur = a && isFinite(a.duration) ? a.duration : 0, pos = a ? a.currentTime : 0;
+    const left = Math.max(0, dur - pos);
+    b.classList.toggle("on", on);
+    b.querySelector(".aa-i").textContent = on ? "⏸" : "🔔";
+    b.querySelector(".aa-t").textContent = on && dur ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, "0")}` : t(g.k + "_play");
+    b.querySelector(".aa-bar").style.width = on && dur ? Math.min(100, pos / dur * 100) + "%" : "0";
+    b.title = on ? t("shiv_stop") : t(g.k + "_title");
+    b.setAttribute("aria-label", b.title);
+  }
+  function shivLabel() { try { GARJANA.forEach(gLabel); } catch {} }   // applyLang can run before GARJANA is set
+  function gStop(g, done) {
+    clearInterval(g.timer);
+    if (g.el) { g.el.pause(); if (done) g.el.currentTime = 0; }
+    gLabel(g);
+  }
+  function shivStop() { GARJANA.forEach(g => gOn(g) && gStop(g)); }
+  async function gPlay(g) {
+    if (!g.el) {
+      const a = new Audio(g.src); a.preload = "auto";
+      a.addEventListener("ended", () => gStop(g, true));
+      a.addEventListener("pause", () => { clearInterval(g.timer); gLabel(g); });
+      a.addEventListener("loadedmetadata", () => gLabel(g));
+      a.addEventListener("error", () => { gStop(g); toast(t("aarti_err")); });
+      g.el = a;
+    }
+    if (aartiOn()) aartiStop();
+    GARJANA.forEach(o => o !== g && gOn(o) && gStop(o));
+    bhStop();
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: t(g.k + "_title"), artist: t(g.who), album: L(CONFIG.villageName), artwork: [{ src: g.art, sizes: "600x600", type: "image/webp" }] }); } catch {}
+    }
+    try { await g.el.play(); } catch (e) { if (e && e.name !== "AbortError") { gStop(g); toast(t("aarti_err")); } return; }
+    clearInterval(g.timer); g.timer = setInterval(() => gLabel(g), 250); gLabel(g);
+    const f = $(g.frame); if (f) flowerRain({ frames: [f], n: 30, spread: 1.4 });
+  }
+  GARJANA.forEach(g => $(g.btn)?.addEventListener("click", (e) => { e.stopPropagation(); gOn(g) ? gStop(g) : gPlay(g); }));
 
   /* 🔔 Sunday aarti: every Sunday at 8:00 PM (India time) the aarti starts by itself on any phone that has
      the site open, and a notification (tools/send-sos.js aarti) brings others here with #aarti.
@@ -2136,7 +2201,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
   }
   function wsAlarmStart() {
     if (ws.alarm) return;
-    try { aartiStop(); } catch {}
+    try { aartiStop(); shivStop(); } catch {}
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = ctx.createOscillator(), osc2 = ctx.createOscillator(), lfo = ctx.createOscillator(), depth = ctx.createGain(), vol = ctx.createGain(), comp = ctx.createDynamicsCompressor();
@@ -3233,6 +3298,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       ...GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " आरोग्य योजना कार्ड आयुष्मान रुग्णालय उपचार", en: (g.intro?.en || "") + " health scheme card ayushman hospital treatment" } }, sec: "arogya", lbl: "nav_contact" })),
       ...EVENTS.map(i => ({ i: { title: i.title, desc: i.place }, sec: "events", lbl: "nav_events" })),
       ...MEDICAL.map(m => ({ i: { title: m.name, desc: { mr: "डॉक्टर दवाखाना मेडिकल " + (m.place?.mr || ""), en: "doctor clinic medical " + (m.place?.en || "") } }, sec: "doctor", lbl: "nav_services" })),
+      ...POLICE_INFO.flatMap(c => c.items.map(x => ({ i: { title: x.label, desc: { mr: "पोलीस " + c.title.mr, en: "police " + c.title.en } }, sec: "police", lbl: "nav_police" }))),
       ...PANCHAYAT.filter(p => p && L(p.name)).map(p => ({ i: { title: { mr: `${p.name.mr} (${p.role.mr})`, en: `${p.name.en || p.name.mr} (${p.role.en || p.role.mr})` }, desc: { mr: (t("off_" + p.group) || "") + " संपर्क कॉल", en: "contact call official staff" } }, sec: "padadhikari", lbl: "nav_contact" })),
       ...SERVICES.map(m => ({ i: { title: m.name, desc: { mr: (SVC_CATS[m.cat] || SVC_CATS.other)[1] + " सेवा", en: (SVC_CATS[m.cat] || SVC_CATS.other)[2] + " service" } }, sec: "seva", lbl: "nav_services" })),
       { i: { title: { mr: "एसटी बस वेळापत्रक", en: "ST bus timings" }, desc: { mr: "बस वेळ वाई सातारा पुणे", en: "bus time Wai Satara Pune" } }, sec: "bus", lbl: "nav_services" },
@@ -3308,7 +3374,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
     renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderFighters(); renderShg(); renderFin(); renderYojana(); renderHealth(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
-    renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); renderSubnav();
+    renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); shivLabel(); renderSubnav();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
@@ -3674,7 +3740,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       osc.connect(filt).connect(vol).connect(ctx.destination);
       osc.start(); lfo.start();
       siren = { ctx, timer: setTimeout(sirenStop, 90e3) };
-      try { aartiStop(); } catch {}   // the SOS siren must be heard
+      try { aartiStop(); shivStop(); } catch {}   // the SOS siren must be heard
       ctx.onstatechange = sirenUI;
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
     } catch { siren = null; }
