@@ -3360,7 +3360,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       ...BIRTHDAYS.map(b => ({ i: { title: { mr: "🎂 " + b.name.mr, en: "🎂 " + b.name.en }, desc: { mr: "वाढदिवस", en: "birthday" } }, sec: "birthdays", lbl: "bd_title" })),
       ...(BHAKTI_PDF || []).filter(p => p && L(p.title) && /^[\w.-]+$/.test(pdfKey(p.file))).map(p => ({ i: p, sec: "pustika=" + pdfKey(p.file), lbl: "bh_title" })),   // opens the booklet itself
       ...BAZAR.map(x => ({ i: { title: x.title, desc: x.desc || { mr: "", en: "" } }, sec: "bazar", lbl: "bazar_title" })),
-      { i: { title: { mr: "वेबसाइटविषयी — विक्रांत कल्याण जाधव", en: "About this website — Vikrant Kalyan Jadhav" }, desc: ABOUT.bio[0] }, sec: "about", lbl: "about_title" },
+      { i: { title: { mr: "वेबसाइटविषयी — क्रांतिकारकांचे गाव कवठे", en: "About this website — Kavathe, Village of Revolutionaries" }, desc: ABOUT.bio[0] }, sec: "about", lbl: "about_title" },
       ...Object.entries(SUB).map(([id, x]) => ({ i: { title: { mr: x.ic + " " + x.label.mr, en: x.ic + " " + x.label.en }, desc: { mr: x.kw, en: x.kw } }, sec: id, lbl: "nav_" + ({ services: "services", agri: "agri", edu: "edu", tech: "tech", contact: "contact" })[x.sec] }))
     ];
   }

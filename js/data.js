@@ -39,7 +39,7 @@ const I18N = {
     tech_apps: "उपयोगी सरकारी ॲप्स व सेवा", tech_learn: "मोफत ऑनलाइन शिका", tech_help: "डिजिटल मदत केंद्र", tech_help_sub: "ऑनलाइन फॉर्म, ॲप, मोबाइल वापरात अडचण? आम्हाला विचारा — गावातील तरुण मदत करतील.", tech_ask: "मदत मागा", tech_hours_ago: "तासांपूर्वी", tech_min_ago: "मिनिटांपूर्वी", by: "लेखक", nav_history: "इतिहास",
     nav_gallery: "फोटो", nav_ads: "जाहिराती", nav_chat: "गप्पा",
     shiv_play: "शिवगर्जना", shiv_title: "शिवगर्जना — प्रौढप्रताप पुरंदर…", shiv_stop: "थांबवा", shambhu_play: "शंभूगर्जना", shambhu_title: "शंभूगर्जना — छत्रपती संभाजी महाराज",
-    nav_police: "पोलीस", pol_title: "पोलीस मदत व माहिती", pol_sub: "आपत्कालीन क्रमांक, तालुक्यातील पोलीस स्टेशन, DySP व नियंत्रण कक्ष, महिला सुरक्षा, पासपोर्ट व सायबर मदत — एका टॅपवर कॉल.", pol_wa: "WhatsApp", pol_src: "क्रमांक सातारा पोलिसांच्या अधिकृत संकेतस्थळावरून (satarapolice.gov.in) व passportindia.gov.in वरून घेतले आहेत — जानेवारी २०२७. क्रमांक बदलल्यास कळवा.",
+    nav_police: "पोलीस", pol_title: "पोलीस मदत व माहिती", pol_sub: "आपत्कालीन क्रमांक, आपले पोलीस स्टेशन, DySP व नियंत्रण कक्ष, महिला सुरक्षा, पासपोर्ट व सायबर मदत — एका टॅपवर कॉल.", pol_wa: "WhatsApp", pol_src: "क्रमांक सातारा पोलिसांच्या अधिकृत संकेतस्थळावरून (satarapolice.gov.in) व passportindia.gov.in वरून घेतले आहेत — जानेवारी २०२७. क्रमांक बदलल्यास कळवा.",
     app_share: "ॲप शेअर करा", app_share_sub: "हा QR कोड स्कॅन करा किंवा लिंक पाठवा — गावातील प्रत्येकापर्यंत पोहोचवा!", app_credit: "संकल्पना व निर्मिती", app_copy: "लिंक कॉपी करा", app_copied: "लिंक कॉपी झाली",
     nav_contact: "संपर्क", nav_events: "कार्यक्रम",
     breaking: "ताज्या घडामोडी",
@@ -246,7 +246,7 @@ const I18N = {
     tech_apps: "Useful government apps & services", tech_learn: "Learn online for free", tech_help: "Digital help desk", tech_help_sub: "Stuck with an online form, app or phone? Ask us — the village youth will help.", tech_ask: "Ask for help", tech_hours_ago: "hours ago", tech_min_ago: "minutes ago", by: "By", nav_history: "History",
     nav_gallery: "Gallery", nav_ads: "Ads", nav_chat: "Chat",
     shiv_play: "Shiv Garjana", shiv_title: "Shiv Garjana — Praudhapratap Purandar…", shiv_stop: "Stop", shambhu_play: "Shambhu Garjana", shambhu_title: "Shambhu Garjana — Chhatrapati Sambhaji Maharaj",
-    nav_police: "Police", pol_title: "Police help & information", pol_sub: "Emergency numbers, police stations of the taluka, DySP and control room, women's safety, passport and cyber help — call in one tap.", pol_wa: "WhatsApp", pol_src: "Numbers are from the official Satara Police website (satarapolice.gov.in) and passportindia.gov.in — January 2027. Tell us if a number changes.",
+    nav_police: "Police", pol_title: "Police help & information", pol_sub: "Emergency numbers, our police station, DySP and control room, women's safety, passport and cyber help — call in one tap.", pol_wa: "WhatsApp", pol_src: "Numbers are from the official Satara Police website (satarapolice.gov.in) and passportindia.gov.in — January 2027. Tell us if a number changes.",
     app_share: "Share the app", app_share_sub: "Scan this QR code or send the link — help it reach everyone in the village!", app_credit: "Concept & creation", app_copy: "Copy link", app_copied: "Link copied",
     nav_contact: "Contact", nav_events: "Events",
     breaking: "Latest Updates",
@@ -1321,8 +1321,8 @@ const TECH = {
 
 const ABOUT = {
   "name": {
-    "mr": "विक्रांत कल्याण जाधव",
-    "en": "Vikrant Kalyan Jadhav"
+    "mr": "क्रांतिकारकांचे गाव कवठे",
+    "en": "Kavathe, Village of Revolutionaries"
   },
   "quote": {
     "mr": "गाव जोडले तर विकास घडतो.",
@@ -1342,8 +1342,8 @@ const ABOUT = {
       "en": "🤝 Our honest aim: to gather information from government websites, official bodies and other reliable sources, and make it available to villagers in simple Marathi, in a single tap."
     },
     {
-      "mr": "ही वेबसाइट माझी नाही, संपूर्ण गावाची आहे. तुमच्या सूचना, बातम्या आणि सहभागाचे मनःपूर्वक स्वागत!",
-      "en": "This website does not belong to me. It belongs to the whole village. Your suggestions, news and participation are always welcome!"
+      "mr": "ही वेबसाइट कोणा एकाची नाही, संपूर्ण गावाची आहे. तुमच्या सूचना, बातम्या आणि सहभागाचे मनःपूर्वक स्वागत!",
+      "en": "This website does not belong to any one person. It belongs to the whole village. Your suggestions, news and participation are always welcome!"
     }
   ],
   "mission": [
@@ -1577,10 +1577,10 @@ const POLICE_INFO = [
     { label: { mr: "चाईल्ड हेल्पलाईन", en: "Child helpline" }, num: "1098", big: true },
     { label: { mr: "ज्येष्ठ नागरिक हेल्पलाईन", en: "Senior citizen helpline" }, num: "1090", big: true }
   ] },
-  { icon: "👮", title: { mr: "वाई तालुक्यातील पोलीस स्टेशन", en: "Police stations in Wai taluka" }, items: [
-    { label: { mr: "वाई पोलीस स्टेशन", en: "Wai Police Station" }, num: "02167227033", wa: "7057611100" },
-    { label: { mr: "भुईंज पोलीस स्टेशन", en: "Bhuinj Police Station" }, num: "02167285233", wa: "9146567938" }
-  ], note: { mr: "तक्रार, हरवलेली वस्तू, चारित्र्य / पासपोर्ट पडताळणी — जवळच्या पोलीस स्टेशनशी संपर्क करा.", en: "Complaints, lost items, character / passport verification — contact the nearest police station." } },
+  { icon: "👮", title: { mr: "आपले पोलीस स्टेशन", en: "Our police station" }, items: [
+    { label: { mr: "वाई पोलीस स्टेशन", en: "Wai Police Station" }, sub: { mr: "कवठे गाव या पोलीस स्टेशनच्या हद्दीत येते", en: "Kavathe comes under this police station" }, num: "02167227033", wa: "7057611100" },
+    { label: { mr: "भुईंज पोलीस स्टेशन", en: "Bhuinj Police Station" }, sub: { mr: "तालुक्यातील इतर पोलीस स्टेशन", en: "Other police station in the taluka" }, num: "02167285233", wa: "9146567938" }
+  ], note: { mr: "तक्रार, हरवलेली वस्तू, चारित्र्य / पासपोर्ट पडताळणी — वाई पोलीस स्टेशनशी संपर्क करा.", en: "Complaints, lost items, character / passport verification — contact Wai Police Station." } },
   { icon: "🏢", title: { mr: "DySP व जिल्हा पोलीस", en: "DySP & district police" }, items: [
     { label: { mr: "उपविभागीय पोलीस अधिकारी (DySP) कार्यालय, वाई", en: "Sub-Divisional Police Officer (DySP) office, Wai" }, num: "02167227733" },
     { label: { mr: "पोलीस नियंत्रण कक्ष, सातारा (SP कार्यालय)", en: "Police Control Room, Satara (SP office)" }, num: "02162233833", wa: "9011181888" },
