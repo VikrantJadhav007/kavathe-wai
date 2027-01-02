@@ -19,7 +19,7 @@ const CONFIG = {
 
   // Admin WhatsApp number (with country code, no + or spaces). Used for
   // "Post an Ad", "Send News" and "Complaint" forms.
-  adminWhatsApp: "919970541908",   // TODO: replace with real number
+  adminWhatsApp: "919665994003",
   adminEmail:    "vikrant.jadhav20@gmail.com", // TODO: replace
 
   // Exact village location (from Google Maps): used for the map and the live weather.
