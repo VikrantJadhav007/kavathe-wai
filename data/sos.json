@@ -1,18 +1,16 @@
 {
- "id": "sos-myaby9qa",
- "active": false,
- "type": "theft",
+ "id": "sos-myebckrd",
+ "active": true,
+ "type": "accident",
  "label": {
-  "icon": "🚓",
-  "mr": "चोरी / संशयित व्यक्ती",
-  "en": "Theft / suspicious person"
+  "icon": "🚗",
+  "mr": "अपघात",
+  "en": "Accident"
  },
- "text": "Test",
- "place": "Tmpl",
+ "text": "test alert",
+ "place": "test place",
  "phone": "919970541908",
- "ts": 1798646980352,
- "until": 1798668545986,
- "by": "VikrantJadhav007",
- "startTs": 1798646945986,
- "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
+ "ts": 1798887798553,
+ "until": 1798909398553,
+ "by": "VikrantJadhav007"
 }
