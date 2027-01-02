@@ -27,7 +27,7 @@ cfg = cfg.replace(/liveHost:\s*\[([^\]]*)\]/, (m, list) => {
 });
 fs.writeFileSync(cfgFile, cfg);
 
-const files = ["index.html", "admin.html", "privacy.html", "robots.txt", "sitemap.xml", "README.md", "LICENSE", "sw.js", "manifest.json"]
+const files = ["index.html", "admin.html", "privacy.html", "kisan-veer.html", "robots.txt", "sitemap.xml", "README.md", "LICENSE", "sw.js", "manifest.json"]
   .concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => "js/" + f))
   .concat(fs.readdirSync(path.join(ROOT, "css")).filter(f => f.endsWith(".css")).map(f => "css/" + f))
   .concat(fs.readdirSync(path.join(ROOT, "tools")).filter(f => f.endsWith(".js")).map(f => "tools/" + f));

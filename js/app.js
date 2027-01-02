@@ -3334,6 +3334,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
       { i: { title: { mr: "सण-उत्सव व पंचांग", en: "Festivals & panchang" }, desc: { mr: "एकादशी संकष्टी पौर्णिमा अमावास्या सण", en: "ekadashi sankashti purnima amavasya festival" } }, sec: "events", lbl: "nav_events" },
       { i: { title: { mr: "पशुवैद्यकीय मदत 1962", en: "Veterinary help 1962" }, desc: { mr: "जनावरे पशु डॉक्टर लसीकरण", en: "animal cattle vet vaccination" } }, sec: "pashuvaidya", lbl: "nav_agri" },
       ...PRIDE.map(p => ({ i: { title: p.name, desc: p.role }, sec: "pride", lbl: "nav_pride" })),
+      { i: { title: { mr: "क्रांतिवीर किसन वीर: जीवनदर्शन", en: "Kisan Veer: his life" }, desc: { mr: "आबासाहेब वीर येरवडा तुरुंग प्रतिसरकार खासदार", en: "Abasaheb Veer Yerawada jail Prati Sarkar MP" } }, sec: "kisan-veer.html", lbl: "nav_gatha" },
       ...SOLDIERS.map(p => ({ i: { title: p.name, desc: p.force }, sec: p.status === "ff" ? "gatha" : "pride", lbl: p.status === "ff" ? "nav_gatha" : "nav_pride" })),
       { i: { title: { mr: "महिला बचत गट", en: "Women's self-help groups" }, desc: { mr: "बचत गट महिला उत्पादने लोणचे पापड मसाले फराळ शिवणकाम", en: "SHG women products pickles papad spices snacks tailoring" } }, sec: "bachatgat", lbl: "nav_shg" },
       ...SHG_GROUPS.map(g => ({ i: { title: g.name, desc: g.about }, sec: "bachatgat", lbl: "nav_shg" })),
@@ -3370,7 +3371,7 @@ Wishing you good health, happiness, prosperity and success. May God bless you! �
     if (!q.trim()) return $("#searchResults").innerHTML = searchHint();
     const res = rankSearch(q).slice(0, 40);
     $("#searchResults").innerHTML = (res.length ? res.map(({ i, sec, lbl }) =>
-      `<a class="s-result" href="#${sec}"${SUB[sec] ? ` data-sub="${sec}"` : ""}><small>${t(lbl)}</small><div><b>${esc(L(i.title))}</b></div></a>`).join("")
+      `<a class="s-result" href="${sec.endsWith(".html") ? sec : "#" + sec}"${SUB[sec] ? ` data-sub="${sec}"` : ""}><small>${t(lbl)}</small><div><b>${esc(L(i.title))}</b></div></a>`).join("")
       : `<p class="muted" style="padding:1rem">${t("no_results")}</p>`)
       + `<button type="button" class="ask-open-btn" data-ask-open="${esc(q.trim())}">🤖 ${mrEn("मदतनीसाला विचारा", "Ask the helper")}: “${esc(q.trim())}”</button>`;
   }

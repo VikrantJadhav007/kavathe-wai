@@ -168,6 +168,11 @@ html[lang="en"] .village-title { margin: 0 0 -.08em; }
 .ff-note .btn { display: block; width: fit-content; margin-top: .9rem; }
 .ff-note .link-btn { color: var(--kesari); }
 /* roll of honour: names from the board in the village */
+.kv-band { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.5rem 1.6rem; background: var(--kesari); color: var(--ink); }
+.kv-band b { display: block; font: 800 clamp(1.8rem, 5vw, 2.8rem)/1.25 var(--head); }
+.kv-band span span { font-size: 1.1rem; font-weight: 600; }
+.kv-band em { padding: .7rem 1.3rem; background: var(--ink); color: #fff; font-style: normal; font-weight: 700; border-radius: 3px; }
+.kv-band:hover em { background: #23348F; }
 .ff-roll { grid-column: 1 / -1; padding-top: 1.8rem; border-top: 1px solid #3A4A9E; }
 .ff-roll h3 { margin: 0 0 1rem; font: 800 clamp(1.3rem, 3vw, 1.8rem)/1.35 var(--head); color: var(--khadi); }
 .ff-roll section { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: 1.1rem; margin-bottom: 1.4rem; }

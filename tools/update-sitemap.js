@@ -1,5 +1,5 @@
 // Writes sitemap.xml for search engines (Google, Bing).
-// Pages: the home page, the privacy page and every booklet PDF listed in data/content.json (BHAKTI_PDF).
+// Pages: the home page, the privacy page, the Kisan Veer page and every booklet PDF listed in data/content.json (BHAKTI_PDF).
 // lastmod: the home page shows fresh data every day (tech news, market rates), so it gets today's date (IST);
 // every other file gets the date of its last git commit, so the date changes only when the file really changes.
 // Run: node tools/update-sitemap.js   (the "Update tech news" GitHub Action runs it daily and commits the result)
@@ -22,6 +22,10 @@ function lastCommitDate(file) {
 const pages = [{ loc: SITE, lastmod: todayIST(), changefreq: "daily", priority: "1.0" }];
 if (fs.existsSync(path.join(ROOT, "privacy.html"))) {
   pages.push({ loc: SITE + "privacy.html", lastmod: lastCommitDate("privacy.html"), changefreq: "yearly", priority: "0.3" });
+}
+
+if (fs.existsSync(path.join(ROOT, "kisan-veer.html"))) {
+  pages.push({ loc: SITE + "kisan-veer", lastmod: lastCommitDate("kisan-veer.html"), changefreq: "monthly", priority: "0.8" });
 }
 
 let booklets = [];
