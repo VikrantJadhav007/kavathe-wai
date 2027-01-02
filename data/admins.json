@@ -1,4 +1,19 @@
 {
- "admins": [],
- "updated": "2026-12-30T07:42:21.728Z"
+ "admins": [
+  {
+   "name": "Akshay Sasane",
+   "user": "akshay",
+   "phone": "919665994003",
+   "active": true,
+   "added": "2027-01-02",
+   "key": {
+    "v": 1,
+    "it": 310000,
+    "salt": "jSn2Rh6fTQOn3Wetwk/bdA==",
+    "iv": "/Z5KNGfDTurQsaXH",
+    "ct": "i6VLp0QYufB3r9v+jqd1/eoXXmHrTJYIn/dGYXPDjy7ZptXDG5h94X7NmC5qGHCF3KjAiYLvwhDs+TPk/w8L6m45XBvgBmyQNH7dy1BcrEw9pqt1p82mWL4HI8vrwwiKVoxn3TNschIycnSedA=="
+   }
+  }
+ ],
+ "updated": "2027-01-02T11:44:20.153Z"
 }
