@@ -1,7 +1,7 @@
-# kavathe-wai.krantikarakanchegav.workers.dev — the whole public site may be indexed; the admin panel and tools may not.
+# krantikarakanchegavkavathe.in — the whole public site may be indexed; the admin panel and tools may not.
 User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /tools/
 
-Sitemap: https://kavathe-wai.krantikarakanchegav.workers.dev/sitemap.xml
+Sitemap: https://krantikarakanchegavkavathe.in/sitemap.xml

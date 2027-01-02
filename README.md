@@ -2,7 +2,7 @@
 
 A bilingual (Marathi / English), mobile-first village website for **Kavathe (Kawathe), Tal. Wai, Dist. Satara**, built from the same code as *आपले खानापूर* as a **separate copy** (the Khanapur site and its repository are not touched). Plain HTML/CSS/JS: no build step.
 
-- **Hosting:** Cloudflare Workers, static assets only (free) → https://kavathe-wai.krantikarakanchegav.workers.dev/ (until an own domain is added)
+- **Hosting:** Cloudflare Workers, static assets only (free) → https://krantikarakanchegavkavathe.in/ (until an own domain is added)
 - **Repository:** `VikrantJadhav007/kavathe-wai` (the Admin panel saves here; Cloudflare republishes every push)
 
 ## 🚀 Go live — step by step (one time)
@@ -12,9 +12,9 @@ A bilingual (Marathi / English), mobile-first village website for **Kavathe (Kaw
    git push -u origin main
    ```
 2. **Cloudflare (done this way):** dash.cloudflare.com → *Workers & Pages* → *Create* → *Import a repository* → `kavathe-wai`. This makes a **Worker** named `kavathe-wai` that serves the files as static assets (settings in `wrangler.jsonc`; deploy command `npx wrangler deploy`). Every push to `main` publishes again (Workers Builds).
-   - Address: https://kavathe-wai.krantikarakanchegav.workers.dev/ (Worker name + the account's workers.dev subdomain).
+   - Address: https://krantikarakanchegavkavathe.in/ (own domain, added to the Worker in Cloudflare). The old workers.dev address still works.
    - Another address later (own domain, a Pages project, or a new workers.dev subdomain): `node tools/set-domain.js <new address>`, then commit and push.
-3. **Admin login:** https://kavathe-wai.krantikarakanchegav.workers.dev/admin.html → ⭐ Super Admin login with a GitHub fine-grained token for **kavathe-wai only** (Contents: Read and write). Do not reuse the Khanapur token.
+3. **Admin login:** https://krantikarakanchegavkavathe.in/admin.html → ⭐ Super Admin login with a GitHub fine-grained token for **kavathe-wai only** (Contents: Read and write). Do not reuse the Khanapur token.
 4. **Own domain (optional, later):** buy it (e.g. `apalekavathe.in`) and add it to Cloudflare (*Add a domain*; the registrar then uses Cloudflare's nameservers) → Worker `kavathe-wai` → *Settings* → *Domains & Routes* → *Add* → *Custom domain* → then `node tools/set-domain.js apalekavathe.in` (it also bumps `CACHE` in `sw.js`), commit and push.
 5. **Chat, SOS phone alerts, 🔔 notifications (optional):** create a **new** free Firebase project (e.g. `kavathe-chat`; never reuse the Khanapur project) and follow Admin → 💬 गप्पा and Admin → 🚨 SOS → ⚙️ सेटअप. The service-account JSON goes into the **kavathe-wai** repository secret `FIREBASE_SERVICE_ACCOUNT`.
 
@@ -48,7 +48,7 @@ A bilingual (Marathi / English), mobile-first village website for **Kavathe (Kaw
 Every commit (Admin saves and the bots) makes Cloudflare publish again (Workers Builds, 1–2 minutes). The free plan has **3,000 build minutes a month**, one build at a time; the bots make roughly 4–6 commits a day, which leaves plenty for Admin saves. Visits to the website's files (static assets) are free and unlimited.
 
 ## Daily updates — Admin panel (`/admin.html`)
-Content is edited **without code** at **https://kavathe-wai.krantikarakanchegav.workers.dev/admin.html** (also linked as "🔐 Admin" in the footer). Works on mobile.
+Content is edited **without code** at **https://krantikarakanchegavkavathe.in/admin.html** (also linked as "🔐 Admin" in the footer). Works on mobile.
 
 - Every tab of the website has an admin tab: news & tributes, power/water notices & water schedule, jobs, agriculture, education & library, history & village stats, Haripath / Bhajani Mandal / school / cricket / Sainik Sanghatna, birthdays, talent, thoughts/riddles/proverbs/jokes, quiz, events & poll, photo gallery, business ads & village market, emergency fund (with a one-click "record donation"), Panchayat / emergency numbers / links, and About.
 - Add, edit, delete and reorder entries; pick photos straight from the phone (resized automatically to max 1280 px and uploaded to `images/uploads/`). Filling Marathi only is fine — the English page falls back to Marathi.

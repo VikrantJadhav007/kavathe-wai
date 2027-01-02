@@ -1,4 +1,4 @@
-/*! © 2026 Vikrant Kalyan Jadhav — क्रांतिकारकांचे गाव कवठे (kavathe-wai.krantikarakanchegav.workers.dev). All rights reserved / सर्व हक्क राखीव.
+/*! © 2026 Vikrant Kalyan Jadhav — क्रांतिकारकांचे गाव कवठे (krantikarakanchegavkavathe.in). All rights reserved / सर्व हक्क राखीव.
     Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* Runs first, from <head>. Kept as a file (not inline <script>) so the Content-Security-Policy can
    forbid inline code. Three small jobs:
