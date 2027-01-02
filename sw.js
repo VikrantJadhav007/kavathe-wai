@@ -2,7 +2,7 @@
    The page, code, styles and photos come from the saved copy, so BUMP CACHE ON EVERY DEPLOY that
    changes index.html, css/, js/ or images/ — otherwise phones keep the old files.
    (Admin edits to data/*.json need no bump: those are always fetched fresh.) */
-const CACHE = "village-v20";
+const CACHE = "village-v21";
 const ASSETS = [
   "./", "./css/style.css", "./css/kavathe.css", "./images/morcha.svg", "./images/morcha-sky.svg", "./images/icons.svg",  // not "./index.html": Cloudflare Pages redirects it to "/"
   "./js/boot.js", "./js/flags.js", "./js/config.js", "./js/data.js", "./js/app.js", 
